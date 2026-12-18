@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="100" viewBox="0 0 1000 100">
+<defs><linearGradient id="g"><stop stop-color="#22D3EE"/><stop offset=".5" stop-color="#6685FF"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
+<path d="M0 65 Q180 5 360 65 T720 55 T1000 35" fill="none" stroke="url(#g)" stroke-width="3"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M0 65 Q180 5 360 65 T720 55 T1000 35;M0 50 Q180 90 360 45 T720 70 T1000 25;M0 65 Q180 5 360 65 T720 55 T1000 35"/></path>
+<text x="500" y="48" text-anchor="middle" fill="#AFC8FF" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">KEEP BUILDING • KEEP LEARNING</text>
+</svg>
