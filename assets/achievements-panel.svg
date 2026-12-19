@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="210" viewBox="0 0 1000 210" role="img" aria-label="GitHub achievements panel">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1225"/><stop offset="1" stop-color="#21113B"/></linearGradient><linearGradient id="gold"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
+<rect x="2" y="2" width="996" height="206" rx="18" fill="url(#bg)" stroke="#344B7A"/>
+<g transform="translate(55 45)"><path d="M52 0L66 28L97 32L75 54L80 85L52 70L24 85L29 54L7 32L38 28Z" fill="url(#gold)" opacity=".95"/><circle cx="52" cy="43" r="18" fill="#15152E" stroke="#FDE68A" stroke-width="2"/><path d="M43 43l6 6 13-15" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="190" y="75" fill="#E6EEFF" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700">ACHIEVEMENTS // YOUR NEXT MILESTONE</text>
+<text x="190" y="110" fill="#A8B9DF" font-family="Segoe UI,Arial,sans-serif" font-size="15">Explore verified GitHub achievements and keep building your contribution history.</text>
+<text x="190" y="155" fill="#67E8F9" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">OPEN GITHUB ACHIEVEMENTS ↗</text>
+<circle cx="920" cy="104" r="34" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5 7"><animateTransform attributeName="transform" type="rotate" from="0 920 104" to="360 920 104" dur="14s" repeatCount="indefinite"/></circle>
+<circle cx="920" cy="104" r="20" fill="#18264B" stroke="#00E5FF" stroke-width="2"/><text x="920" y="111" fill="#E6EEFF" text-anchor="middle" font-family="monospace" font-size="19">★</text>
+</svg>
