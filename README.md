@@ -73,7 +73,7 @@ I'm **PRAVIN RAJA**, a Computer Science and Engineering student passionate about
 
 ---
 
-## 🐍 Contribution Animation
+## 🐍 Contribution
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Pravinraja27/Pravinraja27/output/github-contribution-grid-snake-dark.svg" alt="Animated contribution snake">
