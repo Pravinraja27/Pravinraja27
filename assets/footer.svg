@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120">
-<defs><linearGradient id="g"><stop stop-color="#22D3EE"/><stop offset=".5" stop-color="#6485FF"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
-<path d="M0 72 Q180 8 360 70 T720 62 T1200 38" fill="none" stroke="url(#g)" stroke-width="3"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M0 72 Q180 8 360 70 T720 62 T1200 38;M0 48 Q180 105 360 50 T720 78 T1200 28;M0 72 Q180 8 360 70 T720 62 T1200 38"/></path>
-<path d="M0 92 Q180 30 360 90 T720 82 T1200 58" fill="none" stroke="#5978FF" stroke-width="1.5" opacity=".45"/>
-<text x="600" y="54" text-anchor="middle" fill="#AFC8FF" font-family="Segoe UI,Arial,sans-serif" font-size="16" letter-spacing="5">THANKS FOR VISITING • KEEP BUILDING</text>
-</svg>
