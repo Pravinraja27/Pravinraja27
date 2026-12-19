@@ -78,13 +78,13 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student passionat
 
 ## `06` // ACTIVITY FEED
 
-<p align="center"><a href="https://github.com/Pravinraja27?tab=activity"><img src="https://github-readme-activity-graph.vercel.app/graph?username=Pravinraja27&bg_color=0b1225&color=9fb7ff&line=00e5ff&point=d946ef&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph"></a></p>
+<p align="center"><a href="https://github.com/Pravinraja27?tab=activity"><img src="assets/activity-panel.svg" width="100%" alt="Open live GitHub activity"></a></p>
 
 ---
 
 ## `07` // ACHIEVEMENTS
 
-<p align="center"><img src="https://github-profile-trophy.vercel.app/?username=Pravinraja27&theme=algolia&no-frame=true&no-bg=true&margin-w=8&row=1" width="100%" alt="GitHub profile trophies"></p>
+<p align="center"><a href="https://github.com/Pravinraja27?tab=achievements"><img src="assets/achievements-panel.svg" width="100%" alt="Open verified GitHub achievements"></a></p>
 
 ---
 
