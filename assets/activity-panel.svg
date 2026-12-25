@@ -1,11 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="230" viewBox="0 0 1000 230" role="img" aria-label="GitHub activity panel with link to live activity">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1225"/><stop offset="1" stop-color="#19113A"/></linearGradient><linearGradient id="line"><stop stop-color="#00E5FF"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
-<rect x="2" y="2" width="996" height="226" rx="18" fill="url(#bg)" stroke="#344B7A"/>
-<text x="38" y="48" fill="#E6EEFF" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">ACTIVITY // KEEP SHIPPING</text>
-<text x="38" y="76" fill="#91A9D5" font-family="Segoe UI,Arial,sans-serif" font-size="14">Explore my public commits, repositories and recent contributions on GitHub.</text>
-<g fill="#13264A" stroke="#294875"><rect x="40" y="105" width="28" height="28" rx="5"/><rect x="76" y="105" width="28" height="28" rx="5"/><rect x="112" y="105" width="28" height="28" rx="5"/><rect x="148" y="105" width="28" height="28" rx="5"/><rect x="184" y="105" width="28" height="28" rx="5"/><rect x="220" y="105" width="28" height="28" rx="5"/><rect x="256" y="105" width="28" height="28" rx="5"/><rect x="292" y="105" width="28" height="28" rx="5"/><rect x="328" y="105" width="28" height="28" rx="5"/><rect x="364" y="105" width="28" height="28" rx="5"/><rect x="400" y="105" width="28" height="28" rx="5"/><rect x="436" y="105" width="28" height="28" rx="5"/><rect x="472" y="105" width="28" height="28" rx="5"/><rect x="508" y="105" width="28" height="28" rx="5"/><rect x="544" y="105" width="28" height="28" rx="5"/><rect x="580" y="105" width="28" height="28" rx="5"/><rect x="616" y="105" width="28" height="28" rx="5"/><rect x="652" y="105" width="28" height="28" rx="5"/><rect x="688" y="105" width="28" height="28" rx="5"/><rect x="724" y="105" width="28" height="28" rx="5"/><rect x="760" y="105" width="28" height="28" rx="5"/><rect x="796" y="105" width="28" height="28" rx="5"/><rect x="832" y="105" width="28" height="28" rx="5"/><rect x="868" y="105" width="28" height="28" rx="5"/></g>
-<g fill="url(#line)"><rect x="76" y="105" width="28" height="28" rx="5" opacity=".45"/><rect x="184" y="105" width="28" height="28" rx="5" opacity=".7"/><rect x="292" y="105" width="28" height="28" rx="5" opacity=".55"/><rect x="400" y="105" width="28" height="28" rx="5" opacity=".8"/><rect x="508" y="105" width="28" height="28" rx="5" opacity=".5"/><rect x="616" y="105" width="28" height="28" rx="5" opacity=".75"/><rect x="724" y="105" width="28" height="28" rx="5" opacity=".6"/><rect x="832" y="105" width="28" height="28" rx="5" opacity=".9"/></g>
-<path d="M40 177H960" stroke="url(#line)" stroke-width="2" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" values="0;64" dur="4s" repeatCount="indefinite"/></path>
-<text x="40" y="207" fill="#8EA7D8" font-family="Segoe UI,Arial,sans-serif" font-size="13">LIVE DATA: OPEN MY GITHUB ACTIVITY</text>
-<text x="960" y="207" text-anchor="end" fill="#67E8F9" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">VIEW ACTIVITY ↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 256" width="1100" height="256" role="img" aria-label="Live GitHub Activity Feed">
+  <defs>
+    <linearGradient id="aBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="100%" stop-color="#10172D"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes pulseA { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .aDot { animation: pulseA 2s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="1096" height="252" rx="16" fill="url(#aBg)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <circle class="aDot" cx="38" cy="32" r="5" fill="#00E5FF"/>
+  <text x="52" y="37" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.4">RECENT ACTIVITY STREAM</text>
+  <text x="1068" y="37" text-anchor="end" class="mono" font-size="11" fill="#64748B">AUTO-UPDATED VIA GITHUB ACTIONS</text>
+  <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E293B" stroke-width="1"/>
+  <rect x="32" y="68" width="72" height="22" rx="6" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1"/><text x="68" y="83" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">PUSH</text><text x="120" y="84" class="sans" font-size="13.5" fill="#E2E8F0">Upgraded Pravinraja27/Pravinraja27 to Cyber Profile 4.0</text><text x="1068" y="84" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">AUTO-SYNC</text><line x1="32" y1="98" x2="1068" y2="98" stroke="#1E293B" stroke-width="0.8"/>
+<rect x="32" y="106" width="72" height="22" rx="6" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-width="1"/><text x="68" y="121" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#34D399">BUILD</text><text x="120" y="122" class="sans" font-size="13.5" fill="#E2E8F0">Enhanced AI analytics in Pravinraja27/customer-intelligence-ai</text><text x="1068" y="122" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">FEATURED</text><line x1="32" y1="136" x2="1068" y2="136" stroke="#1E293B" stroke-width="0.8"/>
+<rect x="32" y="144" width="72" height="22" rx="6" fill="#A855F7" fill-opacity="0.16" stroke="#A855F7" stroke-width="1"/><text x="68" y="159" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#A855F7">COLLAB</text><text x="120" y="160" class="sans" font-size="13.5" fill="#E2E8F0">Integrated AI civic pipeline in RAGHAVENDRA-11/civiclens-gemma4</text><text x="1068" y="160" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">FEATURED</text><line x1="32" y1="174" x2="1068" y2="174" stroke="#1E293B" stroke-width="0.8"/>
+<rect x="32" y="182" width="72" height="22" rx="6" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-width="1"/><text x="68" y="197" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#60A5FA">SYNC</text><text x="120" y="198" class="sans" font-size="13.5" fill="#E2E8F0">Run GitHub Action Update Live GitHub Dashboard to pull live telemetry</text><text x="1068" y="198" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">READY</text><line x1="32" y1="212" x2="1068" y2="212" stroke="#1E293B" stroke-width="0.8"/>
+
 </svg>

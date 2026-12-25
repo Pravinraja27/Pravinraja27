@@ -1,28 +1,28 @@
-<p align="center"><img src="assets/header.svg" width="100%" alt="Animated PRAVIN RAJA cyber developer banner"></p>
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="PRAVIN RAJA - Ultimate Cyber Developer Banner">
+</p>
 
 <p align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2300&pause=650&color=00E5FF&center=true&vCenter=true&width=820&lines=Computer+Science+%26+Engineering+Student;Aspiring+Software+Developer;Java+%26+Python+Programmer;Exploring+AI%2FML+and+Full-Stack+Development;Turning+Curiosity+Into+Code" alt="Animated developer introduction">
-</p>
-<p align="center">
-<img src="https://komarev.com/ghpvc/?username=Pravinraja27&style=for-the-badge&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views">
-<img src="https://img.shields.io/github/followers/Pravinraja27?style=for-the-badge&color=2563EB&label=FOLLOWERS" alt="GitHub followers">
-<img src="https://img.shields.io/badge/STATUS-Always%20Learning-06B6D4?style=for-the-badge" alt="Always learning">
+  <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/SYSTEM-ONLINE-10B981?style=for-the-badge&logo=statuspage&logoColor=white" alt="System Online"></a>
+  <img src="https://komarev.com/ghpvc/?username=Pravinraja27&style=for-the-badge&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views">
+  <img src="https://img.shields.io/github/followers/Pravinraja27?style=for-the-badge&color=2563EB&label=FOLLOWERS" alt="GitHub followers">
+  <img src="https://img.shields.io/badge/EDITION-4.0%20CYBER-00E5FF?style=for-the-badge&labelColor=0F172A" alt="Profile Edition 4.0">
 </p>
 
 ---
 
-## `01` // ABOUT ME
+## `01` // ABOUT ME & DEVELOPER CONSOLE
 
-<img align="right" width="42%" src="assets/terminal.svg" alt="Animated developer terminal">
+<img align="right" width="46%" src="assets/terminal.svg" alt="Animated Developer Console">
 
-Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student passionate about software development, problem-solving, and building useful applications.
+Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused on building practical software, full-stack web applications, and AI/ML solutions.
 
-- 🎓 Computer Science and Engineering student
-- ☕ Learning and building with **Java** and **Python**
-- 🌐 Exploring **Full-Stack Development**
-- 🤖 Interested in **Artificial Intelligence and Machine Learning**
-- 🧩 Enjoy turning concepts into practical projects
-- 🌱 Improving through continuous learning and hands-on development
+- 🎓 **Computer Science & Engineering** undergraduate
+- ☕ Building core logic and DSA foundations in **Java** and **Python**
+- 🌐 Developing **Full-Stack Web Applications** (Django, Flask, FastAPI, React, Next.js)
+- 🤖 Exploring **Artificial Intelligence & Machine Learning** with practical deployments
+- 🗄️ Working with relational & vector databases (**MySQL, PostgreSQL, MongoDB, FAISS**)
+- 🎯 **Mission:** Turning curiosity and ideas into reliable, scalable code
 
 <br clear="right"/>
 
@@ -30,76 +30,80 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student passionat
 
 ## `02` // TECH ARSENAL
 
-<p align="center"><img src="https://skillicons.dev/icons?i=java,python,js,html,css,react,mysql,mongodb,postgres,git,github,vscode,eclipse,docker,fastapi&perline=8" alt="Technology and tool icons"></p>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=java,python,js,html,css,react,nextjs,fastapi,django,flask,mysql,postgres,mongodb,docker,git,github,vscode,eclipse&perline=9" alt="Technology and tool icons">
+</p>
 
 ---
 
 ## `03` // FEATURED PROJECTS
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>🤖 Customer Intelligence AI</h3>
-<p>Customer analytics application featuring customer segmentation, predictive analytics, data visualization, dataset handling and an AI assistant.</p>
-<p><strong>Stack:</strong> Python · Streamlit · Machine Learning</p>
-<a href="https://github.com/Pravinraja27/customer-intelligence-ai"><img src="https://img.shields.io/badge/VIEW_PROJECT-172554?style=for-the-badge&logo=github&logoColor=white" alt="View Customer Intelligence AI"></a>
-</td>
-<td width="50%" valign="top">
-<h3>🏙️ CivicLens</h3>
-<p>AI-assisted civic issue analysis platform designed to categorize and structure civic complaints.</p>
-<p><strong>Stack:</strong> FastAPI · PostgreSQL · Next.js · Gemma AI · FAISS</p>
-<a href="https://github.com/RAGHAVENDRA-11/civiclens-gemma4"><img src="https://img.shields.io/badge/VIEW_PROJECT-4C1D95?style=for-the-badge&logo=github&logoColor=white" alt="View CivicLens"></a>
-</td>
-</tr>
-</table>
+<p align="center">
+  <a href="https://github.com/Pravinraja27/customer-intelligence-ai">
+    <img src="assets/project-customer-ai.svg" width="49%" alt="Customer Intelligence AI Project Card">
+  </a>
+  <a href="https://github.com/RAGHAVENDRA-11/civiclens-gemma4">
+    <img src="assets/project-civiclens.svg" width="49%" alt="CivicLens Project Card">
+  </a>
+</p>
 
 ---
 
 ## `04` // DEVELOPER JOURNEY
 
-<p align="center"><img src="assets/timeline.svg" width="100%" alt="Animated developer journey timeline"></p>
-
-- **Learning foundations:** Strengthening programming and computer science fundamentals.
-- **Building projects:** Applying concepts through practical software and AI projects.
-- **Collaborating:** Gaining experience through internship and team-based development.
-- **Growing:** Exploring new tools, technologies and better engineering practices.
+<p align="center">
+  <img src="assets/timeline.svg" width="100%" alt="Animated Developer Journey Timeline">
+</p>
 
 ---
 
-## `05` // GITHUB ANALYTICS
+## `05` // LIVE GITHUB ANALYTICS
+
+> Self-hosted telemetry automatically updated every 6 hours via GitHub Actions — zero broken external stat cards.
 
 <p align="center">
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=Pravinraja27&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub statistics">
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pravinraja27&layout=compact&theme=tokyonight&hide_border=true" alt="Top programming languages">
+  <img src="assets/dashboard.svg" width="100%" alt="Live GitHub Analytics Dashboard">
 </p>
-<p align="center"><img src="https://streak-stats.demolab.com?user=Pravinraja27&theme=tokyonight&hide_border=true" alt="GitHub contribution streak"></p>
 
 ---
 
 ## `06` // ACTIVITY FEED
 
-<p align="center"><a href="https://github.com/Pravinraja27?tab=activity"><img src="assets/activity-panel.svg" width="100%" alt="Open live GitHub activity"></a></p>
+<p align="center">
+  <a href="https://github.com/Pravinraja27?tab=activity">
+    <img src="assets/activity-panel.svg" width="100%" alt="Live GitHub Activity Feed">
+  </a>
+</p>
 
 ---
 
-## `07` // ACHIEVEMENTS
+## `07` // ACHIEVEMENTS & MILESTONES
 
-<p align="center"><a href="https://github.com/Pravinraja27?tab=achievements"><img src="assets/achievements-panel.svg" width="100%" alt="Open verified GitHub achievements"></a></p>
+<p align="center">
+  <a href="https://github.com/Pravinraja27?tab=achievements">
+    <img src="assets/achievements-panel.svg" width="100%" alt="Developer Achievements and Milestones">
+  </a>
+</p>
 
 ---
 
 ## `08` // CONTRIBUTION SNAKE
 
-<p align="center"><img src="https://raw.githubusercontent.com/Pravinraja27/Pravinraja27/output/github-contribution-grid-snake-dark.svg" alt="Animated GitHub contribution snake"></p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Pravinraja27/Pravinraja27/output/github-contribution-grid-snake-dark.svg" alt="Animated Cyber GitHub Contribution Snake">
+</p>
 
 ---
 
 ## `09` // CONNECT
 
 <p align="center">
-<a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github" alt="GitHub profile"></a>
-<a href="https://www.linkedin.com/in/pravinraja2705/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn profile"></a>
+  <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/GitHub-Pravinraja27-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
+  <a href="https://www.linkedin.com/in/pravinraja2705/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn profile"></a>
 </p>
+
 <p align="center"><i>"Great things are built one line of code at a time."</i></p>
-<p align="center"><img src="assets/footer.svg" width="100%" alt="Animated cyber footer"></p>
-<p align="center"><b>Thanks for visiting my profile. Keep coding. Keep creating. ⚡</b></p>
+
+<p align="center">
+  <img src="assets/footer.svg" width="100%" alt="Animated Cyber Footer">
+</p>

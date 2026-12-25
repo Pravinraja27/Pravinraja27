@@ -1,0 +1,46 @@
+name: Update Live GitHub Dashboard
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_dashboard.py"
+      - ".github/workflows/update-dashboard.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate live cyber SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Pravinraja27
+          ASSETS_DIR: assets
+        run: python3 scripts/generate_dashboard.py
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add assets/dashboard.svg assets/activity-panel.svg assets/achievements-panel.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(profile): auto-update live GitHub telemetry SVGs"
+            git push
+          else
+            echo "No telemetry changes to commit."
+          fi

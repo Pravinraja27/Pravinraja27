@@ -1,6 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220">
-<defs><linearGradient id="g"><stop stop-color="#00E5FF"/><stop offset=".5" stop-color="#667BFF"/><stop offset="1" stop-color="#D946EF"/></linearGradient></defs>
-<rect width="1000" height="220" rx="16" fill="#0B1225" stroke="#263B66"/><path d="M90 100H910" stroke="#273B66" stroke-width="5"/><path d="M90 100H910" stroke="url(#g)" stroke-width="3" stroke-dasharray="820"><animate attributeName="stroke-dashoffset" values="820;0;820" dur="8s" repeatCount="indefinite"/></path>
-<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#DCE8FF" font-size="16"><text x="120" y="55">FOUNDATIONS</text><text x="375" y="55">BUILD</text><text x="630" y="55">COLLABORATE</text><text x="880" y="55">LEVEL UP</text></g>
-<g><circle cx="120" cy="100" r="11" fill="#00E5FF"><animate attributeName="r" values="9;14;9" dur="2s" repeatCount="indefinite"/></circle><circle cx="375" cy="100" r="11" fill="#6685FF"><animate attributeName="r" values="9;14;9" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="630" cy="100" r="11" fill="#A78BFA"><animate attributeName="r" values="9;14;9" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="880" cy="100" r="11" fill="#E879F9"><animate attributeName="r" values="9;14;9" dur="3s" repeatCount="indefinite"/></circle></g>
-<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#91A9D5" font-size="12"><text x="120" y="145">Programming</text><text x="120" y="164">and CS learning</text><text x="375" y="145">Hands-on projects</text><text x="375" y="164">and development</text><text x="630" y="145">Internship and</text><text x="630" y="164">team projects</text><text x="880" y="145">Keep learning</text><text x="880" y="164">and shipping</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 185" width="1100" height="185" role="img" aria-label="Pravin Raja Developer Journey Timeline">
+  <defs>
+    <linearGradient id="tBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="100%" stop-color="#11152D"/>
+    </linearGradient>
+    <linearGradient id="tTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="35%" stop-color="#3B82F6"/>
+      <stop offset="70%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <filter id="tGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes pulseNode { 0%, 100% { r: 11; opacity: 1; } 50% { r: 14; opacity: 0.7; } }
+      @keyframes travel { 0% { cx: 145; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { cx: 955; opacity: 0; } }
+      .pNode { animation: pulseNode 2.6s ease-in-out infinite; }
+      .spark { animation: travel 4s linear infinite; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1096" height="181" rx="16" fill="url(#tBg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <line x1="145" y1="74" x2="955" y2="74" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+  <line x1="145" y1="74" x2="955" y2="74" stroke="url(#tTrack)" stroke-width="3" stroke-linecap="round"/>
+  <circle class="spark" cx="145" cy="74" r="5" fill="#FFFFFF" filter="url(#tGlow)"/>
+
+  <circle cx="145" cy="74" r="18" fill="#00E5FF" fill-opacity="0.14"/>
+  <circle cx="145" cy="74" r="10" fill="#00E5FF" filter="url(#tGlow)"/>
+  <text x="145" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#00E5FF">PHASE 01</text>
+  <text x="145" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Foundations</text>
+  <text x="145" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">CSE Core, Java, Python</text>
+  <text x="145" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">&amp; DSA Problem Solving</text>
+
+  <circle cx="415" cy="74" r="18" fill="#3B82F6" fill-opacity="0.14"/>
+  <circle cx="415" cy="74" r="10" fill="#3B82F6" filter="url(#tGlow)"/>
+  <text x="415" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#60A5FA">PHASE 02</text>
+  <text x="415" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Building Projects</text>
+  <text x="415" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Full-Stack Web Apps,</text>
+  <text x="415" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">AI/ML &amp; Browser Tools</text>
+
+  <circle cx="685" cy="74" r="18" fill="#8B5CF6" fill-opacity="0.14"/>
+  <circle cx="685" cy="74" r="10" fill="#8B5CF6" filter="url(#tGlow)"/>
+  <text x="685" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#A78BFA">PHASE 03</text>
+  <text x="685" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Collaborating</text>
+  <text x="685" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Data Science Internship,</text>
+  <text x="685" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Hackathons &amp; Team Git</text>
+
+  <circle class="pNode" cx="955" cy="74" r="12" fill="#EC4899" fill-opacity="0.28"/>
+  <circle cx="955" cy="74" r="10" fill="#EC4899" filter="url(#tGlow)"/>
+  <text x="955" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F472B6">PHASE 04 [ACTIVE]</text>
+  <text x="955" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Next Level</text>
+  <text x="955" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Production Engineering,</text>
+  <text x="955" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Cloud &amp; Applied AI</text>
+</svg>

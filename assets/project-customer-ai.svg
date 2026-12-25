@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Customer Intelligence AI">
+  <defs>
+    <linearGradient id="pBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C1C"/>
+      <stop offset="100%" stop-color="#111834"/>
+    </linearGradient>
+    <linearGradient id="pAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes shimmer { 0% { opacity: 0.55; } 50% { opacity: 1; } 100% { opacity: 0.55; } }
+      .glowbar { animation: shimmer 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="556" height="216" rx="14" fill="url(#pBg)" stroke="url(#pAccent)" stroke-width="1.6"/>
+  <rect class="glowbar" x="2" y="2" width="556" height="4" rx="2" fill="url(#pAccent)"/>
+
+  <text x="26" y="44" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">Customer Intelligence AI</text>
+  <rect x="410" y="24" width="124" height="24" rx="12" fill="#00E5FF" fill-opacity="0.2" stroke="#00E5FF" stroke-width="1"/>
+  <text x="472" y="40" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">AI ANALYTICS</text>
+
+  <text x="26" y="82" class="sans" font-size="13.5" fill="#CBD5E1">AI-powered customer analytics platform featuring K-Means segmentation,</text>
+  <text x="26" y="104" class="sans" font-size="13.5" fill="#CBD5E1">Random Forest predictive modeling, visualizations, and an AI assistant.</text>
+
+  <text x="26" y="136" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">TECH STACK</text>
+  
+      <rect x="26" y="148" width="68" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="60.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Python</text>
+      <rect x="102" y="148" width="92" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="148.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Streamlit</text>
+      <rect x="202" y="148" width="76" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="240.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">K-Means</text>
+      <rect x="286" y="148" width="124" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="348.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Random Forest</text>
+
+  <line x1="26" y1="186" x2="534" y2="186" stroke="#1E293B" stroke-width="1"/>
+  <text x="26" y="205" class="mono" font-size="11" fill="#94A3B8">Pravinraja27/customer-intelligence-ai</text>
+  <text x="534" y="205" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#00E5FF">OPEN REPOSITORY -&gt;</text>
+</svg>

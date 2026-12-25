@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="CivicLens">
+  <defs>
+    <linearGradient id="pBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C1C"/>
+      <stop offset="100%" stop-color="#111834"/>
+    </linearGradient>
+    <linearGradient id="pAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes shimmer { 0% { opacity: 0.55; } 50% { opacity: 1; } 100% { opacity: 0.55; } }
+      .glowbar { animation: shimmer 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="556" height="216" rx="14" fill="url(#pBg)" stroke="url(#pAccent)" stroke-width="1.6"/>
+  <rect class="glowbar" x="2" y="2" width="556" height="4" rx="2" fill="url(#pAccent)"/>
+
+  <text x="26" y="44" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">CivicLens</text>
+  <rect x="410" y="24" width="124" height="24" rx="12" fill="#C084FC" fill-opacity="0.2" stroke="#C084FC" stroke-width="1"/>
+  <text x="472" y="40" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#C084FC">CIVIC AI</text>
+
+  <text x="26" y="82" class="sans" font-size="13.5" fill="#CBD5E1">AI-assisted civic issue intelligence platform built to categorize,</text>
+  <text x="26" y="104" class="sans" font-size="13.5" fill="#CBD5E1">index, and structure urban complaints with semantic vector search.</text>
+
+  <text x="26" y="136" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">TECH STACK</text>
+  
+      <rect x="26" y="148" width="76" height="24" rx="6" fill="#0F172A" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="64.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">FastAPI</text>
+      <rect x="110" y="148" width="100" height="24" rx="6" fill="#0F172A" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="160.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">PostgreSQL</text>
+      <rect x="218" y="148" width="76" height="24" rx="6" fill="#0F172A" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="256.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Next.js</text>
+      <rect x="302" y="148" width="84" height="24" rx="6" fill="#0F172A" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="344.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Gemma AI</text>
+      <rect x="394" y="148" width="62" height="24" rx="6" fill="#0F172A" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="425.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">FAISS</text>
+
+  <line x1="26" y1="186" x2="534" y2="186" stroke="#1E293B" stroke-width="1"/>
+  <text x="26" y="205" class="mono" font-size="11" fill="#94A3B8">RAGHAVENDRA-11/civiclens-gemma4</text>
+  <text x="534" y="205" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#7C3AED">OPEN REPOSITORY -&gt;</text>
+</svg>
