@@ -37,7 +37,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add assets/dashboard.svg assets/activity-panel.svg assets/achievements-panel.svg
+          git add assets/dashboard.svg assets/activity-panel.svg assets/achievements-panel.svg assets/repos-panel.svg assets/heatmap.svg
           if ! git diff --staged --quiet; then
             git commit -m "chore(profile): auto-update live GitHub telemetry SVGs"
             git push

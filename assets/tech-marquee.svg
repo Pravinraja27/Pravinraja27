@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 64" width="1100" height="64" role="img" aria-label="Animated Tech Stack Marquee">
+  <defs>
+    <linearGradient id="mBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="50%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#050916"/>
+    </linearGradient>
+    <linearGradient id="mEdgeL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050916" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#050916" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mEdgeR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050916" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050916" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="mLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.15"/>
+    </linearGradient>
+    <clipPath id="mClip">
+      <rect x="2" y="2" width="1096" height="60" rx="14"/>
+    </clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes marqueeScroll {
+        from { transform: translateX(0px); }
+        to { transform: translateX(-1600px); }
+      }
+      .track { animation: marqueeScroll 28s linear infinite; }
+    </style>
+    <g id="techStrip">
+      <g transform="translate(0, 18)">
+        <rect x="0" y="0" width="84" height="28" rx="14" fill="#0D162C" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#F59E0B"/>
+        <text x="48" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">JAVA</text>
+      </g>
+      <g transform="translate(96, 18)">
+        <rect x="0" y="0" width="96" height="28" rx="14" fill="#0D162C" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#00E5FF"/>
+        <text x="54" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">PYTHON</text>
+      </g>
+      <g transform="translate(204, 18)">
+        <rect x="0" y="0" width="118" height="28" rx="14" fill="#0D162C" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#FACC15"/>
+        <text x="65" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">JAVASCRIPT</text>
+      </g>
+      <g transform="translate(334, 18)">
+        <rect x="0" y="0" width="90" height="28" rx="14" fill="#0D162C" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#38BDF8"/>
+        <text x="51" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">REACT</text>
+      </g>
+      <g transform="translate(436, 18)">
+        <rect x="0" y="0" width="102" height="28" rx="14" fill="#0D162C" stroke="#E2E8F0" stroke-opacity="0.4" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#E2E8F0"/>
+        <text x="57" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">NEXT.JS</text>
+      </g>
+      <g transform="translate(550, 18)">
+        <rect x="0" y="0" width="102" height="28" rx="14" fill="#0D162C" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#10B981"/>
+        <text x="57" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">FASTAPI</text>
+      </g>
+      <g transform="translate(664, 18)">
+        <rect x="0" y="0" width="98" height="28" rx="14" fill="#0D162C" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#34D399"/>
+        <text x="55" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">DJANGO</text>
+      </g>
+      <g transform="translate(774, 18)">
+        <rect x="0" y="0" width="90" height="28" rx="14" fill="#0D162C" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#94A3B8"/>
+        <text x="51" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">FLASK</text>
+      </g>
+      <g transform="translate(876, 18)">
+        <rect x="0" y="0" width="122" height="28" rx="14" fill="#0D162C" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#3B82F6"/>
+        <text x="67" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">POSTGRESQL</text>
+      </g>
+      <g transform="translate(1010, 18)">
+        <rect x="0" y="0" width="108" height="28" rx="14" fill="#0D162C" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#4ADE80"/>
+        <text x="60" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">MONGODB</text>
+      </g>
+      <g transform="translate(1130, 18)">
+        <rect x="0" y="0" width="88" height="28" rx="14" fill="#0D162C" stroke="#A855F7" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#A855F7"/>
+        <text x="50" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">FAISS</text>
+      </g>
+      <g transform="translate(1230, 18)">
+        <rect x="0" y="0" width="96" height="28" rx="14" fill="#0D162C" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#0EA5E9"/>
+        <text x="54" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">DOCKER</text>
+      </g>
+      <g transform="translate(1338, 18)">
+        <rect x="0" y="0" width="102" height="28" rx="14" fill="#0D162C" stroke="#EC4899" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#EC4899"/>
+        <text x="57" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">AI &amp; ML</text>
+      </g>
+      <g transform="translate(1452, 18)">
+        <rect x="0" y="0" width="136" height="28" rx="14" fill="#0D162C" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#00E5FF"/>
+        <text x="74" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">DSA &amp; LEETCODE</text>
+      </g>
+    </g>
+  </defs>
+
+  <g clip-path="url(#mClip)">
+    <rect x="2" y="2" width="1096" height="60" rx="14" fill="url(#mBg)"/>
+    <line x1="20" y1="3" x2="1080" y2="3" stroke="url(#mLine)" stroke-width="1.4"/>
+    <line x1="20" y1="61" x2="1080" y2="61" stroke="url(#mLine)" stroke-width="1.4"/>
+
+    <!-- Seamless Doubled Track -->
+    <g class="track">
+      <use href="#techStrip" x="0" y="0"/>
+      <use href="#techStrip" x="1600" y="0"/>
+    </g>
+
+    <!-- Smooth Left & Right Fade Masks -->
+    <rect x="2" y="2" width="90" height="60" fill="url(#mEdgeL)"/>
+    <rect x="1008" y="2" width="90" height="60" fill="url(#mEdgeR)"/>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="60" rx="14" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
+</svg>

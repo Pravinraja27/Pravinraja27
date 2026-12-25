@@ -40,6 +40,10 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
 </p>
 
 <p align="center">
+  <img src="assets/tech-marquee.svg" width="100%" alt="Animated Tech Stack Marquee">
+</p>
+
+<p align="center">
   <img src="assets/skills-matrix.svg" width="100%" alt="Animated Skills Focus Matrix and Neural Radar">
 </p>
 
@@ -55,6 +59,12 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
   <a href="https://github.com/RAGHAVENDRA-11/civiclens-gemma4">
     <img src="assets/project-civiclens.svg" width="49%" alt="CivicLens Project Card">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Pravinraja27?tab=repositories">
+    <img src="assets/repos-panel.svg" width="100%" alt="Auto-Synced Active GitHub Repositories">
   </a>
 </p>
 
@@ -78,6 +88,10 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
 
 <p align="center">
   <img src="assets/dashboard.svg" width="100%" alt="Live GitHub Analytics Dashboard">
+</p>
+
+<p align="center">
+  <img src="assets/heatmap.svg" width="100%" alt="Animated Cyber Contribution Heatmap">
 </p>
 
 ## `06` // ACTIVITY FEED
@@ -115,6 +129,8 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
 <p align="center">
   <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/GitHub-Pravinraja27-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
   <a href="https://www.linkedin.com/in/pravinraja2705/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn profile"></a>
+  <a href="https://leetcode.com/u/PRAVIN_RAJA_M/"><img src="https://img.shields.io/badge/LeetCode-PRAVIN__RAJA__M-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode profile"></a>
+  <a href="mailto:pravinrajamoorthy@gmail.com"><img src="https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Send email"></a>
   <a href="https://github.com/Pravinraja27?tab=repositories"><img src="https://img.shields.io/badge/Projects-Explore-7C3AED?style=for-the-badge&logo=rocket&logoColor=white" alt="Explore Repositories"></a>
 </p>
 

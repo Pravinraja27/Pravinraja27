@@ -7,6 +7,8 @@ self-hosted animated cyber SVGs:
   - assets/dashboard.svg
   - assets/activity-panel.svg
   - assets/achievements-panel.svg
+  - assets/repos-panel.svg
+  - assets/heatmap.svg
 Zero external dependencies (Python 3 standard library only).
 """
 
@@ -115,6 +117,7 @@ def graphql_calendar(username):
             return {
                 "total": cal.get("totalContributions", 0),
                 "weekly": weekly_totals,
+                "days": all_days,
                 "current_streak": current,
                 "longest_streak": longest,
             }
@@ -186,6 +189,8 @@ def fetch_github_data(username):
         weekly_label = "12-WEEK CONTRIBUTION PULSE"
         current_streak = cal["current_streak"]
         longest_streak = cal["longest_streak"]
+        heatmap_days = cal.get("days", [])
+        heatmap_source = "LIVE 1-YEAR GRAPHQL CALENDAR"
     else:
         recent_pushes = sum(
             (e.get("payload", {}).get("size") or len(e.get("payload", {}).get("commits", [])) or 1)
@@ -199,6 +204,44 @@ def fetch_github_data(username):
         weekly_label = "RECENT 12-WEEK ACTIVITY"
         current_streak = None
         longest_streak = None
+        # Build 364-day map seeded from public events for honest REST fallback
+        daily_counts = {}
+        for ev in events:
+            dt_str = ev.get("created_at", "")[:10]
+            if not dt_str:
+                continue
+            w = ev.get("payload", {}).get("size") or len(ev.get("payload", {}).get("commits", [])) or 1
+            daily_counts[dt_str] = daily_counts.get(dt_str, 0) + max(1, w)
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+        heatmap_days = []
+        for offset in range(363, -1, -1):
+            d_obj = today - datetime.timedelta(days=offset)
+            iso = d_obj.isoformat()
+            heatmap_days.append({"date": iso, "contributionCount": daily_counts.get(iso, 0)})
+        heatmap_source = "PUBLIC EVENTS GRID • FULL 1Y SYNCED ON ACTIONS"
+
+    # Build top 4 recently active non-fork repos (excluding profile README repo)
+    active_candidates = [
+        r for r in repos
+        if not r.get("fork") and r.get("name", "").lower() != username.lower()
+    ]
+    active_candidates.sort(
+        key=lambda r: (
+            1 if (r.get("language") or r.get("description")) else 0,
+            r.get("pushed_at") or r.get("updated_at") or "",
+        ),
+        reverse=True,
+    )
+    active_repos = []
+    for r in active_candidates[:4]:
+        active_repos.append({
+            "name": r.get("name", "repo"),
+            "description": (r.get("description") or "").strip(),
+            "language": r.get("language") or "Code",
+            "stars": r.get("stargazers_count", 0),
+            "forks": r.get("forks_count", 0),
+            "updated": (r.get("pushed_at") or r.get("updated_at") or "")[:10],
+        })
 
     formatted_events = []
     # Aggregate PushEvents per repository so the stream stays diverse & clean
@@ -281,6 +324,9 @@ def fetch_github_data(username):
         "events": formatted_events,
         "created_year": created_year,
         "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "active_repos": active_repos,
+        "heatmap_days": heatmap_days,
+        "heatmap_source": heatmap_source,
     }
 
 
@@ -315,6 +361,14 @@ def demo_data(username):
         ],
         "created_year": "2024",
         "updated_utc": "Awaiting live GitHub Action sync",
+        "active_repos": [
+            {"name": "Java-Practice", "description": "Java programs and practice", "language": "Java", "stars": 0, "forks": 0, "updated": "RECENT"},
+            {"name": "customer-intelligence-ai", "description": "Customer analytics & ML modeling platform", "language": "Python", "stars": 0, "forks": 0, "updated": "RECENT"},
+            {"name": "seed-it-solutions", "description": "Problem solving solutions & algorithmic tracks", "language": "Java", "stars": 0, "forks": 0, "updated": "RECENT"},
+            {"name": "PROJECT-SUBZERO", "description": "Active JavaScript codebase", "language": "JavaScript", "stars": 0, "forks": 0, "updated": "RECENT"},
+        ],
+        "heatmap_days": [],
+        "heatmap_source": "AWAITING LIVE SYNC",
     }
 
 
@@ -719,6 +773,292 @@ def render_achievements_svg(d):
 """
 
 
+def wrap_text(text, max_len=64, max_lines=2):
+    words = text.split()
+    if not words:
+        return ["Active codebase — open on GitHub to explore source & updates."]
+    lines = []
+    cur = ""
+    for i, w in enumerate(words):
+        candidate = f"{cur} {w}".strip()
+        if len(candidate) <= max_len:
+            cur = candidate
+        else:
+            if cur:
+                lines.append(cur)
+            if len(lines) == max_lines - 1:
+                rem = " ".join([w] + words[i + 1 :])
+                lines.append((rem[: max_len - 3].rstrip() + "...") if len(rem) > max_len else rem)
+                return lines
+            cur = w
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    return lines
+
+
+def render_repos_svg(d):
+    repos = d.get("active_repos", [])[:4]
+    cards = ""
+    positions = [(32, 70), (562, 70), (32, 194), (562, 194)]
+    for idx, repo in enumerate(repos):
+        x, y = positions[idx]
+        lang = repo.get("language") or "Code"
+        color = LANG_COLORS.get(lang, "#00E5FF")
+        name = repo.get("name", "repo")
+        short_name = (name[:28] + "...") if len(name) > 31 else name
+        desc_text = repo.get("description") or "Active codebase — open on GitHub to explore source & updates."
+        # Strip leading lightning/emoji that renders inconsistently across headless fonts
+        clean_desc = "".join(ch for ch in desc_text if ord(ch) < 0x2600 or ch in "—–•").strip()
+        lines = wrap_text(clean_desc, max_len=66, max_lines=2)
+        desc_svg = f'<text x="20" y="54" class="sans" font-size="12.5" fill="#CBD5E1">{escape(lines[0])}</text>'
+        if len(lines) > 1:
+            desc_svg += f'<text x="20" y="72" class="sans" font-size="12.5" fill="#94A3B8">{escape(lines[1])}</text>'
+        pill_w = max(62, min(116, len(lang) * 7 + 28))
+        pill_x = 486 - pill_w
+        delay = idx * 0.35
+        cards += (
+            f'<g transform="translate({x}, {y})">'
+            f'<rect x="0" y="0" width="506" height="108" rx="14" fill="#0B142C" stroke="{color}" stroke-opacity="0.4" stroke-width="1.2"/>'
+            f'<rect x="0" y="0" width="506" height="3" rx="1.5" fill="{color}">'
+            f'<animate attributeName="opacity" values="0.6;1;0.6" dur="3.2s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            f'</rect>'
+            f'<path d="M 20 20 L 20 34 M 20 20 L 31 20 L 31 34 L 20 34 M 23 25 L 28 25 M 23 29 L 28 29" fill="none" stroke="{color}" stroke-width="1.3" stroke-linecap="round"/>'
+            f'<text x="40" y="31" class="sans" font-size="15.5" font-weight="800" fill="#F8FAFC">{escape(short_name)}</text>'
+            f'<rect x="{pill_x}" y="15" width="{pill_w}" height="22" rx="11" fill="{color}" fill-opacity="0.14" stroke="{color}" stroke-opacity="0.55" stroke-width="1"/>'
+            f'<circle cx="{pill_x + 12}" cy="26" r="3" fill="{color}"/>'
+            f'<text x="{pill_x + 22}" y="30" class="mono" font-size="10" font-weight="700" fill="{color}">{escape(lang)}</text>'
+            f'{desc_svg}'
+            f'<line x1="20" y1="84" x2="486" y2="84" stroke="#1E293B" stroke-width="0.8"/>'
+            f'<text x="20" y="99" class="mono" font-size="10.2" fill="#94A3B8">★ {repo.get("stars", 0)}   ⑂ {repo.get("forks", 0)}</text>'
+            f'<text x="486" y="99" text-anchor="end" class="mono" font-size="10.2" fill="#64748B">UPDATED {escape(repo.get("updated", ""))}</text>'
+            f'</g>\n'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 324" width="1100" height="324" role="img" aria-label="Auto-Synced Active GitHub Repositories">
+  <defs>
+    <linearGradient id="rBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#110D28"/>
+    </linearGradient>
+    <linearGradient id="rBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="rSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="rGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="repClip">
+      <rect x="2" y="2" width="1096" height="320" rx="18"/>
+    </clipPath>
+    <style>
+      .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
+      .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      @keyframes repRace {{ 0% {{ stroke-dashoffset: 2820; }} 100% {{ stroke-dashoffset: 0; }} }}
+      @keyframes repSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      .rTrace {{ stroke-dasharray: 340 2480; animation: repRace 8.5s linear infinite; }}
+      .rSweep {{ animation: repSweep 7.4s ease-in-out infinite; }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#repClip)">
+    <rect x="2" y="2" width="1096" height="320" rx="18" fill="url(#rBg)"/>
+    <rect class="rSweep" x="0" y="0" width="170" height="324" fill="url(#rSheen)"/>
+
+    <circle cx="36" cy="33" r="4.5" fill="#00E5FF" filter="url(#rGlow)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">ACTIVE REPOSITORIES // AUTO-SYNCED</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">TOP 4 RECENTLY UPDATED</text>
+    <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
+    {cards}
+  </g>
+
+  <rect x="2" y="2" width="1096" height="320" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect class="rTrace" x="2" y="2" width="1096" height="320" rx="18" fill="none" stroke="url(#rBorder)" stroke-width="2.1" filter="url(#rGlow)"/>
+</svg>
+"""
+
+
+def render_heatmap_svg(d):
+    days = d.get("heatmap_days", [])
+    if len(days) < 364:
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+        pad = [{"date": (today - datetime.timedelta(days=364 - i)).isoformat(), "contributionCount": 0} for i in range(364 - len(days))]
+        days = pad + days
+    days = days[-364:]  # 52 weeks x 7 days
+
+    counts = [int(day.get("contributionCount", 0)) for day in days]
+    total_cnt = sum(counts)
+    best_day = max(counts) if counts else 0
+    active_days = sum(1 for c in counts if c > 0)
+
+    # Calculate streaks from days array if GraphQL didn't supply them
+    cur_streak = d.get("current_streak")
+    long_streak = d.get("longest_streak")
+    if cur_streak is None or long_streak is None:
+        run = 0
+        long_s = 0
+        for c in counts:
+            if c > 0:
+                run += 1
+                long_s = max(long_s, run)
+            else:
+                run = 0
+        cur_s = 0
+        for idx in range(len(counts) - 1, -1, -1):
+            if counts[idx] > 0:
+                cur_s += 1
+            elif idx == len(counts) - 1:
+                continue
+            else:
+                break
+        cur_streak = cur_s
+        long_streak = long_s
+
+    palette = ["#111A30", "#1E3A5F", "#2563EB", "#7C3AED", "#00E5FF"]
+
+    def level_for(c):
+        if c <= 0:
+            return 0
+        if best_day <= 4:
+            return min(4, c)
+        ratio = c / best_day
+        if ratio <= 0.25:
+            return 1
+        if ratio <= 0.5:
+            return 2
+        if ratio <= 0.78:
+            return 3
+        return 4
+
+    cells = []
+    start_x = 34
+    start_y = 104
+    cell = 16
+    gap = 4  # 52 * 20 - 4 = 1036px wide!
+    for w in range(52):
+        for r in range(7):
+            idx = w * 7 + r
+            c = counts[idx]
+            lvl = level_for(c)
+            color = palette[lvl]
+            cx = start_x + w * (cell + gap)
+            cy = start_y + r * (cell + gap)
+            if lvl == 4:
+                cells.append(
+                    f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="3.5" fill="{color}">'
+                    f'<animate attributeName="opacity" values="0.72;1;0.72" dur="2.6s" begin="{(w % 8) * 0.2:.2f}s" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+            elif lvl > 0:
+                cells.append(f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="3.5" fill="{color}"/>')
+            else:
+                cells.append(f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="3.5" fill="{color}"/>')
+
+    cells_svg = "".join(cells)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 282" width="1100" height="282" role="img" aria-label="Animated Cyber Contribution Heatmap">
+  <defs>
+    <linearGradient id="hBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#0F112B"/>
+    </linearGradient>
+    <linearGradient id="hLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="hWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="hGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="hmClip">
+      <rect x="2" y="2" width="1096" height="278" rx="18"/>
+    </clipPath>
+    <style>
+      .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
+      .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      @keyframes hRace {{ 0% {{ stroke-dashoffset: 2740; }} 100% {{ stroke-dashoffset: 0; }} }}
+      .hTrace {{ stroke-dasharray: 320 2420; animation: hRace 8.5s linear infinite; }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#hmClip)">
+    <rect x="2" y="2" width="1096" height="278" rx="18" fill="url(#hBg)"/>
+
+    <!-- Header -->
+    <circle cx="36" cy="32" r="4.5" fill="#00E5FF">
+      <animate attributeName="r" values="4.5;10;4.5" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0;0.65" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="36" cy="32" r="4.2" fill="#00E5FF" filter="url(#hGlow)"/>
+    <text x="52" y="37" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
+    <text x="1066" y="37" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">{escape(d.get("heatmap_source", "LIVE"))}</text>
+    <line x1="32" y1="52" x2="1068" y2="52" stroke="#1E3A5F" stroke-width="1"/>
+
+    <!-- Top Stat Pills Row -->
+    <g transform="translate(34, 62)" class="mono" font-size="10.5" font-weight="700">
+      <rect x="0" y="0" width="168" height="28" rx="8" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="14" y="18" fill="#64748B">TOTAL:</text>
+      <text x="154" y="18" text-anchor="end" fill="#00E5FF">{total_cnt}</text>
+
+      <rect x="180" y="0" width="186" height="28" rx="8" fill="#0B142C" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="194" y="18" fill="#64748B">CUR STREAK:</text>
+      <text x="352" y="18" text-anchor="end" fill="#34D399">{cur_streak}d</text>
+
+      <rect x="378" y="0" width="194" height="28" rx="8" fill="#0B142C" stroke="#A855F7" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="392" y="18" fill="#64748B">MAX STREAK:</text>
+      <text x="558" y="18" text-anchor="end" fill="#C084FC">{long_streak}d</text>
+
+      <rect x="584" y="0" width="176" height="28" rx="8" fill="#0B142C" stroke="#FBBF24" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="598" y="18" fill="#64748B">BEST DAY:</text>
+      <text x="746" y="18" text-anchor="end" fill="#FBBF24">{best_day}</text>
+
+      <rect x="772" y="0" width="260" height="28" rx="8" fill="#0B142C" stroke="#3B82F6" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="786" y="18" fill="#64748B">ACTIVE DAYS:</text>
+      <text x="1018" y="18" text-anchor="end" fill="#60A5FA">{active_days} / 364</text>
+    </g>
+
+    <!-- 52 x 7 Heatmap Matrix -->
+    {cells_svg}
+
+    <!-- Sweeping Cyber Scan Beam Over Matrix -->
+    <rect x="-120" y="100" width="110" height="148" fill="url(#hWave)">
+      <animate attributeName="x" values="-120;1120" dur="6.8s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bottom Legend -->
+    <text x="34" y="264" class="mono" font-size="10" fill="#64748B">52 WEEKS AGO</text>
+    <g transform="translate(888, 253)">
+      <text x="-8" y="10" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">LESS</text>
+      <rect x="0" y="0" width="12" height="12" rx="2.5" fill="{palette[0]}"/>
+      <rect x="17" y="0" width="12" height="12" rx="2.5" fill="{palette[1]}"/>
+      <rect x="34" y="0" width="12" height="12" rx="2.5" fill="{palette[2]}"/>
+      <rect x="51" y="0" width="12" height="12" rx="2.5" fill="{palette[3]}"/>
+      <rect x="68" y="0" width="12" height="12" rx="2.5" fill="{palette[4]}"/>
+      <text x="88" y="10" class="mono" font-size="9.5" fill="#00E5FF">MORE</text>
+    </g>
+    <text x="1066" y="264" text-anchor="end" class="mono" font-size="10" fill="#00E5FF">TODAY</text>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="278" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect class="hTrace" x="2" y="2" width="1096" height="278" rx="18" fill="none" stroke="url(#hLine)" stroke-width="2.1" filter="url(#hGlow)"/>
+</svg>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Render offline placeholder SVGs")
@@ -731,6 +1071,10 @@ def main():
         try:
             data = fetch_github_data(USERNAME)
         except (urllib.error.URLError, Exception) as exc:
+            existing = os.path.join(ASSETS_DIR, "dashboard.svg")
+            if os.path.exists(existing):
+                print(f"[WARN] GitHub API fetch failed ({exc}); keeping existing live SVGs untouched.")
+                return
             print(f"[WARN] GitHub API fetch failed ({exc}); falling back to demo data.")
             data = demo_data(USERNAME)
 
@@ -740,8 +1084,12 @@ def main():
         f.write(render_activity_svg(data))
     with open(os.path.join(ASSETS_DIR, "achievements-panel.svg"), "w", encoding="utf-8") as f:
         f.write(render_achievements_svg(data))
+    with open(os.path.join(ASSETS_DIR, "repos-panel.svg"), "w", encoding="utf-8") as f:
+        f.write(render_repos_svg(data))
+    with open(os.path.join(ASSETS_DIR, "heatmap.svg"), "w", encoding="utf-8") as f:
+        f.write(render_heatmap_svg(data))
 
-    print(f"[OK] Generated animated live telemetry SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
+    print(f"[OK] Generated 5 animated live telemetry SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
 
 
 if __name__ == "__main__":
