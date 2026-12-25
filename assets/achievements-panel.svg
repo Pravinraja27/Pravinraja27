@@ -1,21 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 198" width="1100" height="198" role="img" aria-label="Developer Achievements and Milestones">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 218" width="1100" height="218" role="img" aria-label="Developer Achievements and Milestones">
   <defs>
     <linearGradient id="acBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B19"/>
-      <stop offset="100%" stop-color="#130E29"/>
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#140B2D"/>
     </linearGradient>
+    <linearGradient id="acBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="acSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#C084FC" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="acGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="acClip">
+      <rect x="2" y="2" width="1096" height="214" rx="18"/>
+    </clipPath>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes acRace { 0% { stroke-dashoffset: 2600; } 100% { stroke-dashoffset: 0; } }
+      @keyframes acSweep { 0% { transform: translateX(-220px) skewX(-20deg); } 100% { transform: translateX(1320px) skewX(-20deg); } }
+      .acTrace { stroke-dasharray: 300 2300; animation: acRace 8.2s linear infinite; }
+      .acSweep { animation: acSweep 7.6s ease-in-out infinite; }
     </style>
   </defs>
-  <rect x="2" y="2" width="1096" height="194" rx="16" fill="url(#acBg)" stroke="#4C1D95" stroke-width="1.5"/>
-  <text x="32" y="38" class="mono" font-size="13" font-weight="700" fill="#C084FC" letter-spacing="1.4">DEVELOPER ACHIEVEMENT SYSTEM // MILESTONES</text>
-  <text x="1068" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLICK TO VIEW GITHUB ACHIEVEMENTS -&gt;</text>
-  <line x1="32" y1="52" x2="1068" y2="52" stroke="#1E293B" stroke-width="1"/>
-  <g transform="translate(32, 68)"><rect x="0" y="0" width="244" height="104" rx="12" fill="#0D1428" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="24" cy="28" r="7" fill="#00E5FF" fill-opacity="0.22" stroke="#00E5FF" stroke-width="1.5"/><text x="40" y="32" class="mono" font-size="11" font-weight="700" fill="#00E5FF" letter-spacing="0.8">CODE ARCHITECT</text><text x="18" y="64" class="sans" font-size="18" font-weight="800" fill="#F8FAFC">12 Public Repos</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">Consistent full-stack &amp; AI builds</text></g>
-<g transform="translate(296, 68)"><rect x="0" y="0" width="244" height="104" rx="12" fill="#0D1428" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="24" cy="28" r="7" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.5"/><text x="40" y="32" class="mono" font-size="11" font-weight="700" fill="#34D399" letter-spacing="0.8">DATA SCIENCE INTERN</text><text x="18" y="64" class="sans" font-size="18" font-weight="800" fill="#F8FAFC">BICS Global</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">Completed applied ML internship</text></g>
-<g transform="translate(560, 68)"><rect x="0" y="0" width="244" height="104" rx="12" fill="#0D1428" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="24" cy="28" r="7" fill="#A855F7" fill-opacity="0.22" stroke="#A855F7" stroke-width="1.5"/><text x="40" y="32" class="mono" font-size="11" font-weight="700" fill="#A855F7" letter-spacing="0.8">HACKATHON BUILDER</text><text x="18" y="64" class="sans" font-size="18" font-weight="800" fill="#F8FAFC">Hacktoberfest</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">Active community &amp; team contributor</text></g>
-<g transform="translate(824, 68)"><rect x="0" y="0" width="244" height="104" rx="12" fill="#0D1428" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1.2"/><circle cx="24" cy="28" r="7" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.5"/><text x="40" y="32" class="mono" font-size="11" font-weight="700" fill="#FBBF24" letter-spacing="0.8">OPEN SOURCE PULSE</text><text x="18" y="64" class="sans" font-size="18" font-weight="800" fill="#F8FAFC">180+ Contributions</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">15 stars across repositories</text></g>
 
+  <g clip-path="url(#acClip)">
+    <rect x="2" y="2" width="1096" height="214" rx="18" fill="url(#acBg)"/>
+    <rect class="acSweep" x="0" y="0" width="160" height="218" fill="url(#acSheen)"/>
+
+    <text x="34" y="38" class="mono" font-size="13" font-weight="700" fill="#C084FC" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLICK TO VIEW GITHUB ACHIEVEMENTS →</text>
+    <line x1="32" y1="52" x2="1068" y2="52" stroke="#2D1B54" stroke-width="1"/>
+    <g transform="translate(32, 68)"><rect x="0" y="0" width="244" height="122" rx="14" fill="#0B132A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.2"/><rect x="0" y="0" width="244" height="3" rx="1.5" fill="#00E5FF"/><circle cx="22" cy="27" r="13" fill="#00E5FF" fill-opacity="0.14" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1"/><path d="M 18 22 L 13 27 L 18 32 M 26 22 L 31 27 L 26 32 M 23 20 L 21 34" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="31" class="mono" font-size="10.2" font-weight="700" fill="#00E5FF" letter-spacing="0.8">CODE ARCHITECT</text><text x="18" y="66" class="sans" font-size="19" font-weight="900" fill="#F8FAFC">7 Public Repos</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">Top language: Python</text><rect x="18" y="102" width="208" height="5" rx="2.5" fill="#1E293B"/><rect x="18" y="102" width="95.7" height="5" rx="2.5" fill="#00E5FF"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.00s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(296, 68)"><rect x="0" y="0" width="244" height="122" rx="14" fill="#0B132A" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2"/><rect x="0" y="0" width="244" height="3" rx="1.5" fill="#34D399"/><circle cx="22" cy="27" r="13" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/><path d="M 19 19 L 25 19 M 20 19 L 20 25 L 15 33 L 29 33 L 24 25 L 24 19" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="31" class="mono" font-size="10.2" font-weight="700" fill="#34D399" letter-spacing="0.8">DATA SCIENCE INTERN</text><text x="18" y="66" class="sans" font-size="19" font-weight="900" fill="#F8FAFC">BICS Global</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">Applied ML &amp; analytics delivery</text><rect x="18" y="102" width="208" height="5" rx="2.5" fill="#1E293B"/><rect x="18" y="102" width="208.0" height="5" rx="2.5" fill="#34D399"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.55s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(560, 68)"><rect x="0" y="0" width="244" height="122" rx="14" fill="#0B132A" stroke="#C084FC" stroke-opacity="0.45" stroke-width="1.2"/><rect x="0" y="0" width="244" height="3" rx="1.5" fill="#C084FC"/><circle cx="22" cy="27" r="13" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-opacity="0.4" stroke-width="1"/><polygon points="22,18 24.4,23.5 30,24.2 25.8,28 27,33.5 22,30.5 17,33.5 18.2,28 14,24.2 19.6,23.5" fill="none" stroke="#C084FC" stroke-width="1.6" stroke-linejoin="round"/><text x="44" y="31" class="mono" font-size="10.2" font-weight="700" fill="#C084FC" letter-spacing="0.8">HACKATHON BUILDER</text><text x="18" y="66" class="sans" font-size="19" font-weight="900" fill="#F8FAFC">Hacktoberfest</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">Community &amp; team contributor</text><rect x="18" y="102" width="208" height="5" rx="2.5" fill="#1E293B"/><rect x="18" y="102" width="208.0" height="5" rx="2.5" fill="#C084FC"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.10s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(824, 68)"><rect x="0" y="0" width="244" height="122" rx="14" fill="#0B132A" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1.2"/><rect x="0" y="0" width="244" height="3" rx="1.5" fill="#FBBF24"/><circle cx="22" cy="27" r="13" fill="#FBBF24" fill-opacity="0.14" stroke="#FBBF24" stroke-opacity="0.4" stroke-width="1"/><path d="M 14 28 L 18 28 L 20.5 21 L 23.5 33 L 26 26 L 30 26" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="31" class="mono" font-size="10.2" font-weight="700" fill="#FBBF24" letter-spacing="0.8">OPEN SOURCE PULSE</text><text x="18" y="66" class="sans" font-size="19" font-weight="900" fill="#F8FAFC">33 Active</text><text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">1 follower(s) • 0 star(s)</text><rect x="18" y="102" width="208" height="5" rx="2.5" fill="#1E293B"/><rect x="18" y="102" width="68.6" height="5" rx="2.5" fill="#FBBF24"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.65s" repeatCount="indefinite"/></rect></g>
+
+  </g>
+
+  <rect x="2" y="2" width="1096" height="214" rx="18" fill="none" stroke="#4C1D95" stroke-width="1.5"/>
+  <rect class="acTrace" x="2" y="2" width="1096" height="214" rx="18" fill="none" stroke="url(#acBorder)" stroke-width="2" filter="url(#acGlow)"/>
 </svg>

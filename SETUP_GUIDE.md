@@ -1,4 +1,4 @@
-# PRAVIN RAJA — GitHub Profile 4.0 Deployment Guide
+# PRAVIN RAJA — Animated GitHub Profile Deployment Guide
 
 ## 1. Upload Files to `Pravinraja27/Pravinraja27`
 Extract this ZIP and push (or upload) all files to the root of your `Pravinraja27/Pravinraja27` repository, preserving the folder structure:

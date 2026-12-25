@@ -1,60 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 185" width="1100" height="185" role="img" aria-label="Pravin Raja Developer Journey Timeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="1100" height="220" role="img" aria-label="Pravin Raja Animated Developer Journey Timeline">
   <defs>
     <linearGradient id="tBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B19"/>
-      <stop offset="100%" stop-color="#11152D"/>
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#130E29"/>
     </linearGradient>
     <linearGradient id="tTrack" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="35%" stop-color="#3B82F6"/>
-      <stop offset="70%" stop-color="#8B5CF6"/>
+      <stop offset="33%" stop-color="#3B82F6"/>
+      <stop offset="66%" stop-color="#8B5CF6"/>
       <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
-    <filter id="tGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="tGlow" x="-35%" y="-35%" width="170%" height="170%">
       <feGaussianBlur stdDeviation="4" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
-      @keyframes pulseNode { 0%, 100% { r: 11; opacity: 1; } 50% { r: 14; opacity: 0.7; } }
-      @keyframes travel { 0% { cx: 145; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { cx: 955; opacity: 0; } }
-      .pNode { animation: pulseNode 2.6s ease-in-out infinite; }
-      .spark { animation: travel 4s linear infinite; }
+      @keyframes dashFlow { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+      @keyframes floatCard1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+      @keyframes floatCard2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(4px); } }
+      @keyframes borderRaceT { 0% { stroke-dashoffset: 2600; } 100% { stroke-dashoffset: 0; } }
+      .flowLine { stroke-dasharray: 8 8; animation: dashFlow 1.2s linear infinite; }
+      .fc1 { animation: floatCard1 4.2s ease-in-out infinite; }
+      .fc2 { animation: floatCard2 4.6s ease-in-out infinite; }
+      .tTrace { stroke-dasharray: 320 2280; animation: borderRaceT 8.5s linear infinite; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="1096" height="181" rx="16" fill="url(#tBg)" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1096" height="216" rx="18" fill="url(#tBg)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect class="tTrace" x="2" y="2" width="1096" height="216" rx="18" fill="none" stroke="url(#tTrack)" stroke-width="2.2" filter="url(#tGlow)"/>
 
-  <line x1="145" y1="74" x2="955" y2="74" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-  <line x1="145" y1="74" x2="955" y2="74" stroke="url(#tTrack)" stroke-width="3" stroke-linecap="round"/>
-  <circle class="spark" cx="145" cy="74" r="5" fill="#FFFFFF" filter="url(#tGlow)"/>
+  <!-- Header -->
+  <text x="34" y="32" class="mono" font-size="11.5" font-weight="700" fill="#00E5FF" letter-spacing="1.6">PROGRESSION ROADMAP // CONTINUOUS EVOLUTION</text>
+  <text x="1066" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">LIVE TRACK</text>
 
-  <circle cx="145" cy="74" r="18" fill="#00E5FF" fill-opacity="0.14"/>
-  <circle cx="145" cy="74" r="10" fill="#00E5FF" filter="url(#tGlow)"/>
-  <text x="145" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#00E5FF">PHASE 01</text>
-  <text x="145" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Foundations</text>
-  <text x="145" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">CSE Core, Java, Python</text>
-  <text x="145" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">&amp; DSA Problem Solving</text>
+  <!-- Main Highway Track -->
+  <line x1="145" y1="78" x2="955" y2="78" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="145" y1="78" x2="955" y2="78" stroke="url(#tTrack)" stroke-width="3.2" stroke-linecap="round"/>
+  <line class="flowLine" x1="145" y1="78" x2="955" y2="78" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
 
-  <circle cx="415" cy="74" r="18" fill="#3B82F6" fill-opacity="0.14"/>
-  <circle cx="415" cy="74" r="10" fill="#3B82F6" filter="url(#tGlow)"/>
-  <text x="415" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#60A5FA">PHASE 02</text>
-  <text x="415" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Building Projects</text>
-  <text x="415" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Full-Stack Web Apps,</text>
-  <text x="415" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">AI/ML &amp; Browser Tools</text>
+  <!-- Multiple Traveling Energy Pulses Along Track -->
+  <circle cx="145" cy="78" r="5" fill="#FFFFFF" filter="url(#tGlow)">
+    <animate attributeName="cx" values="145;955" dur="3.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="145" cy="78" r="4" fill="#00E5FF" filter="url(#tGlow)">
+    <animate attributeName="cx" values="145;955" dur="3.4s" begin="-1.7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.4s" begin="-1.7s" repeatCount="indefinite"/>
+  </circle>
 
-  <circle cx="685" cy="74" r="18" fill="#8B5CF6" fill-opacity="0.14"/>
-  <circle cx="685" cy="74" r="10" fill="#8B5CF6" filter="url(#tGlow)"/>
-  <text x="685" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#A78BFA">PHASE 03</text>
-  <text x="685" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Collaborating</text>
-  <text x="685" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Data Science Internship,</text>
-  <text x="685" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Hackathons &amp; Team Git</text>
+  <!-- Phase 01 -->
+  <g>
+    <circle cx="145" cy="78" r="18" fill="#00E5FF" fill-opacity="0.16"/>
+    <circle cx="145" cy="78" r="10" fill="#00E5FF" filter="url(#tGlow)"/>
+    <circle cx="145" cy="78" r="4" fill="#050916"/>
+    <text x="145" y="54" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#00E5FF">PHASE 01</text>
+    <g class="fc1">
+      <rect x="42" y="110" width="206" height="84" rx="12" fill="#0C142B" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1.2"/>
+      <rect x="42" y="110" width="206" height="3" rx="1.5" fill="#00E5FF"/>
+      <text x="145" y="138" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Foundations</text>
+      <text x="145" y="160" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">CSE Core, Java, Python</text>
+      <text x="145" y="177" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">&amp; DSA Problem Solving</text>
+    </g>
+  </g>
 
-  <circle class="pNode" cx="955" cy="74" r="12" fill="#EC4899" fill-opacity="0.28"/>
-  <circle cx="955" cy="74" r="10" fill="#EC4899" filter="url(#tGlow)"/>
-  <text x="955" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F472B6">PHASE 04 [ACTIVE]</text>
-  <text x="955" y="114" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Next Level</text>
-  <text x="955" y="135" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Production Engineering,</text>
-  <text x="955" y="152" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Cloud &amp; Applied AI</text>
+  <!-- Phase 02 -->
+  <g>
+    <circle cx="415" cy="78" r="18" fill="#3B82F6" fill-opacity="0.16"/>
+    <circle cx="415" cy="78" r="10" fill="#3B82F6" filter="url(#tGlow)"/>
+    <circle cx="415" cy="78" r="4" fill="#050916"/>
+    <text x="415" y="54" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#60A5FA">PHASE 02</text>
+    <g class="fc2">
+      <rect x="312" y="110" width="206" height="84" rx="12" fill="#0C142B" stroke="#3B82F6" stroke-opacity="0.4" stroke-width="1.2"/>
+      <rect x="312" y="110" width="206" height="3" rx="1.5" fill="#3B82F6"/>
+      <text x="415" y="138" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Building Projects</text>
+      <text x="415" y="160" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Full-Stack Web Apps,</text>
+      <text x="415" y="177" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">AI/ML &amp; Automation</text>
+    </g>
+  </g>
+
+  <!-- Phase 03 -->
+  <g>
+    <circle cx="685" cy="78" r="18" fill="#8B5CF6" fill-opacity="0.16"/>
+    <circle cx="685" cy="78" r="10" fill="#8B5CF6" filter="url(#tGlow)"/>
+    <circle cx="685" cy="78" r="4" fill="#050916"/>
+    <text x="685" y="54" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A78BFA">PHASE 03</text>
+    <g class="fc1">
+      <rect x="582" y="110" width="206" height="84" rx="12" fill="#0C142B" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1.2"/>
+      <rect x="582" y="110" width="206" height="3" rx="1.5" fill="#8B5CF6"/>
+      <text x="685" y="138" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Collaborating</text>
+      <text x="685" y="160" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Data Science Internship,</text>
+      <text x="685" y="177" text-anchor="middle" class="sans" font-size="12" fill="#94A3B8">Hackathons &amp; Team Git</text>
+    </g>
+  </g>
+
+  <!-- Phase 04 (Active Sonar Ping) -->
+  <g>
+    <circle cx="955" cy="78" r="12" fill="none" stroke="#EC4899" stroke-width="2">
+      <animate attributeName="r" values="11;28;11" dur="2.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0;0.85" dur="2.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="955" cy="78" r="12" fill="none" stroke="#00E5FF" stroke-width="1.5">
+      <animate attributeName="r" values="11;28;11" dur="2.3s" begin="-1.15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2.3s" begin="-1.15s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="955" cy="78" r="10" fill="#EC4899" filter="url(#tGlow)"/>
+    <circle cx="955" cy="78" r="4" fill="#FFFFFF"/>
+    <text x="955" y="54" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F472B6">PHASE 04 ● ACTIVE</text>
+    <g class="fc2">
+      <rect x="852" y="110" width="206" height="84" rx="12" fill="#130E29" stroke="#EC4899" stroke-opacity="0.7" stroke-width="1.5"/>
+      <rect x="852" y="110" width="206" height="3" rx="1.5" fill="url(#tTrack)"/>
+      <text x="955" y="138" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="#F8FAFC">Next Level</text>
+      <text x="955" y="160" text-anchor="middle" class="sans" font-size="12" fill="#CBD5E1">Production Engineering,</text>
+      <text x="955" y="177" text-anchor="middle" class="sans" font-size="12" fill="#CBD5E1">Cloud &amp; Applied AI</text>
+    </g>
+  </g>
 </svg>

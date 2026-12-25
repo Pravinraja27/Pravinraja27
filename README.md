@@ -1,40 +1,51 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="PRAVIN RAJA - Ultimate Cyber Developer Banner">
+  <img src="assets/header.svg" width="100%" alt="PRAVIN RAJA - Animated Cyber Developer Banner">
 </p>
 
 <p align="center">
   <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/SYSTEM-ONLINE-10B981?style=for-the-badge&logo=statuspage&logoColor=white" alt="System Online"></a>
   <img src="https://komarev.com/ghpvc/?username=Pravinraja27&style=for-the-badge&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views">
   <img src="https://img.shields.io/github/followers/Pravinraja27?style=for-the-badge&color=2563EB&label=FOLLOWERS" alt="GitHub followers">
-  <img src="https://img.shields.io/badge/EDITION-4.0%20CYBER-00E5FF?style=for-the-badge&labelColor=0F172A" alt="Profile Edition 4.0">
+  <img src="https://img.shields.io/badge/OPEN%20TO-COLLAB-00E5FF?style=for-the-badge&labelColor=0F172A" alt="Open to collaborate">
 </p>
 
----
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
 ## `01` // ABOUT ME & DEVELOPER CONSOLE
 
-<img align="right" width="46%" src="assets/terminal.svg" alt="Animated Developer Console">
+<img align="right" width="48%" src="assets/terminal.svg" alt="Animated Developer Console">
 
 Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused on building practical software, full-stack web applications, and AI/ML solutions.
 
 - 🎓 **Computer Science & Engineering** undergraduate
-- ☕ Building core logic and DSA foundations in **Java** and **Python**
+- ☕ Building core logic & DSA foundations in **Java** and **Python**
 - 🌐 Developing **Full-Stack Web Applications** (Django, Flask, FastAPI, React, Next.js)
-- 🤖 Exploring **Artificial Intelligence & Machine Learning** with practical deployments
+- 🤖 Exploring **Artificial Intelligence & Machine Learning** with real-world deployments
 - 🗄️ Working with relational & vector databases (**MySQL, PostgreSQL, MongoDB, FAISS**)
-- 🎯 **Mission:** Turning curiosity and ideas into reliable, scalable code
+- ⚡ **Currently:** Solving algorithmic tracks, shipping AI web apps & learning cloud engineering
+- 🎯 **Mission:** Turning curiosity and bold ideas into reliable, scalable software
 
 <br clear="right"/>
 
----
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
-## `02` // TECH ARSENAL
+## `02` // TECH ARSENAL & FOCUS MATRIX
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=java,python,js,html,css,react,nextjs,fastapi,django,flask,mysql,postgres,mongodb,docker,git,github,vscode,eclipse&perline=9" alt="Technology and tool icons">
 </p>
 
----
+<p align="center">
+  <img src="assets/skills-matrix.svg" width="100%" alt="Animated Skills Focus Matrix and Neural Radar">
+</p>
+
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
 ## `03` // FEATURED PROJECTS
 
@@ -47,7 +58,9 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
 </p>
 
----
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
 ## `04` // DEVELOPER JOURNEY
 
@@ -55,17 +68,17 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/timeline.svg" width="100%" alt="Animated Developer Journey Timeline">
 </p>
 
----
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
 ## `05` // LIVE GITHUB ANALYTICS
 
-> Self-hosted telemetry automatically updated every 6 hours via GitHub Actions — zero broken external stat cards.
+> Self-hosted animated telemetry automatically synced every 6 hours via GitHub Actions — zero broken external stat cards.
 
 <p align="center">
   <img src="assets/dashboard.svg" width="100%" alt="Live GitHub Analytics Dashboard">
 </p>
-
----
 
 ## `06` // ACTIVITY FEED
 
@@ -75,8 +88,6 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
 </p>
 
----
-
 ## `07` // ACHIEVEMENTS & MILESTONES
 
 <p align="center">
@@ -85,7 +96,9 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
 </p>
 
----
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
 ## `08` // CONTRIBUTION SNAKE
 
@@ -93,13 +106,16 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="https://raw.githubusercontent.com/Pravinraja27/Pravinraja27/output/github-contribution-grid-snake-dark.svg" alt="Animated Cyber GitHub Contribution Snake">
 </p>
 
----
+<p align="center">
+  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
+</p>
 
 ## `09` // CONNECT
 
 <p align="center">
   <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/GitHub-Pravinraja27-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
   <a href="https://www.linkedin.com/in/pravinraja2705/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn profile"></a>
+  <a href="https://github.com/Pravinraja27?tab=repositories"><img src="https://img.shields.io/badge/Projects-Explore-7C3AED?style=for-the-badge&logo=rocket&logoColor=white" alt="Explore Repositories"></a>
 </p>
 
 <p align="center"><i>"Great things are built one line of code at a time."</i></p>

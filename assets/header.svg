@@ -1,155 +1,466 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="PRAVIN RAJA - Software Developer Cyber Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="PRAVIN RAJA - Software Developer Animated Cyber Banner">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050816"/>
-      <stop offset="50%" stop-color="#0B1124"/>
-      <stop offset="100%" stop-color="#130B29"/>
+      <stop offset="0%" stop-color="#040712"/>
+      <stop offset="45%" stop-color="#091026"/>
+      <stop offset="100%" stop-color="#140A2B"/>
     </linearGradient>
+
+    <linearGradient id="nameShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="30%" stop-color="#E2E8F0"/>
+      <stop offset="46%" stop-color="#00E5FF"/>
+      <stop offset="54%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#C084FC"/>
+      <stop offset="80%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+      <animate attributeName="x1" values="-100%;100%" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;200%" dur="5.5s" repeatCount="indefinite"/>
+    </linearGradient>
+
     <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="50%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#A855F7"/>
+      <stop offset="35%" stop-color="#3B82F6"/>
+      <stop offset="70%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.7"/>
-      <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.7"/>
+
+    <linearGradient id="borderTrace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
-    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.45"/>
+
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="radarWedge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.5"/>
       <stop offset="55%" stop-color="#2563EB" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#040712" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="cyberGrid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55"/>
+
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#0EA5E9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#040712" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#040712" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="cyberGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E3A5F" stroke-width="0.7" stroke-opacity="0.42"/>
+      <circle cx="0" cy="0" r="1" fill="#00E5FF" fill-opacity="0.22"/>
     </pattern>
-    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
     <clipPath id="cardClip">
-      <rect x="2" y="2" width="1196" height="316" rx="18"/>
+      <rect x="2" y="2" width="1196" height="336" rx="20"/>
     </clipPath>
+
+    <clipPath id="coreClip">
+      <circle cx="962" cy="170" r="78"/>
+    </clipPath>
+
+    <!-- Orbital & network paths for animateMotion -->
+    <path id="netPathA" d="M 62 56 L 190 36 L 325 84 L 485 40 L 635 96 L 760 52 L 845 122"/>
+    <path id="netPathB" d="M 520 296 L 675 246 L 792 276 L 870 218"/>
+    <path id="netPathC" d="M 1068 54 L 1146 112 L 1122 268 L 1038 296"/>
+    <path id="orbitEll1" d="M -140 0 A 140 54 0 1 0 140 0 A 140 54 0 1 0 -140 0"/>
+    <path id="orbitEll2" d="M -126 0 A 126 46 0 1 0 126 0 A 126 46 0 1 0 -126 0"/>
+
     <style>
       .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif; }
-      @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-      @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-      @keyframes floatAlt { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
-      @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-      @keyframes scanSweep { 0% { transform: translateX(-220px); opacity: 0; } 20% { opacity: 0.25; } 80% { opacity: 0.25; } 100% { transform: translateX(1250px); opacity: 0; } }
-      @keyframes barPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-      .pulse { animation: pulseDot 2s ease-in-out infinite; }
-      .float1 { animation: floatSlow 4.5s ease-in-out infinite; }
-      .float2 { animation: floatAlt 5.5s ease-in-out infinite; }
-      .spin1 { transform-origin: 965px 160px; animation: spinSlow 24s linear infinite; }
-      .spin2 { transform-origin: 965px 160px; animation: spinRev 18s linear infinite; }
-      .scanline { animation: scanSweep 7s linear infinite; }
-      .seg1 { animation: barPulse 2.4s ease-in-out 0.0s infinite; }
-      .seg2 { animation: barPulse 2.4s ease-in-out 0.15s infinite; }
-      .seg3 { animation: barPulse 2.4s ease-in-out 0.30s infinite; }
-      .seg4 { animation: barPulse 2.4s ease-in-out 0.45s infinite; }
-      .seg5 { animation: barPulse 2.4s ease-in-out 0.60s infinite; }
-      .seg6 { animation: barPulse 2.4s ease-in-out 0.75s infinite; }
-      .seg7 { animation: barPulse 2.4s ease-in-out 0.90s infinite; }
-      .seg8 { animation: barPulse 2.4s ease-in-out 1.05s infinite; }
-      .seg9 { animation: barPulse 2.4s ease-in-out 1.20s infinite; }
-      .seg10 { animation: barPulse 2.4s ease-in-out 1.35s infinite; }
+
+      @keyframes gridDrift {
+        from { transform: translate(0px, 0px); }
+        to { transform: translate(-40px, -40px); }
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes floatAlt {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(7px); }
+      }
+      @keyframes sheenSweep {
+        0% { transform: translateX(-280px) skewX(-20deg); opacity: 0; }
+        18% { opacity: 1; }
+        68% { opacity: 1; }
+        100% { transform: translateX(1480px) skewX(-20deg); opacity: 0; }
+      }
+      @keyframes borderRace {
+        0% { stroke-dashoffset: 3100; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes glitchCyan {
+        0%, 88%, 100% { opacity: 0; transform: translate(0px, 0px); }
+        90% { opacity: 0.65; transform: translate(-3px, -1px); }
+        92% { opacity: 0; transform: translate(2px, 1px); }
+        94% { opacity: 0.5; transform: translate(-2px, 0px); }
+        96% { opacity: 0; }
+      }
+      @keyframes glitchPink {
+        0%, 88%, 100% { opacity: 0; transform: translate(0px, 0px); }
+        90% { opacity: 0.55; transform: translate(3px, 1px); }
+        92% { opacity: 0; transform: translate(-2px, -1px); }
+        94% { opacity: 0.45; transform: translate(2px, 0px); }
+        96% { opacity: 0; }
+      }
+      @keyframes role1 {
+        0%, 20% { opacity: 1; transform: translateY(0px); }
+        24%, 96% { opacity: 0; transform: translateY(-10px); }
+        100% { opacity: 1; transform: translateY(0px); }
+      }
+      @keyframes role2 {
+        0%, 22% { opacity: 0; transform: translateY(10px); }
+        26%, 45% { opacity: 1; transform: translateY(0px); }
+        49%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      @keyframes role3 {
+        0%, 47% { opacity: 0; transform: translateY(10px); }
+        51%, 70% { opacity: 1; transform: translateY(0px); }
+        74%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      @keyframes role4 {
+        0%, 72% { opacity: 0; transform: translateY(10px); }
+        76%, 95% { opacity: 1; transform: translateY(0px); }
+        99%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      @keyframes barWave {
+        0%, 100% { opacity: 0.25; }
+        50% { opacity: 1; }
+      }
+      @keyframes cursorSync {
+        0%, 20% { transform: translateX(0px); }
+        25%, 45% { transform: translateX(12px); }
+        50%, 70% { transform: translateX(-46px); }
+        75%, 95% { transform: translateX(88px); }
+        100% { transform: translateX(0px); }
+      }
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes cornerPulse {
+        0%, 100% { stroke-opacity: 0.95; }
+        50% { stroke-opacity: 0.35; }
+      }
+
+      .gridLayer { animation: gridDrift 8s linear infinite; }
+      .float1 { animation: floatSlow 4.8s ease-in-out infinite; }
+      .float2 { animation: floatAlt 5.6s ease-in-out infinite; }
+      .sheen { animation: sheenSweep 6.5s ease-in-out infinite; }
+      .trace { stroke-dasharray: 420 2680; animation: borderRace 7s linear infinite; }
+      .trace2 { stroke-dasharray: 280 2820; animation: borderRace 7s linear -3.5s infinite; }
+      .gCyan { animation: glitchCyan 6s infinite; }
+      .gPink { animation: glitchPink 6s infinite; }
+      .r1 { animation: role1 12s ease-in-out infinite; }
+      .r2 { animation: role2 12s ease-in-out infinite; }
+      .r3 { animation: role3 12s ease-in-out infinite; }
+      .r4 { animation: role4 12s ease-in-out infinite; }
+      .cursor { animation: blinkCursor 0.9s step-end infinite, cursorSync 12s ease-in-out infinite; }
+      .corner { animation: cornerPulse 2.8s ease-in-out infinite; }
+      .eq1 { animation: barWave 1.8s ease-in-out 0.00s infinite; }
+      .eq2 { animation: barWave 1.8s ease-in-out 0.12s infinite; }
+      .eq3 { animation: barWave 1.8s ease-in-out 0.24s infinite; }
+      .eq4 { animation: barWave 1.8s ease-in-out 0.36s infinite; }
+      .eq5 { animation: barWave 1.8s ease-in-out 0.48s infinite; }
+      .eq6 { animation: barWave 1.8s ease-in-out 0.60s infinite; }
+      .eq7 { animation: barWave 1.8s ease-in-out 0.72s infinite; }
+      .eq8 { animation: barWave 1.8s ease-in-out 0.84s infinite; }
+      .eq9 { animation: barWave 1.8s ease-in-out 0.96s infinite; }
+      .eq10 { animation: barWave 1.8s ease-in-out 1.08s infinite; }
+      .eq11 { animation: barWave 1.8s ease-in-out 1.20s infinite; }
+      .eq12 { animation: barWave 1.8s ease-in-out 1.32s infinite; }
     </style>
   </defs>
 
   <g clip-path="url(#cardClip)">
-    <rect width="1200" height="320" fill="url(#bgGrad)"/>
-    <rect width="1200" height="320" fill="url(#cyberGrid)"/>
+    <!-- Deep Space Cyber Background -->
+    <rect width="1200" height="340" fill="url(#bgGrad)"/>
 
-    <circle cx="965" cy="160" r="190" fill="url(#orbGlow)"/>
-    <circle cx="140" cy="60" r="160" fill="#00E5FF" fill-opacity="0.05"/>
-
-    <rect class="scanline" x="0" y="0" width="140" height="320" fill="url(#cyberGrad)" fill-opacity="0.08"/>
-
-    <!-- Interactive Cyber Particle Constellation Network -->
-    <g stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1">
-      <line x1="70" y1="54" x2="185" y2="38"/>
-      <line x1="185" y1="38" x2="310" y2="78"/>
-      <line x1="310" y1="78" x2="465" y2="44"/>
-      <line x1="465" y1="44" x2="620" y2="92"/>
-      <line x1="620" y1="92" x2="740" y2="56"/>
-      <line x1="740" y1="56" x2="835" y2="128"/>
-      <line x1="620" y1="92" x2="688" y2="215"/>
-      <line x1="688" y1="215" x2="540" y2="274"/>
-      <line x1="540" y1="274" x2="765" y2="262"/>
-      <line x1="765" y1="262" x2="835" y2="128"/>
-      <line x1="1080" y1="48" x2="1148" y2="108"/>
-      <line x1="1148" y1="108" x2="1116" y2="256"/>
+    <!-- Drifting Infinite Cyber Grid -->
+    <g class="gridLayer">
+      <rect x="-40" y="-40" width="1280" height="420" fill="url(#cyberGrid)"/>
     </g>
 
+    <!-- Breathing Nebula Energy Orbs -->
+    <circle cx="962" cy="170" r="215" fill="url(#orbViolet)">
+      <animate attributeName="r" values="195;235;195" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="70" r="170" fill="url(#orbCyan)">
+      <animate attributeName="cx" values="150;220;150" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="70;110;70" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="720" cy="300" r="150" fill="url(#orbPink)">
+      <animate attributeName="cx" values="720;640;720" dur="9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Subtle Vertical Code Rain Pulses (Background Depth) -->
+    <g stroke-width="1.2" stroke-linecap="round" opacity="0.24">
+      <line x1="590" y1="0" x2="590" y2="55" stroke="#00E5FF">
+        <animate attributeName="y1" values="-60;340" dur="5.2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="-5;395" dur="5.2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="710" y1="0" x2="710" y2="70" stroke="#A855F7">
+        <animate attributeName="y1" values="-80;340" dur="6.4s" begin="-2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="-10;410" dur="6.4s" begin="-2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="818" y1="0" x2="818" y2="48" stroke="#38BDF8">
+        <animate attributeName="y1" values="-50;340" dur="4.4s" begin="-1s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="-2;388" dur="4.4s" begin="-1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="1158" y1="0" x2="1158" y2="60" stroke="#EC4899">
+        <animate attributeName="y1" values="-60;340" dur="5.8s" begin="-3s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="0;400" dur="5.8s" begin="-3s" repeatCount="indefinite"/>
+      </line>
+    </g>
+
+    <!-- Sweeping Holographic Light Sheen -->
+    <rect class="sheen" x="0" y="0" width="210" height="340" fill="url(#sheenGrad)"/>
+
+    <!-- Constellation Neural Network -->
+    <g fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1">
+      <use href="#netPathA"/>
+      <use href="#netPathB"/>
+      <use href="#netPathC"/>
+      <line x1="635" y1="96" x2="675" y2="246"/>
+      <line x1="325" y1="84" x2="520" y2="296" stroke-opacity="0.12" stroke-dasharray="4 6"/>
+    </g>
+
+    <!-- Traveling Data Packets Along Network Edges -->
+    <g filter="url(#neonGlow)">
+      <circle r="3.5" fill="#00E5FF">
+        <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#netPathA"/>
+        </animateMotion>
+      </circle>
+      <circle r="2.8" fill="#C084FC">
+        <animateMotion dur="5s" begin="-2.2s" repeatCount="indefinite">
+          <mpath href="#netPathB"/>
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#EC4899">
+        <animateMotion dur="5.5s" begin="-1.3s" repeatCount="indefinite">
+          <mpath href="#netPathC"/>
+        </animateMotion>
+      </circle>
+    </g>
+
+    <!-- Floating Constellation Nodes -->
     <g class="float1" filter="url(#neonGlow)">
-      <circle cx="70" cy="54" r="3" fill="#00E5FF"/>
-      <circle cx="310" cy="78" r="2.5" fill="#60A5FA"/>
-      <circle cx="620" cy="92" r="3.2" fill="#A855F7"/>
-      <circle cx="765" cy="262" r="2.8" fill="#00E5FF"/>
-      <circle cx="1148" cy="108" r="3" fill="#EC4899"/>
+      <circle cx="62" cy="56" r="2.8" fill="#00E5FF"/>
+      <circle cx="325" cy="84" r="2.4" fill="#60A5FA"/>
+      <circle cx="635" cy="96" r="3.2" fill="#A855F7"/>
+      <circle cx="792" cy="276" r="2.8" fill="#00E5FF"/>
+      <circle cx="1146" cy="112" r="3" fill="#EC4899"/>
     </g>
     <g class="float2" filter="url(#neonGlow)">
-      <circle cx="185" cy="38" r="2.2" fill="#38BDF8"/>
-      <circle cx="465" cy="44" r="2.8" fill="#818CF8"/>
-      <circle cx="740" cy="56" r="2.5" fill="#00E5FF"/>
-      <circle cx="688" cy="215" r="3" fill="#C084FC"/>
-      <circle cx="540" cy="274" r="2.4" fill="#3B82F6"/>
-      <circle cx="1080" cy="48" r="2.5" fill="#00E5FF"/>
-      <circle cx="1116" cy="256" r="3" fill="#A855F7"/>
+      <circle cx="190" cy="36" r="2.2" fill="#38BDF8"/>
+      <circle cx="485" cy="40" r="2.8" fill="#818CF8"/>
+      <circle cx="760" cy="52" r="2.5" fill="#00E5FF"/>
+      <circle cx="675" cy="246" r="3" fill="#C084FC"/>
+      <circle cx="520" cy="296" r="2.4" fill="#3B82F6"/>
+      <circle cx="1068" cy="54" r="2.5" fill="#00E5FF"/>
+      <circle cx="1122" cy="268" r="3" fill="#A855F7"/>
     </g>
 
-    <!-- Right-side Holographic Cyber Core -->
+    <!-- Holographic Gyroscopic Cyber Core (SMIL-centered for flawless cross-browser orbit) -->
     <g>
-      <circle class="spin1" cx="965" cy="160" r="102" fill="none" stroke="url(#cyberGrad)" stroke-width="1.5" stroke-dasharray="6 9" stroke-opacity="0.75"/>
-      <circle class="spin2" cx="965" cy="160" r="76" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-dasharray="18 10" stroke-opacity="0.5"/>
-      <ellipse cx="965" cy="160" rx="135" ry="52" transform="rotate(-24 965 160)" fill="none" stroke="url(#cyberGrad)" stroke-width="2" stroke-opacity="0.85" filter="url(#neonGlow)"/>
-      <ellipse cx="965" cy="160" rx="125" ry="46" transform="rotate(28 965 160)" fill="none" stroke="url(#borderGrad)" stroke-width="1.8" stroke-opacity="0.75"/>
-      <circle cx="965" cy="160" r="34" fill="#0B1124" stroke="#00E5FF" stroke-width="1.8" stroke-opacity="0.8"/>
-      <text x="965" y="156" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#00E5FF">&lt;/&gt;</text>
-      <text x="965" y="172" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#CBD5E1">v4.0</text>
-      <circle cx="965" cy="58" r="4.5" fill="#00E5FF" filter="url(#neonGlow)" class="spin1"/>
+      <!-- Expanding Sonar Ring -->
+      <circle cx="962" cy="170" r="46" fill="none" stroke="#00E5FF" stroke-width="1.2">
+        <animate attributeName="r" values="42;126" dur="3.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;0" dur="3.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="962" cy="170" r="46" fill="none" stroke="#A855F7" stroke-width="1">
+        <animate attributeName="r" values="42;126" dur="3.8s" begin="-1.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="3.8s" begin="-1.9s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Rotating Radar Sweep Inside Core -->
+      <g clip-path="url(#coreClip)">
+        <g>
+          <path d="M 962 170 L 1040 170 A 78 78 0 0 0 1002 103 Z" fill="url(#radarWedge)"/>
+          <animateTransform attributeName="transform" type="rotate" from="0 962 170" to="360 962 170" dur="4.5s" repeatCount="indefinite"/>
+        </g>
+      </g>
+
+      <!-- Outer Reticle Ring -->
+      <g>
+        <circle cx="962" cy="170" r="108" fill="none" stroke="url(#cyberGrad)" stroke-width="1.8" stroke-dasharray="10 8 3 8" stroke-opacity="0.8"/>
+        <circle cx="962" cy="62" r="4" fill="#00E5FF" filter="url(#neonGlow)"/>
+        <circle cx="962" cy="278" r="3" fill="#EC4899" filter="url(#neonGlow)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 962 170" to="360 962 170" dur="18s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Inner Counter-Rotating Ring -->
+      <g>
+        <circle cx="962" cy="170" r="80" fill="none" stroke="#00E5FF" stroke-width="1.4" stroke-dasharray="28 14 8 14" stroke-opacity="0.65"/>
+        <animateTransform attributeName="transform" type="rotate" from="360 962 170" to="0 962 170" dur="12s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Rotating Wireframe Hexagon -->
+      <g>
+        <polygon points="962,110 1014,140 1014,200 962,230 910,200 910,140" fill="none" stroke="#A855F7" stroke-width="1.2" stroke-opacity="0.65"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 962 170" to="360 962 170" dur="22s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Tilted Ellipse Orbit 1 with Orbiting Glowing Satellite -->
+      <g transform="translate(962 170) rotate(-24)">
+        <use href="#orbitEll1" fill="none" stroke="url(#cyberGrad)" stroke-width="2" stroke-opacity="0.85" filter="url(#neonGlow)"/>
+        <circle r="5" fill="#00E5FF" filter="url(#softGlow)">
+          <animateMotion dur="5.2s" repeatCount="indefinite">
+            <mpath href="#orbitEll1"/>
+          </animateMotion>
+        </circle>
+        <circle r="2.5" fill="#FFFFFF">
+          <animateMotion dur="5.2s" repeatCount="indefinite">
+            <mpath href="#orbitEll1"/>
+          </animateMotion>
+        </circle>
+      </g>
+
+      <!-- Tilted Ellipse Orbit 2 with Counter-Orbiting Satellite -->
+      <g transform="translate(962 170) rotate(28)">
+        <use href="#orbitEll2" fill="none" stroke="#EC4899" stroke-width="1.6" stroke-opacity="0.7" filter="url(#neonGlow)"/>
+        <circle r="4.2" fill="#EC4899" filter="url(#softGlow)">
+          <animateMotion dur="6.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" repeatCount="indefinite">
+            <mpath href="#orbitEll2"/>
+          </animateMotion>
+        </circle>
+        <circle r="2" fill="#FFFFFF">
+          <animateMotion dur="6.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" repeatCount="indefinite">
+            <mpath href="#orbitEll2"/>
+          </animateMotion>
+        </circle>
+      </g>
+
+      <!-- Central Cyber Emblem -->
+      <circle cx="962" cy="170" r="38" fill="#080E21" stroke="url(#cyberGrad)" stroke-width="2" filter="url(#neonGlow)"/>
+      <circle cx="962" cy="170" r="32" fill="none" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="962" y="168" text-anchor="middle" class="mono" font-size="16" font-weight="800" fill="#00E5FF" filter="url(#neonGlow)">&lt;/&gt;</text>
+      <!-- Mini Live Pulse Equalizer Inside Core -->
+      <g transform="translate(946, 178)">
+        <rect x="0" y="2" width="3.5" height="6" rx="1.5" fill="#00E5FF">
+          <animate attributeName="height" values="3;9;3" dur="1.1s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="6;0;6" dur="1.1s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="7" y="0" width="3.5" height="9" rx="1.5" fill="#3B82F6">
+          <animate attributeName="height" values="8;3;8" dur="0.9s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="1;6;1" dur="0.9s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="14" y="1" width="3.5" height="8" rx="1.5" fill="#A855F7">
+          <animate attributeName="height" values="4;10;4" dur="1.25s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="5;-1;5" dur="1.25s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="21" y="3" width="3.5" height="6" rx="1.5" fill="#EC4899">
+          <animate attributeName="height" values="9;3;9" dur="1.0s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="0;6;0" dur="1.0s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="28" y="2" width="3.5" height="7" rx="1.5" fill="#00E5FF">
+          <animate attributeName="height" values="3;8;3" dur="1.3s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="6;1;6" dur="1.3s" repeatCount="indefinite"/>
+        </rect>
+      </g>
     </g>
 
-    <!-- System Status Pill -->
-    <rect x="64" y="46" width="168" height="28" rx="14" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="84" cy="60" r="4.5" fill="#10B981" class="pulse" filter="url(#neonGlow)"/>
-    <text x="98" y="64" class="mono" font-size="11.5" font-weight="700" fill="#34D399" letter-spacing="1.8">SYSTEM ONLINE</text>
-
-    <!-- Main Name Title -->
-    <text x="64" y="138" class="sans" font-size="56" font-weight="800" fill="#F8FAFC" letter-spacing="3">PRAVIN RAJA</text>
-    <rect x="64" y="152" width="445" height="4" rx="2" fill="url(#cyberGrad)" filter="url(#neonGlow)"/>
-
-    <!-- Subtitle & Roles -->
-    <text x="64" y="188" class="mono" font-size="18" font-weight="700" fill="#00E5FF" letter-spacing="3.5">SOFTWARE DEVELOPER</text>
-    <text x="64" y="218" class="mono" font-size="13.5" font-weight="600" fill="#CBD5E1" letter-spacing="1.6">JAVA  //  PYTHON  //  AI &amp; ML  //  FULL STACK</text>
-
-    <!-- Animated Segmented Cyber Progress Bar -->
-    <g transform="translate(64, 244)">
-      <rect class="seg1" x="0" y="0" width="22" height="10" rx="2" fill="#00E5FF"/>
-      <rect class="seg2" x="28" y="0" width="22" height="10" rx="2" fill="#0EA5E9"/>
-      <rect class="seg3" x="56" y="0" width="22" height="10" rx="2" fill="#2563EB"/>
-      <rect class="seg4" x="84" y="0" width="22" height="10" rx="2" fill="#3B82F6"/>
-      <rect class="seg5" x="112" y="0" width="22" height="10" rx="2" fill="#6366F1"/>
-      <rect class="seg6" x="140" y="0" width="22" height="10" rx="2" fill="#7C3AED"/>
-      <rect class="seg7" x="168" y="0" width="22" height="10" rx="2" fill="#8B5CF6"/>
-      <rect class="seg8" x="196" y="0" width="22" height="10" rx="2" fill="#A855F7"/>
-      <rect class="seg9" x="224" y="0" width="22" height="10" rx="2" fill="#C084FC"/>
-      <rect class="seg10" x="252" y="0" width="22" height="10" rx="2" fill="#EC4899"/>
-      <text x="290" y="9" class="mono" font-size="11" fill="#94A3B8" letter-spacing="1.2">PORTFOLIO EDITION 4.0</text>
+    <!-- System Status Pill with Sonar Ping -->
+    <g transform="translate(64, 46)">
+      <rect x="0" y="0" width="212" height="30" rx="15" fill="#0C142B" fill-opacity="0.9" stroke="#00E5FF" stroke-opacity="0.48" stroke-width="1"/>
+      <circle cx="20" cy="15" r="4.5" fill="#10B981">
+        <animate attributeName="r" values="4.5;10;4.5" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;0;0.65" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="20" cy="15" r="4.2" fill="#10B981" filter="url(#neonGlow)"/>
+      <text x="34" y="19.5" class="mono" font-size="11" font-weight="700" fill="#34D399" letter-spacing="1.6">SYSTEM ONLINE • LIVE</text>
     </g>
 
-    <!-- Corner Tech Brackets -->
-    <path d="M 18 34 L 18 18 L 34 18" fill="none" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.7"/>
-    <path d="M 1182 34 L 1182 18 L 1166 18" fill="none" stroke="#A855F7" stroke-width="2" stroke-opacity="0.7"/>
-    <path d="M 18 286 L 18 302 L 34 302" fill="none" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.7"/>
-    <path d="M 1182 286 L 1182 302 L 1166 302" fill="none" stroke="#EC4899" stroke-width="2" stroke-opacity="0.7"/>
+    <!-- Hero Name with Holographic Shine & Subtle Glitch Echo -->
+    <text x="64" y="142" class="sans gCyan" font-size="60" font-weight="900" fill="#00E5FF" letter-spacing="3.5">PRAVIN RAJA</text>
+    <text x="64" y="142" class="sans gPink" font-size="60" font-weight="900" fill="#EC4899" letter-spacing="3.5">PRAVIN RAJA</text>
+    <text x="64" y="142" class="sans" font-size="60" font-weight="900" fill="url(#nameShine)" letter-spacing="3.5">PRAVIN RAJA</text>
+
+    <!-- Animated Glowing Accent Beam Under Name -->
+    <rect x="64" y="156" width="465" height="4" rx="2" fill="url(#cyberGrad)" filter="url(#neonGlow)"/>
+    <circle cx="64" cy="158" r="4" fill="#FFFFFF" filter="url(#softGlow)">
+      <animate attributeName="cx" values="64;529;64" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Dynamic Animated Cycling Role Switcher -->
+    <g transform="translate(64, 198)">
+      <text x="0" y="0" class="mono" font-size="19" font-weight="700" fill="#64748B">&gt;</text>
+      <text x="20" y="0" class="mono r1" font-size="19" font-weight="700" fill="#00E5FF" letter-spacing="2.8">SOFTWARE DEVELOPER</text>
+      <text x="20" y="0" class="mono r2" font-size="19" font-weight="700" fill="#60A5FA" letter-spacing="2.8">FULL-STACK ENGINEER</text>
+      <text x="20" y="0" class="mono r3" font-size="19" font-weight="700" fill="#C084FC" letter-spacing="2.8">AI &amp; ML BUILDER</text>
+      <text x="20" y="0" class="mono r4" font-size="19" font-weight="700" fill="#F472B6" letter-spacing="2.8">JAVA &amp; PYTHON ARCHITECT</text>
+      <rect class="cursor" x="278" y="-16" width="9" height="19" rx="1" fill="#00E5FF" filter="url(#neonGlow)"/>
+    </g>
+
+    <!-- Tech Focus Subtitle -->
+    <text x="64" y="232" class="mono" font-size="12.5" font-weight="600" fill="#CBD5E1" letter-spacing="1.6">JAVA  •  PYTHON  •  REACT  •  NEXT.JS  •  FASTAPI  •  AI/ML</text>
+
+    <!-- Animated Segmented Wave Progress Bar -->
+    <g transform="translate(64, 260)">
+      <rect class="eq1" x="0" y="0" width="22" height="10" rx="2.5" fill="#00E5FF"/>
+      <rect class="eq2" x="28" y="0" width="22" height="10" rx="2.5" fill="#0EA5E9"/>
+      <rect class="eq3" x="56" y="0" width="22" height="10" rx="2.5" fill="#2563EB"/>
+      <rect class="eq4" x="84" y="0" width="22" height="10" rx="2.5" fill="#3B82F6"/>
+      <rect class="eq5" x="112" y="0" width="22" height="10" rx="2.5" fill="#6366F1"/>
+      <rect class="eq6" x="140" y="0" width="22" height="10" rx="2.5" fill="#7C3AED"/>
+      <rect class="eq7" x="168" y="0" width="22" height="10" rx="2.5" fill="#8B5CF6"/>
+      <rect class="eq8" x="196" y="0" width="22" height="10" rx="2.5" fill="#A855F7"/>
+      <rect class="eq9" x="224" y="0" width="22" height="10" rx="2.5" fill="#C084FC"/>
+      <rect class="eq10" x="252" y="0" width="22" height="10" rx="2.5" fill="#D946EF"/>
+      <rect class="eq11" x="280" y="0" width="22" height="10" rx="2.5" fill="#EC4899"/>
+      <rect class="eq12" x="308" y="0" width="22" height="10" rx="2.5" fill="#F43F5E"/>
+      <text x="348" y="9" class="mono" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="1.4">BUILD  •  SHIP  •  EVOLVE</text>
+    </g>
+
+    <!-- Pulsing Corner Tech Brackets -->
+    <g class="corner" fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M 18 38 L 18 18 L 38 18" stroke="#00E5FF"/>
+      <path d="M 1182 38 L 1182 18 L 1162 18" stroke="#A855F7"/>
+      <path d="M 18 302 L 18 322 L 38 322" stroke="#00E5FF"/>
+      <path d="M 1182 302 L 1182 322 L 1162 322" stroke="#EC4899"/>
+    </g>
+
+    <!-- Subtle Bottom Scanning Laser Line -->
+    <line x1="0" y1="336" x2="1200" y2="336" stroke="#00E5FF" stroke-opacity="0.18" stroke-width="1"/>
   </g>
 
-  <rect x="2" y="2" width="1196" height="316" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="2"/>
+  <!-- Base Subtle Border -->
+  <rect x="2" y="2" width="1196" height="336" rx="20" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <!-- Animated Racing Neon Perimeter Beams -->
+  <rect class="trace" x="2" y="2" width="1196" height="336" rx="20" fill="none" stroke="url(#borderTrace)" stroke-width="2.4" stroke-linecap="round" filter="url(#neonGlow)"/>
+  <rect class="trace2" x="2" y="2" width="1196" height="336" rx="20" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
 </svg>

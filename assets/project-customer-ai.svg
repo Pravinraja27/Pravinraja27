@@ -1,43 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Customer Intelligence AI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 236" width="560" height="236" role="img" aria-label="Customer Intelligence AI">
   <defs>
     <linearGradient id="pBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070C1C"/>
-      <stop offset="100%" stop-color="#111834"/>
+      <stop offset="0%" stop-color="#050A18"/>
+      <stop offset="100%" stop-color="#101A38"/>
     </linearGradient>
     <linearGradient id="pAccent" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="100%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
+    <linearGradient id="pSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="pGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="pClip">
+      <rect x="2" y="2" width="556" height="232" rx="16"/>
+    </clipPath>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
-      @keyframes shimmer { 0% { opacity: 0.55; } 50% { opacity: 1; } 100% { opacity: 0.55; } }
-      .glowbar { animation: shimmer 3s ease-in-out infinite; }
+      @keyframes race1 { 0% { stroke-dashoffset: 1580; } 100% { stroke-dashoffset: 0; } }
+      @keyframes sweep1 { 0% { transform: translateX(-160px) skewX(-18deg); } 100% { transform: translateX(720px) skewX(-18deg); } }
+      @keyframes nudge { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(5px); } }
+      .pTrace { stroke-dasharray: 220 1360; animation: race1 6.2s linear infinite; }
+      .pSweep { animation: sweep1 6.5s ease-in-out infinite; }
+      .arrow { animation: nudge 1.8s ease-in-out infinite; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="556" height="216" rx="14" fill="url(#pBg)" stroke="url(#pAccent)" stroke-width="1.6"/>
-  <rect class="glowbar" x="2" y="2" width="556" height="4" rx="2" fill="url(#pAccent)"/>
+  <g clip-path="url(#pClip)">
+    <rect x="2" y="2" width="556" height="232" rx="16" fill="url(#pBg)"/>
+    <rect x="2" y="2" width="556" height="4" fill="url(#pAccent)" filter="url(#pGlow)"/>
 
-  <text x="26" y="44" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">Customer Intelligence AI</text>
-  <rect x="410" y="24" width="124" height="24" rx="12" fill="#00E5FF" fill-opacity="0.2" stroke="#00E5FF" stroke-width="1"/>
-  <text x="472" y="40" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">AI ANALYTICS</text>
+    <!-- Subtle Sweeping Sheen -->
+    <rect class="pSweep" x="0" y="0" width="130" height="236" fill="url(#pSheen)"/>
 
-  <text x="26" y="82" class="sans" font-size="13.5" fill="#CBD5E1">AI-powered customer analytics platform featuring K-Means segmentation,</text>
-  <text x="26" y="104" class="sans" font-size="13.5" fill="#CBD5E1">Random Forest predictive modeling, visualizations, and an AI assistant.</text>
+    <!-- Animated Mini Analytics Bar Chart + Cluster Visual (Top Right Background) -->
+    <g transform="translate(418, 68)" opacity="0.88">
+      <rect x="0" y="0" width="118" height="72" rx="10" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.28" stroke-width="1"/>
+      <rect x="14" y="42" width="10" height="20" rx="2" fill="#00E5FF" opacity="0.65">
+        <animate attributeName="height" values="16;34;16" dur="2.6s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="46;28;46" dur="2.6s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="30" y="30" width="10" height="32" rx="2" fill="#3B82F6" opacity="0.75">
+        <animate attributeName="height" values="34;18;34" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="28;44;28" dur="2.2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="46" y="22" width="10" height="40" rx="2" fill="#00E5FF" opacity="0.85">
+        <animate attributeName="height" values="24;46;24" dur="2.9s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="38;16;38" dur="2.9s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="62" y="34" width="10" height="28" rx="2" fill="#34D399" opacity="0.75">
+        <animate attributeName="height" values="38;20;38" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="24;42;24" dur="2.4s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="78" y="18" width="10" height="44" rx="2" fill="#3B82F6" opacity="0.9">
+        <animate attributeName="height" values="28;48;28" dur="3.1s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="34;14;34" dur="3.1s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="94" y="26" width="10" height="36" rx="2" fill="#00E5FF">
+        <animate attributeName="height" values="42;22;42" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="20;40;20" dur="2.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
 
-  <text x="26" y="136" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">TECH STACK</text>
-  
-      <rect x="26" y="148" width="68" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
-      <text x="60.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Python</text>
-      <rect x="102" y="148" width="92" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
-      <text x="148.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Streamlit</text>
-      <rect x="202" y="148" width="76" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
-      <text x="240.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">K-Means</text>
-      <rect x="286" y="148" width="124" height="24" rx="6" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
-      <text x="348.0" y="164" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Random Forest</text>
+    <!-- Title & Live Badge -->
+    <text x="26" y="45" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">Customer Intelligence AI</text>
+    <rect x="406" y="24" width="130" height="25" rx="12.5" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1"/>
+    <circle cx="421" cy="36.5" r="3.2" fill="#00E5FF" filter="url(#pGlow)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="478" y="40.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">AI ANALYTICS</text>
 
-  <line x1="26" y1="186" x2="534" y2="186" stroke="#1E293B" stroke-width="1"/>
-  <text x="26" y="205" class="mono" font-size="11" fill="#94A3B8">Pravinraja27/customer-intelligence-ai</text>
-  <text x="534" y="205" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#00E5FF">OPEN REPOSITORY -&gt;</text>
+    <!-- Description -->
+    <text x="26" y="84" class="sans" font-size="13.5" fill="#CBD5E1">AI-powered customer analytics platform featuring</text>
+    <text x="26" y="105" class="sans" font-size="13.5" fill="#CBD5E1">K-Means segmentation, Random Forest modeling,</text>
+    <text x="26" y="126" class="sans" font-size="13.5" fill="#94A3B8">interactive visualizations &amp; an AI assistant.</text>
+
+    <!-- Tech Stack Pills -->
+    <text x="26" y="154" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="1.2">TECH STACK</text>
+    <rect x="26" y="164" width="68" height="24" rx="6" fill="#0D162C" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="60" y="180" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Python</text>
+    <rect x="102" y="164" width="90" height="24" rx="6" fill="#0D162C" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="147" y="180" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Streamlit</text>
+    <rect x="200" y="164" width="76" height="24" rx="6" fill="#0D162C" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="238" y="180" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">K-Means</text>
+    <rect x="284" y="164" width="122" height="24" rx="6" fill="#0D162C" stroke="#34D399" stroke-opacity="0.5" stroke-width="1"/>
+    <text x="345" y="180" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E2E8F0">Random Forest</text>
+
+    <!-- Footer Bar -->
+    <line x1="26" y1="201" x2="534" y2="201" stroke="#1E293B" stroke-width="1"/>
+    <text x="26" y="219" class="mono" font-size="11" fill="#94A3B8">Pravinraja27/customer-intelligence-ai</text>
+    <g class="arrow">
+      <text x="530" y="219" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#00E5FF">EXPLORE REPO →</text>
+    </g>
+  </g>
+
+  <rect x="2" y="2" width="556" height="232" rx="16" fill="none" stroke="#1E3A5F" stroke-width="1.4"/>
+  <rect class="pTrace" x="2" y="2" width="556" height="232" rx="16" fill="none" stroke="url(#pAccent)" stroke-width="2.2" filter="url(#pGlow)"/>
 </svg>

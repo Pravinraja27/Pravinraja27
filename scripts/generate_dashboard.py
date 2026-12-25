@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-PRAVIN RAJA - GitHub Profile 4.0 Live Dashboard Generator
-Fetches real GitHub stats, language distribution, recent activity, and
-milestones via GitHub REST/GraphQL API and renders self-hosted cyber SVGs:
+PRAVIN RAJA - Dynamic Animated GitHub Telemetry Generator
+Fetches live GitHub stats, language distribution, weekly activity velocity,
+recent events, and milestones via GitHub REST/GraphQL API and renders
+self-hosted animated cyber SVGs:
   - assets/dashboard.svg
   - assets/activity-panel.svg
   - assets/achievements-panel.svg
@@ -12,6 +13,7 @@ Zero external dependencies (Python 3 standard library only).
 import argparse
 import datetime
 import json
+import math
 import os
 import urllib.error
 import urllib.request
@@ -22,23 +24,24 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 ASSETS_DIR = os.environ.get("ASSETS_DIR", "assets")
 
 LANG_COLORS = {
-    "Python": "#3572A5",
-    "Java": "#B07219",
-    "JavaScript": "#F1E05A",
-    "TypeScript": "#3178C6",
-    "HTML": "#E34C26",
-    "CSS": "#563D7C",
-    "C": "#555555",
-    "SQL": "#E38C00",
-    "Shell": "#89E051",
-    "Jupyter Notebook": "#DA5B0B",
+    "Python": "#00E5FF",
+    "Java": "#F59E0B",
+    "JavaScript": "#FACC15",
+    "TypeScript": "#38BDF8",
+    "HTML": "#F97316",
+    "CSS": "#A855F7",
+    "C": "#94A3B8",
+    "C++": "#EC4899",
+    "SQL": "#34D399",
+    "Shell": "#4ADE80",
+    "Jupyter Notebook": "#FB923C",
 }
 
 
 def api_get(url):
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "Pravinraja27-Profile-4.0-Generator",
+        "User-Agent": "Pravinraja27-Profile-Telemetry-Generator",
     }
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
@@ -47,7 +50,8 @@ def api_get(url):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def graphql_contributions(username):
+def graphql_calendar(username):
+    """Fetch total contributions, weekly counts (last 12 weeks), and streaks."""
     if not TOKEN:
         return None
     query = """
@@ -56,6 +60,12 @@ def graphql_contributions(username):
         contributionsCollection {
           contributionCalendar {
             totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
           }
         }
       }
@@ -68,23 +78,74 @@ def graphql_contributions(username):
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "Pravinraja27-Profile-4.0-Generator",
+            "User-Agent": "Pravinraja27-Profile-Telemetry-Generator",
         },
         method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            col = data["data"]["user"]["contributionsCollection"]
-            return col["contributionCalendar"]["totalContributions"]
+            cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+            weeks = cal.get("weeks", [])
+            weekly_totals = [
+                sum(day.get("contributionCount", 0) for day in w.get("contributionDays", []))
+                for w in weeks[-12:]
+            ]
+            # Compute current & longest streak
+            all_days = [
+                day for w in weeks for day in w.get("contributionDays", [])
+            ]
+            longest = 0
+            run = 0
+            for d in all_days:
+                if d.get("contributionCount", 0) > 0:
+                    run += 1
+                    longest = max(longest, run)
+                else:
+                    run = 0
+            # Current streak (allowing today to be 0 if day isn't finished yet)
+            current = 0
+            for idx in range(len(all_days) - 1, -1, -1):
+                if all_days[idx].get("contributionCount", 0) > 0:
+                    current += 1
+                elif idx == len(all_days) - 1:
+                    continue
+                else:
+                    break
+            return {
+                "total": cal.get("totalContributions", 0),
+                "weekly": weekly_totals,
+                "current_streak": current,
+                "longest_streak": longest,
+            }
     except Exception:
         return None
+
+
+def compute_weekly_from_events(events):
+    """Build a 12-slot activity sparkline from public events when GraphQL isn't available."""
+    now = datetime.datetime.now(datetime.timezone.utc).date()
+    buckets = [0] * 12
+    for ev in events:
+        dt_str = ev.get("created_at", "")[:10]
+        if not dt_str:
+            continue
+        try:
+            d = datetime.date.fromisoformat(dt_str)
+        except ValueError:
+            continue
+        days_ago = (now - d).days
+        if 0 <= days_ago < 84:
+            slot = 11 - (days_ago // 7)
+            weight = ev.get("payload", {}).get("size") or len(ev.get("payload", {}).get("commits", [])) or 1
+            buckets[slot] += max(1, min(weight, 8))
+    return buckets
 
 
 def fetch_github_data(username):
     user = api_get(f"https://api.github.com/users/{username}")
     repos = api_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated")
-    events = api_get(f"https://api.github.com/users/{username}/events/public?per_page=30")
+    events = api_get(f"https://api.github.com/users/{username}/events/public?per_page=50")
 
     public_repos = user.get("public_repos", len(repos))
     followers = user.get("followers", 0)
@@ -116,42 +177,90 @@ def fetch_github_data(username):
     if not top_langs:
         top_langs = [("Python", 42.0), ("Java", 34.0), ("JavaScript", 14.0), ("HTML", 10.0)]
 
-    contributions = graphql_contributions(username)
-    if contributions is None:
-        contributions = sum(
-            len(e.get("payload", {}).get("commits", []))
+    cal = graphql_calendar(username)
+    if cal is not None:
+        contrib_value = str(cal["total"])
+        contrib_label = "CONTRIBUTIONS (1Y)"
+        contrib_num = cal["total"]
+        weekly = cal["weekly"]
+        weekly_label = "12-WEEK CONTRIBUTION PULSE"
+        current_streak = cal["current_streak"]
+        longest_streak = cal["longest_streak"]
+    else:
+        recent_pushes = sum(
+            (e.get("payload", {}).get("size") or len(e.get("payload", {}).get("commits", [])) or 1)
             for e in events
             if e.get("type") == "PushEvent"
         )
+        contrib_value = str(recent_pushes if recent_pushes > 0 else len(events))
+        contrib_label = "RECENT COMMITS" if recent_pushes > 0 else "PUBLIC EVENTS"
+        contrib_num = recent_pushes if recent_pushes > 0 else len(events)
+        weekly = compute_weekly_from_events(events)
+        weekly_label = "RECENT 12-WEEK ACTIVITY"
+        current_streak = None
+        longest_streak = None
 
     formatted_events = []
+    # Aggregate PushEvents per repository so the stream stays diverse & clean
+    repo_pushes = {}
+    repo_push_latest = {}
+    seen_order = []
     for ev in events:
         etype = ev.get("type", "")
         repo_name = ev.get("repo", {}).get("name", "")
         created = ev.get("created_at", "")[:10]
+        payload = ev.get("payload", {})
         if etype == "PushEvent":
-            n = len(ev.get("payload", {}).get("commits", [])) or 1
-            formatted_events.append(("PUSH", f"Pushed {n} commit(s) to {repo_name}", created, "#00E5FF"))
+            n = payload.get("size") or len(payload.get("commits", [])) or 1
+            if repo_name not in repo_pushes:
+                repo_pushes[repo_name] = 0
+                repo_push_latest[repo_name] = created
+                seen_order.append(("PUSH", repo_name, created))
+            repo_pushes[repo_name] += n
+            if created > repo_push_latest[repo_name]:
+                repo_push_latest[repo_name] = created
         elif etype == "CreateEvent":
-            ref_type = ev.get("payload", {}).get("ref_type", "repository")
-            formatted_events.append(("CREATE", f"Created {ref_type} in {repo_name}", created, "#34D399"))
+            ref_type = payload.get("ref_type", "repository")
+            seen_order.append(("CREATE", f"Created {ref_type} in {repo_name}", created))
         elif etype == "PullRequestEvent":
-            action = ev.get("payload", {}).get("action", "updated").capitalize()
-            formatted_events.append(("PR", f"{action} pull request in {repo_name}", created, "#A855F7"))
+            action = payload.get("action", "updated").capitalize()
+            seen_order.append(("PR", f"{action} pull request in {repo_name}", created))
         elif etype == "WatchEvent":
-            formatted_events.append(("STAR", f"Starred {repo_name}", created, "#FBBF24"))
+            seen_order.append(("STAR", f"Starred {repo_name}", created))
         elif etype == "ForkEvent":
-            formatted_events.append(("FORK", f"Forked {repo_name}", created, "#60A5FA"))
+            seen_order.append(("FORK", f"Forked {repo_name}", created))
+        elif etype == "IssuesEvent":
+            action = payload.get("action", "updated").capitalize()
+            seen_order.append(("ISSUE", f"{action} issue in {repo_name}", created))
+
+    tag_colors = {
+        "PUSH": "#00E5FF",
+        "CREATE": "#34D399",
+        "PR": "#A855F7",
+        "STAR": "#FBBF24",
+        "FORK": "#60A5FA",
+        "ISSUE": "#F472B6",
+    }
+    for kind, content, created in seen_order:
+        if kind == "PUSH":
+            n = repo_pushes[content]
+            word = "commit" if n == 1 else "commits"
+            dt = repo_push_latest[content]
+            formatted_events.append(("PUSH", f"Pushed {n} {word} to {content}", dt, tag_colors["PUSH"]))
+        else:
+            formatted_events.append((kind, content, created, tag_colors.get(kind, "#00E5FF")))
         if len(formatted_events) >= 5:
             break
 
     if not formatted_events:
         today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
         formatted_events = [
-            ("PUSH", f"Synced profile automation in {username}/{username}", today, "#00E5FF"),
+            ("PUSH", f"Synced animated profile in {username}/{username}", today, "#00E5FF"),
             ("BUILD", f"Active development on {username}/customer-intelligence-ai", today, "#34D399"),
             ("COLLAB", "Contributed to RAGHAVENDRA-11/civiclens-gemma4", today, "#A855F7"),
         ]
+
+    created_year = user.get("created_at", "")[:4] or "2024"
 
     return {
         "username": username,
@@ -160,9 +269,17 @@ def fetch_github_data(username):
         "following": following,
         "total_stars": total_stars,
         "total_forks": total_forks,
-        "contributions": contributions,
+        "contrib_value": contrib_value,
+        "contrib_label": contrib_label,
+        "contrib_num": contrib_num,
+        "weekly": weekly,
+        "weekly_label": weekly_label,
+        "current_streak": current_streak,
+        "longest_streak": longest_streak,
         "top_langs": top_langs,
+        "lang_count": len(lang_bytes),
         "events": formatted_events,
+        "created_year": created_year,
         "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
 
@@ -170,12 +287,18 @@ def fetch_github_data(username):
 def demo_data(username):
     return {
         "username": username,
-        "public_repos": 12,
-        "followers": 10,
-        "following": 12,
-        "total_stars": 15,
-        "total_forks": 4,
-        "contributions": 180,
+        "public_repos": 7,
+        "followers": 1,
+        "following": 7,
+        "total_stars": 0,
+        "total_forks": 0,
+        "contrib_value": "30+",
+        "contrib_label": "RECENT ACTIVITY",
+        "contrib_num": 30,
+        "weekly": [2, 4, 1, 5, 3, 6, 4, 7, 5, 8, 6, 9],
+        "weekly_label": "12-WEEK ACTIVITY PULSE",
+        "current_streak": None,
+        "longest_streak": None,
         "top_langs": [
             ("Python", 42.5),
             ("Java", 31.0),
@@ -183,178 +306,422 @@ def demo_data(username):
             ("HTML", 8.0),
             ("CSS", 5.0),
         ],
+        "lang_count": 5,
         "events": [
-            ("PUSH", f"Upgraded {username}/{username} to Cyber Profile 4.0", "AUTO-SYNC", "#00E5FF"),
+            ("PUSH", f"Deployed animated cyber profile in {username}/{username}", "LIVE", "#00E5FF"),
             ("BUILD", f"Enhanced AI analytics in {username}/customer-intelligence-ai", "FEATURED", "#34D399"),
             ("COLLAB", "Integrated AI civic pipeline in RAGHAVENDRA-11/civiclens-gemma4", "FEATURED", "#A855F7"),
-            ("SYNC", "Run GitHub Action Update Live GitHub Dashboard to pull live telemetry", "READY", "#60A5FA"),
+            ("SYNC", "Run Update Live GitHub Dashboard workflow for real-time sync", "READY", "#60A5FA"),
         ],
-        "updated_utc": "Awaiting first GitHub Action sync",
+        "created_year": "2024",
+        "updated_utc": "Awaiting live GitHub Action sync",
     }
 
 
-def render_dashboard_svg(d):
-    bar_x = 32
-    bar_w = 1036
-    bar_segments = ""
-    legend_items = ""
-    cur_x = bar_x
-    leg_x = 32
-    palette = ["#00E5FF", "#3B82F6", "#8B5CF6", "#EC4899", "#34D399"]
-
-    for idx, (lang, pct) in enumerate(d["top_langs"]):
-        color = LANG_COLORS.get(lang, palette[idx % 5])
-        seg_w = max(8, (pct / 100.0) * bar_w)
-        if cur_x + seg_w > bar_x + bar_w:
-            seg_w = max(0, (bar_x + bar_w) - cur_x)
-        bar_segments += f'<rect x="{cur_x:.1f}" y="206" width="{seg_w:.1f}" height="12" fill="{color}"/>\n'
-        cur_x += seg_w
-        legend_items += (
-            f'<circle cx="{leg_x + 6}" cy="242" r="5" fill="{color}"/>'
-            f'<text x="{leg_x + 18}" y="246" class="mono" font-size="12" fill="#E2E8F0">'
-            f'{escape(lang)} <tspan fill="#94A3B8">{pct}%</tspan></text>\n'
+def render_donut_svg(top_langs, cx, cy, r):
+    """Build animated SVG donut chart arcs + rotating outer reticle."""
+    circumference = 2 * math.pi * r
+    offset = 0.0
+    palette = ["#00E5FF", "#3B82F6", "#A855F7", "#EC4899", "#34D399"]
+    arcs = []
+    for idx, (lang, pct) in enumerate(top_langs):
+        color = LANG_COLORS.get(lang, palette[idx % len(palette)])
+        seg_len = max(2.0, (pct / 100.0) * circumference)
+        gap = min(2.0, seg_len * 0.12)
+        visible = max(1.0, seg_len - gap)
+        delay = idx * 0.18
+        arcs.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="14" '
+            f'stroke-dasharray="{visible:.2f} {circumference:.2f}" stroke-dashoffset="{-offset:.2f}" '
+            f'transform="rotate(-90 {cx} {cy})">'
+            f'<animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            f'</circle>'
         )
-        leg_x += 205
+        offset += seg_len
+    return "\n    ".join(arcs)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280" role="img" aria-label="Live GitHub Analytics Dashboard">
+
+def render_dashboard_svg(d):
+    palette = ["#00E5FF", "#3B82F6", "#A855F7", "#EC4899", "#34D399"]
+
+    # Horizontal animated language bars (left column)
+    lang_rows = ""
+    ly = 0
+    for idx, (lang, pct) in enumerate(d["top_langs"]):
+        color = LANG_COLORS.get(lang, palette[idx % len(palette)])
+        bar_w = max(8, (pct / 100.0) * 320.0)
+        dur = 4.8 + idx * 0.35
+        lang_rows += (
+            f'<g transform="translate(0, {ly})">'
+            f'<circle cx="5" cy="7" r="4" fill="{color}"/>'
+            f'<text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">{escape(lang)}</text>'
+            f'<text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{color}">{pct}%</text>'
+            f'<rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/>'
+            f'<rect x="0" y="18" width="{bar_w:.1f}" height="7" rx="3.5" fill="{color}">'
+            f'<animate attributeName="width" values="{max(4, bar_w*0.90):.1f};{bar_w:.1f};{max(4, bar_w*0.95):.1f};{bar_w:.1f}" keyTimes="0;0.35;0.7;1" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+            f'</rect>'
+            f'</g>\n'
+        )
+        ly += 33
+
+    # Donut chart (center column)
+    donut_cx, donut_cy, donut_r = 532, 272, 54
+    donut_arcs = render_donut_svg(d["top_langs"], donut_cx, donut_cy, donut_r)
+
+    # 12-week velocity bars (right column)
+    weekly = d["weekly"] if d["weekly"] else [0] * 12
+    while len(weekly) < 12:
+        weekly.insert(0, 0)
+    weekly = weekly[-12:]
+    max_w = max(weekly) or 1
+    spark_bars = ""
+    bx = 0
+    for idx, val in enumerate(weekly):
+        h = max(8.0, (val / max_w) * 108.0) if val > 0 else 6.0
+        by = 122.0 - h
+        grad_id = "barActive" if val >= max_w * 0.65 and val > 0 else "barMid"
+        if val == 0:
+            fill_attr = "#1E293B"
+        else:
+            fill_attr = f"url(#{grad_id})"
+        delay = idx * 0.14
+        spark_bars += (
+            f'<rect x="{bx}" y="{by:.1f}" width="21" height="{h:.1f}" rx="4" fill="{fill_attr}">'
+            f'<animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            f'</rect>\n'
+        )
+        bx += 28
+
+    streak_text = (
+        f"STREAK: {d['current_streak']}d CUR • {d['longest_streak']}d MAX"
+        if d["current_streak"] is not None
+        else f"MEMBER SINCE {d['created_year']} • FORKS: {d['total_forks']}"
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 398" width="1100" height="398" role="img" aria-label="Live GitHub Analytics Dashboard">
   <defs>
     <linearGradient id="dBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B19"/>
-      <stop offset="100%" stop-color="#111630"/>
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="55%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#140B2D"/>
     </linearGradient>
     <linearGradient id="dLine" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00E5FF"/>
       <stop offset="50%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
     </linearGradient>
-    <clipPath id="langClip">
-      <rect x="32" y="206" width="1036" height="12" rx="6"/>
+    <linearGradient id="barActive" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="barMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="kpiSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="dGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="dashClip">
+      <rect x="2" y="2" width="1096" height="394" rx="18"/>
     </clipPath>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
-      @keyframes liveBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
-      .liveDot {{ animation: liveBlink 2s ease-in-out infinite; }}
+      @keyframes dRace {{ 0% {{ stroke-dashoffset: 2960; }} 100% {{ stroke-dashoffset: 0; }} }}
+      @keyframes dSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      .dTrace {{ stroke-dasharray: 360 2600; animation: dRace 8.5s linear infinite; }}
+      .dSweep {{ animation: dSweep 7.2s ease-in-out infinite; }}
     </style>
   </defs>
 
-  <rect x="2" y="2" width="1096" height="276" rx="16" fill="url(#dBg)" stroke="url(#dLine)" stroke-width="1.6"/>
+  <g clip-path="url(#dashClip)">
+    <rect x="2" y="2" width="1096" height="394" rx="18" fill="url(#dBg)"/>
+    <rect class="dSweep" x="0" y="0" width="170" height="398" fill="url(#kpiSheen)"/>
 
-  <circle class="liveDot" cx="38" cy="34" r="5" fill="#10B981"/>
-  <text x="52" y="39" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @{escape(d["username"])}</text>
-  <text x="1068" y="39" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: {escape(d["updated_utc"])}</text>
-  <line x1="32" y1="56" x2="1068" y2="56" stroke="#1E293B" stroke-width="1"/>
+    <!-- Header -->
+    <circle cx="36" cy="33" r="4.5" fill="#10B981">
+      <animate attributeName="r" values="4.5;10;4.5" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="36" cy="33" r="4.2" fill="#10B981" filter="url(#dGlow)"/>
+    <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @{escape(d["username"])}</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: {escape(d["updated_utc"])}</text>
+    <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
-  <g transform="translate(32, 74)">
-    <rect x="0" y="0" width="244" height="92" rx="12" fill="#0D1428" stroke="#1E3A5F" stroke-width="1.2"/>
-    <text x="20" y="30" class="mono" font-size="11" font-weight="700" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
-    <text x="20" y="70" class="sans" font-size="34" font-weight="800" fill="#00E5FF">{d["public_repos"]}</text>
+    <!-- 4 Dynamic KPI Stat Cards -->
+    <g transform="translate(32, 70)">
+      <rect x="0" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="0" y="0" width="244" height="3" rx="1.5" fill="#00E5FF"/>
+      <text x="20" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
+      <text x="20" y="68" class="sans" font-size="35" font-weight="900" fill="#00E5FF">{d["public_repos"]}</text>
+      <circle cx="216" cy="48" r="14" fill="#00E5FF" fill-opacity="0.12" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1"/>
+      <path d="M 210 45 L 216 41 L 222 45 L 222 52 L 216 56 L 210 52 Z" fill="none" stroke="#00E5FF" stroke-width="1.4"/>
 
-    <rect x="264" y="0" width="244" height="92" rx="12" fill="#0D1428" stroke="#1E3A5F" stroke-width="1.2"/>
-    <text x="284" y="30" class="mono" font-size="11" font-weight="700" fill="#64748B" letter-spacing="1">TOTAL STARS</text>
-    <text x="284" y="70" class="sans" font-size="34" font-weight="800" fill="#FBBF24">{d["total_stars"]}</text>
+      <rect x="264" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="264" y="0" width="244" height="3" rx="1.5" fill="#FBBF24"/>
+      <text x="284" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">TOTAL STARS</text>
+      <text x="284" y="68" class="sans" font-size="35" font-weight="900" fill="#FBBF24">{d["total_stars"]}</text>
+      <circle cx="480" cy="48" r="14" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-opacity="0.4" stroke-width="1"/>
+      <polygon points="480,40 482.5,45.5 488,46 483.8,49.8 485,55.5 480,52.4 475,55.5 476.2,49.8 472,46 477.5,45.5" fill="none" stroke="#FBBF24" stroke-width="1.3"/>
 
-    <rect x="528" y="0" width="244" height="92" rx="12" fill="#0D1428" stroke="#1E3A5F" stroke-width="1.2"/>
-    <text x="548" y="30" class="mono" font-size="11" font-weight="700" fill="#64748B" letter-spacing="1">FOLLOWERS</text>
-    <text x="548" y="70" class="sans" font-size="34" font-weight="800" fill="#A855F7">{d["followers"]}</text>
+      <rect x="528" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#A855F7" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="528" y="0" width="244" height="3" rx="1.5" fill="#A855F7"/>
+      <text x="548" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">FOLLOWERS</text>
+      <text x="548" y="68" class="sans" font-size="35" font-weight="900" fill="#C084FC">{d["followers"]}</text>
+      <circle cx="744" cy="48" r="14" fill="#A855F7" fill-opacity="0.12" stroke="#A855F7" stroke-opacity="0.4" stroke-width="1"/>
+      <circle cx="744" cy="44" r="3.6" fill="none" stroke="#C084FC" stroke-width="1.4"/>
+      <path d="M 737 55 C 737 50 751 50 751 55" fill="none" stroke="#C084FC" stroke-width="1.4" stroke-linecap="round"/>
 
-    <rect x="792" y="0" width="244" height="92" rx="12" fill="#0D1428" stroke="#1E3A5F" stroke-width="1.2"/>
-    <text x="812" y="30" class="mono" font-size="11" font-weight="700" fill="#64748B" letter-spacing="1">CONTRIBUTIONS</text>
-    <text x="812" y="70" class="sans" font-size="34" font-weight="800" fill="#34D399">{d["contributions"]}+</text>
+      <rect x="792" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="792" y="0" width="244" height="3" rx="1.5" fill="#34D399"/>
+      <text x="812" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">{escape(d["contrib_label"])}</text>
+      <text x="812" y="68" class="sans" font-size="35" font-weight="900" fill="#34D399">{escape(d["contrib_value"])}</text>
+      <circle cx="1008" cy="48" r="14" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
+      <path d="M 1001 52 L 1006 46 L 1010 50 L 1015 43" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Bottom Analytics Grid -->
+    <!-- Column 1: Language Breakdown Bars -->
+    <text x="36" y="188" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">TOP LANGUAGES</text>
+    <g transform="translate(36, 202)">
+      {lang_rows}
+    </g>
+
+    <line x1="388" y1="184" x2="388" y2="356" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Column 2: Animated Donut Chart -->
+    <text x="532" y="188" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">CODE MIX RADAR</text>
+    <g>
+      <circle cx="{donut_cx}" cy="{donut_cy}" r="74" fill="none" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8">
+        <animateTransform attributeName="transform" type="rotate" from="0 {donut_cx} {donut_cy}" to="360 {donut_cx} {donut_cy}" dur="22s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="{donut_cx}" cy="{donut_cy}" r="{donut_r}" fill="none" stroke="#162038" stroke-width="14"/>
+      {donut_arcs}
+      <text x="{donut_cx}" y="{donut_cy + 2}" text-anchor="middle" class="sans" font-size="24" font-weight="900" fill="#F8FAFC">{d["lang_count"]}</text>
+      <text x="{donut_cx}" y="{donut_cy + 19}" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#00E5FF" letter-spacing="1">LANGS</text>
+    </g>
+
+    <line x1="678" y1="184" x2="678" y2="356" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Column 3: 12-Week Velocity Sparkline -->
+    <text x="716" y="188" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">{escape(d["weekly_label"])}</text>
+    <g transform="translate(716, 206)">
+      <line x1="0" y1="122" x2="338" y2="122" stroke="#1E3A5F" stroke-width="1"/>
+      <line x1="0" y1="68" x2="338" y2="68" stroke="#1E293B" stroke-width="0.7" stroke-dasharray="3 5"/>
+      <line x1="0" y1="14" x2="338" y2="14" stroke="#1E293B" stroke-width="0.7" stroke-dasharray="3 5"/>
+      {spark_bars}
+      <text x="0" y="140" class="mono" font-size="9.5" fill="#64748B">12W AGO</text>
+      <text x="332" y="140" text-anchor="end" class="mono" font-size="9.5" fill="#00E5FF">THIS WEEK</text>
+    </g>
+
+    <!-- Bottom Status Strip -->
+    <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
+    <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">{escape(streak_text)}</text>
+    <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
   </g>
 
-  <text x="32" y="194" class="mono" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="1.2">TOP LANGUAGES DISTRIBUTION</text>
-  <rect x="32" y="206" width="1036" height="12" rx="6" fill="#1E293B"/>
-  <g clip-path="url(#langClip)">
-    {bar_segments}
-  </g>
-  {legend_items}
+  <rect x="2" y="2" width="1096" height="394" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect class="dTrace" x="2" y="2" width="1096" height="394" rx="18" fill="none" stroke="url(#dLine)" stroke-width="2.2" filter="url(#dGlow)"/>
 </svg>
 """
 
 
 def render_activity_svg(d):
     rows = ""
-    y = 84
-    for tag, msg, dt, color in d["events"][:5]:
-        short_msg = (msg[:76] + "...") if len(msg) > 79 else msg
+    y = 86
+    for idx, (tag, msg, dt, color) in enumerate(d["events"][:5]):
+        short_msg = (msg[:74] + "...") if len(msg) > 77 else msg
+        delay = idx * 0.25
         rows += (
-            f'<rect x="32" y="{y - 16}" width="72" height="22" rx="6" fill="{color}" fill-opacity="0.16" stroke="{color}" stroke-width="1"/>'
-            f'<text x="68" y="{y - 1}" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{color}">{escape(tag)}</text>'
-            f'<text x="120" y="{y}" class="sans" font-size="13.5" fill="#E2E8F0">{escape(short_msg)}</text>'
-            f'<text x="1068" y="{y}" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">{escape(dt)}</text>'
-            f'<line x1="32" y1="{y + 14}" x2="1068" y2="{y + 14}" stroke="#1E293B" stroke-width="0.8"/>\n'
+            f'<g>'
+            f'<animate attributeName="opacity" values="0.78;1;0.78" dur="3.6s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            f'<rect x="32" y="{y - 16}" width="74" height="23" rx="6" fill="{color}" fill-opacity="0.16" stroke="{color}" stroke-width="1"/>'
+            f'<circle cx="44" cy="{y - 4.5}" r="2.6" fill="{color}"/>'
+            f'<text x="73" y="{y - 0.5}" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{color}">{escape(tag)}</text>'
+            f'<text x="122" y="{y}" class="sans" font-size="13.5" font-weight="500" fill="#E2E8F0">{escape(short_msg)}</text>'
+            f'<text x="1066" y="{y}" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">{escape(dt)}</text>'
+            f'<line x1="32" y1="{y + 15}" x2="1068" y2="{y + 15}" stroke="#1E293B" stroke-width="0.8"/>'
+            f'</g>\n'
         )
-        y += 38
+        y += 40
 
-    height = max(220, y + 20)
+    height = max(230, y + 18)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 {height}" width="1100" height="{height}" role="img" aria-label="Live GitHub Activity Feed">
   <defs>
     <linearGradient id="aBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B19"/>
-      <stop offset="100%" stop-color="#10172D"/>
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#10172F"/>
     </linearGradient>
+    <linearGradient id="aLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="scanRow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="aGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="actClip">
+      <rect x="2" y="2" width="1096" height="{height - 4}" rx="18"/>
+    </clipPath>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
-      @keyframes pulseA {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-      .aDot {{ animation: pulseA 2s ease-in-out infinite; }}
+      @keyframes aRace {{ 0% {{ stroke-dashoffset: 2700; }} 100% {{ stroke-dashoffset: 0; }} }}
+      .aTrace {{ stroke-dasharray: 320 2380; animation: aRace 8s linear infinite; }}
     </style>
   </defs>
-  <rect x="2" y="2" width="1096" height="{height - 4}" rx="16" fill="url(#aBg)" stroke="#1E3A5F" stroke-width="1.5"/>
-  <circle class="aDot" cx="38" cy="32" r="5" fill="#00E5FF"/>
-  <text x="52" y="37" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.4">RECENT ACTIVITY STREAM</text>
-  <text x="1068" y="37" text-anchor="end" class="mono" font-size="11" fill="#64748B">AUTO-UPDATED VIA GITHUB ACTIONS</text>
-  <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E293B" stroke-width="1"/>
-  {rows}
+
+  <g clip-path="url(#actClip)">
+    <rect x="2" y="2" width="1096" height="{height - 4}" rx="18" fill="url(#aBg)"/>
+
+    <!-- Vertical Ambient Scan Bar -->
+    <rect x="0" y="52" width="1100" height="36" fill="url(#scanRow)">
+      <animate attributeName="y" values="52;{height - 10};52" dur="7s" repeatCount="indefinite"/>
+    </rect>
+
+    <circle cx="36" cy="33" r="4.5" fill="#00E5FF">
+      <animate attributeName="r" values="4.5;10;4.5" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0;0.65" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="36" cy="33" r="4.2" fill="#00E5FF" filter="url(#aGlow)"/>
+    <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">LIVE SYNCED VIA GITHUB ACTIONS</text>
+    <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
+    {rows}
+  </g>
+
+  <rect x="2" y="2" width="1096" height="{height - 4}" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect class="aTrace" x="2" y="2" width="1096" height="{height - 4}" rx="18" fill="none" stroke="url(#aLine)" stroke-width="2" filter="url(#aGlow)"/>
 </svg>
 """
 
 
 def render_achievements_svg(d):
+    repo_pct = min(100, int((d["public_repos"] / 15.0) * 100))
+    pulse_pct = min(100, int((d["contrib_num"] / 100.0) * 100)) if d["contrib_num"] > 0 else 45
+    top_lang = d["top_langs"][0][0] if d["top_langs"] else "Python"
+
     cards = [
-        ("CODE ARCHITECT", f"{d['public_repos']} Public Repos", "Consistent full-stack & AI builds", "#00E5FF"),
-        ("DATA SCIENCE INTERN", "BICS Global", "Completed applied ML internship", "#34D399"),
-        ("HACKATHON BUILDER", "Hacktoberfest", "Active community & team contributor", "#A855F7"),
-        ("OPEN SOURCE PULSE", f"{d['contributions']}+ Contributions", f"{d['total_stars']} stars across repositories", "#FBBF24"),
+        (
+            "CODE ARCHITECT",
+            f"{d['public_repos']} Public Repos",
+            f"Top language: {top_lang}",
+            "#00E5FF",
+            max(35, repo_pct),
+            '<path d="M 18 22 L 13 27 L 18 32 M 26 22 L 31 27 L 26 32 M 23 20 L 21 34" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        ),
+        (
+            "DATA SCIENCE INTERN",
+            "BICS Global",
+            "Applied ML & analytics delivery",
+            "#34D399",
+            100,
+            '<path d="M 19 19 L 25 19 M 20 19 L 20 25 L 15 33 L 29 33 L 24 25 L 24 19" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+        ),
+        (
+            "HACKATHON BUILDER",
+            "Hacktoberfest",
+            "Community & team contributor",
+            "#C084FC",
+            100,
+            '<polygon points="22,18 24.4,23.5 30,24.2 25.8,28 27,33.5 22,30.5 17,33.5 18.2,28 14,24.2 19.6,23.5" fill="none" stroke="#C084FC" stroke-width="1.6" stroke-linejoin="round"/>',
+        ),
+        (
+            "OPEN SOURCE PULSE",
+            f"{d['contrib_value']} Active",
+            f"{d['followers']} follower(s) • {d['total_stars']} star(s)",
+            "#FBBF24",
+            max(30, pulse_pct),
+            '<path d="M 14 28 L 18 28 L 20.5 21 L 23.5 33 L 26 26 L 30 26" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        ),
     ]
+
     blocks = ""
     x = 32
-    for title, stat, sub, color in cards:
+    for idx, (title, stat, sub, color, pct, icon_svg) in enumerate(cards):
+        bar_w = (pct / 100.0) * 208.0
+        delay = idx * 0.55
         blocks += (
             f'<g transform="translate({x}, 68)">'
-            f'<rect x="0" y="0" width="244" height="104" rx="12" fill="#0D1428" stroke="{color}" stroke-opacity="0.45" stroke-width="1.2"/>'
-            f'<circle cx="24" cy="28" r="7" fill="{color}" fill-opacity="0.22" stroke="{color}" stroke-width="1.5"/>'
-            f'<text x="40" y="32" class="mono" font-size="11" font-weight="700" fill="{color}" letter-spacing="0.8">{escape(title)}</text>'
-            f'<text x="18" y="64" class="sans" font-size="18" font-weight="800" fill="#F8FAFC">{escape(stat)}</text>'
+            f'<rect x="0" y="0" width="244" height="122" rx="14" fill="#0B132A" stroke="{color}" stroke-opacity="0.45" stroke-width="1.2"/>'
+            f'<rect x="0" y="0" width="244" height="3" rx="1.5" fill="{color}"/>'
+            f'<circle cx="22" cy="27" r="13" fill="{color}" fill-opacity="0.14" stroke="{color}" stroke-opacity="0.4" stroke-width="1"/>'
+            f'{icon_svg}'
+            f'<text x="44" y="31" class="mono" font-size="10.2" font-weight="700" fill="{color}" letter-spacing="0.8">{escape(title)}</text>'
+            f'<text x="18" y="66" class="sans" font-size="19" font-weight="900" fill="#F8FAFC">{escape(stat)}</text>'
             f'<text x="18" y="86" class="sans" font-size="11.5" fill="#94A3B8">{escape(sub)}</text>'
+            f'<rect x="18" y="102" width="208" height="5" rx="2.5" fill="#1E293B"/>'
+            f'<rect x="18" y="102" width="{bar_w:.1f}" height="5" rx="2.5" fill="{color}">'
+            f'<animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+            f'</rect>'
             f'</g>\n'
         )
         x += 264
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 198" width="1100" height="198" role="img" aria-label="Developer Achievements and Milestones">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 218" width="1100" height="218" role="img" aria-label="Developer Achievements and Milestones">
   <defs>
     <linearGradient id="acBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B19"/>
-      <stop offset="100%" stop-color="#130E29"/>
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="100%" stop-color="#140B2D"/>
     </linearGradient>
+    <linearGradient id="acBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="acSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#C084FC" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="acGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="acClip">
+      <rect x="2" y="2" width="1096" height="214" rx="18"/>
+    </clipPath>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      @keyframes acRace {{ 0% {{ stroke-dashoffset: 2600; }} 100% {{ stroke-dashoffset: 0; }} }}
+      @keyframes acSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      .acTrace {{ stroke-dasharray: 300 2300; animation: acRace 8.2s linear infinite; }}
+      .acSweep {{ animation: acSweep 7.6s ease-in-out infinite; }}
     </style>
   </defs>
-  <rect x="2" y="2" width="1096" height="194" rx="16" fill="url(#acBg)" stroke="#4C1D95" stroke-width="1.5"/>
-  <text x="32" y="38" class="mono" font-size="13" font-weight="700" fill="#C084FC" letter-spacing="1.4">DEVELOPER ACHIEVEMENT SYSTEM // MILESTONES</text>
-  <text x="1068" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLICK TO VIEW GITHUB ACHIEVEMENTS -&gt;</text>
-  <line x1="32" y1="52" x2="1068" y2="52" stroke="#1E293B" stroke-width="1"/>
-  {blocks}
+
+  <g clip-path="url(#acClip)">
+    <rect x="2" y="2" width="1096" height="214" rx="18" fill="url(#acBg)"/>
+    <rect class="acSweep" x="0" y="0" width="160" height="218" fill="url(#acSheen)"/>
+
+    <text x="34" y="38" class="mono" font-size="13" font-weight="700" fill="#C084FC" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLICK TO VIEW GITHUB ACHIEVEMENTS →</text>
+    <line x1="32" y1="52" x2="1068" y2="52" stroke="#2D1B54" stroke-width="1"/>
+    {blocks}
+  </g>
+
+  <rect x="2" y="2" width="1096" height="214" rx="18" fill="none" stroke="#4C1D95" stroke-width="1.5"/>
+  <rect class="acTrace" x="2" y="2" width="1096" height="214" rx="18" fill="none" stroke="url(#acBorder)" stroke-width="2" filter="url(#acGlow)"/>
 </svg>
 """
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--demo", action="store_true", help="Render initial offline placeholder SVGs")
+    parser.add_argument("--demo", action="store_true", help="Render offline placeholder SVGs")
     args = parser.parse_args()
 
     os.makedirs(ASSETS_DIR, exist_ok=True)
@@ -374,7 +741,7 @@ def main():
     with open(os.path.join(ASSETS_DIR, "achievements-panel.svg"), "w", encoding="utf-8") as f:
         f.write(render_achievements_svg(data))
 
-    print(f"[OK] Generated self-hosted 4.0 SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
+    print(f"[OK] Generated animated live telemetry SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
 
 
 if __name__ == "__main__":
