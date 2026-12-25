@@ -21,6 +21,12 @@
     <clipPath id="pClip">
       <rect x="2" y="2" width="556" height="232" rx="16"/>
     </clipPath>
+    <clipPath id="pSliceTop">
+      <rect x="20" y="22" width="380" height="13"/>
+    </clipPath>
+    <clipPath id="pSliceBot">
+      <rect x="20" y="37" width="380" height="13"/>
+    </clipPath>
     <pattern id="pCrt" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
     </pattern>
@@ -35,8 +41,14 @@
       .pTrace { stroke-dasharray: 220 1360; animation: race1 6.2s linear infinite; }
       .pSweep { animation: sweep1 6.5s ease-in-out infinite; }
       .arrow { animation: nudge 1.8s ease-in-out infinite; }
+      @keyframes pSliceA { 0%, 64%, 69%, 88%, 92%, 100% { opacity: 0; transform: translateX(0px); } 65% { opacity: 1; transform: translateX(-11px); } 67% { opacity: 1; transform: translateX(8px); } 89% { opacity: 1; transform: translateX(12px); } }
+      @keyframes pSliceB { 0%, 40%, 44%, 80%, 84%, 100% { opacity: 0; transform: translateX(0px); } 41% { opacity: 1; transform: translateX(10px); } 81% { opacity: 1; transform: translateX(-12px); } }
+      @keyframes pDataGl { 0%, 72%, 77%, 94%, 97%, 100% { opacity: 0; } 73% { opacity: 0.85; } 95% { opacity: 0.9; } }
       .pgC { animation: pGlC 4.4s steps(1) infinite; }
       .pgM { animation: pGlM 4.4s steps(1) infinite; }
+      .pSlA { animation: pSliceA 3.7s steps(1) infinite; }
+      .pSlB { animation: pSliceB 4.1s steps(1) infinite; }
+      .pDgl { animation: pDataGl 3.2s steps(1) infinite; }
     </style>
   </defs>
 
@@ -76,10 +88,16 @@
       </rect>
     </g>
 
-    <!-- Title & Live Badge -->
+    <!-- Title & Live Badge (Horizontal Slice-Tear Glitch) -->
     <text x="26" y="45" class="sans pgC" font-size="21" font-weight="800" fill="#00F0FF">Customer Intelligence AI</text>
-    <text x="26" y="45" class="sans pgM" font-size="21" font-weight="800" fill="#FF2AA8">Customer Intelligence AI</text>
+    <text x="26" y="45" class="sans pgM" font-size="21" font-weight="800" fill="#34D399">Customer Intelligence AI</text>
     <text x="26" y="45" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">Customer Intelligence AI</text>
+    <g class="pSlA" clip-path="url(#pSliceTop)">
+      <text x="26" y="45" class="sans" font-size="21" font-weight="800" fill="#00F0FF">Customer Intelligence AI</text>
+    </g>
+    <g class="pSlB" clip-path="url(#pSliceBot)">
+      <text x="26" y="45" class="sans" font-size="21" font-weight="800" fill="#34D399">Customer Intelligence AI</text>
+    </g>
     <rect x="406" y="24" width="130" height="25" rx="12.5" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1"/>
     <circle cx="421" cy="36.5" r="3.2" fill="#00E5FF" filter="url(#pGlow)">
       <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
@@ -108,6 +126,8 @@
     <g class="arrow">
       <text x="530" y="219" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#00E5FF">EXPLORE REPO →</text>
     </g>
+    <rect class="pDgl" x="424" y="84" width="106" height="4" fill="#00F0FF"/>
+    <rect class="pDgl" x="444" y="118" width="84" height="3" fill="#34D399"/>
     <rect class="pgC" x="10" y="138" width="540" height="2" fill="#00F0FF" fill-opacity="0.45"/>
     <rect class="pgM" x="10" y="64" width="380" height="1.5" fill="#FF2AA8" fill-opacity="0.45"/>
     <rect x="2" y="2" width="556" height="232" fill="url(#pCrt)" opacity="0.26"/>

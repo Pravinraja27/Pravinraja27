@@ -21,13 +21,34 @@
     <clipPath id="mClip">
       <rect x="2" y="2" width="1096" height="60" rx="14"/>
     </clipPath>
+    <pattern id="mCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
     <style>
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
       @keyframes marqueeScroll {
         from { transform: translateX(0px); }
         to { transform: translateX(-1600px); }
       }
-      .track { animation: marqueeScroll 28s linear infinite; }
+      @keyframes mDropout {
+        0%, 62%, 66%, 84%, 87%, 100% { opacity: 1; transform: skewX(0deg); }
+        63% { opacity: 0.45; transform: skewX(-12deg); }
+        64% { opacity: 0.95; transform: skewX(8deg); }
+        85% { opacity: 0.3; transform: skewX(14deg); }
+      }
+      @keyframes mEdgeC {
+        0%, 60%, 66%, 82%, 88%, 100% { opacity: 0; transform: translateX(0px); }
+        61% { opacity: 0.9; transform: translateX(-6px); }
+        83% { opacity: 0.85; transform: translateX(10px); }
+      }
+      @keyframes mEdgeM {
+        0%, 60%, 66%, 82%, 88%, 100% { opacity: 0; transform: translateX(0px); }
+        61% { opacity: 0.9; transform: translateX(6px); }
+        83% { opacity: 0.85; transform: translateX(-10px); }
+      }
+      .track { animation: marqueeScroll 28s linear infinite, mDropout 4.1s steps(1) infinite; }
+      .mgC { animation: mEdgeC 3.6s steps(1) infinite; }
+      .mgM { animation: mEdgeM 3.6s steps(1) infinite; }
     </style>
     <g id="techStrip">
       <g transform="translate(0, 18)">
@@ -117,6 +138,13 @@
     <!-- Smooth Left & Right Fade Masks -->
     <rect x="2" y="2" width="90" height="60" fill="url(#mEdgeL)"/>
     <rect x="1008" y="2" width="90" height="60" fill="url(#mEdgeR)"/>
+
+    <!-- Signal-Dropout Chromatic Glitch Bars & CRT Scanlines -->
+    <rect class="mgC" x="0" y="14" width="1100" height="2.2" fill="#00F0FF" fill-opacity="0.6"/>
+    <rect class="mgM" x="0" y="48" width="1100" height="2.2" fill="#FF2AA8" fill-opacity="0.6"/>
+    <rect class="mgC" x="18" y="8" width="10" height="48" fill="#00F0FF" fill-opacity="0.35"/>
+    <rect class="mgM" x="1072" y="8" width="10" height="48" fill="#FF2AA8" fill-opacity="0.35"/>
+    <rect x="2" y="2" width="1096" height="60" fill="url(#mCrt)" opacity="0.28"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="60" rx="14" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>

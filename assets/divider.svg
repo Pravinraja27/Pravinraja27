@@ -43,10 +43,13 @@
   </defs>
   <g clip-path="url(#divClip)">
     <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divLine)" stroke-width="1.5"/>
-    <!-- Cyberpunk Glitch Split Lines -->
+    <!-- Cyberpunk Glitch Split Lines & Signal Spikes -->
     <rect class="dgC" x="140" y="7" width="320" height="2" fill="#00F0FF"/>
     <rect class="dgM" x="740" y="19" width="320" height="2" fill="#FF2AA8"/>
     <rect class="dgC" x="520" y="11" width="160" height="1.5" fill="#FFFFFF"/>
+    <path class="dgM" d="M 280 14 L 288 4 L 296 24 L 304 14 M 896 14 L 904 24 L 912 4 L 920 14" fill="none" stroke="#00F0FF" stroke-width="1.6"/>
+    <rect class="dgM" x="455" y="4" width="6" height="20" fill="#FF2AA8" opacity="0.65"/>
+    <rect class="dgC" x="739" y="4" width="6" height="20" fill="#00F0FF" opacity="0.65"/>
     <!-- Opposing Energy Beams -->
     <rect x="-140" y="12.5" width="140" height="3" rx="1.5" fill="url(#beamL)" filter="url(#dGlow)">
       <animate attributeName="x" values="-140;1220" dur="4.2s" repeatCount="indefinite"/>

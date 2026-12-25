@@ -30,8 +30,10 @@
       .fc1 { animation: floatCard1 4.2s ease-in-out infinite; }
       .fc2 { animation: floatCard2 4.6s ease-in-out infinite; }
       .tTrace { stroke-dasharray: 320 2280; animation: borderRaceT 8.5s linear infinite; }
+      @keyframes tlGhost { 0%, 60%, 66%, 86%, 90%, 100% { opacity: 0; transform: translateX(0px); } 61% { opacity: 0.7; transform: translateX(-16px); } 63% { opacity: 0.5; transform: translateX(14px); } 87% { opacity: 0.75; transform: translateX(-20px); } }
       .tlgC { animation: tlGlC 4.3s steps(1) infinite; }
       .tlgM { animation: tlGlM 4.3s steps(1) infinite; }
+      .tlGho { animation: tlGhost 3.5s steps(1) infinite; }
     </style>
   </defs>
 
@@ -116,6 +118,8 @@
     </circle>
     <circle cx="955" cy="78" r="10" fill="#EC4899" filter="url(#tGlow)"/>
     <circle cx="955" cy="78" r="4" fill="#FFFFFF"/>
+    <circle class="tlGho" cx="955" cy="78" r="14" fill="none" stroke="#00F0FF" stroke-width="2"/>
+    <text x="955" y="54" text-anchor="middle" class="mono tlgC" font-size="10.5" font-weight="700" fill="#00F0FF">PHASE 04 ● ACTIVE</text>
     <text x="955" y="54" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F472B6">PHASE 04 ● ACTIVE</text>
     <g class="fc2">
       <rect x="852" y="110" width="206" height="84" rx="12" fill="#130E29" stroke="#EC4899" stroke-opacity="0.7" stroke-width="1.5"/>
@@ -125,6 +129,9 @@
       <text x="955" y="177" text-anchor="middle" class="sans" font-size="12" fill="#CBD5E1">Cloud &amp; Applied AI</text>
     </g>
   </g>
+  <!-- Chrono-Stutter Ghost Bar -->
+  <rect class="tlGho" x="852" y="128" width="206" height="4" fill="#00F0FF"/>
+  <rect class="tlGho" x="312" y="152" width="206" height="3" fill="#FF2AA8"/>
   <rect class="tlgC" x="20" y="96" width="1060" height="2" fill="#00F0FF" fill-opacity="0.4"/>
   <rect class="tlgM" x="20" y="166" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
   <rect x="2" y="2" width="1096" height="216" rx="18" fill="url(#tlCrt)" opacity="0.22"/>

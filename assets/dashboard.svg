@@ -42,8 +42,12 @@
       @keyframes dGlM { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(4px); } 69% { opacity: 0.6; transform: translateX(-3px); } 91% { opacity: 0.85; transform: translateX(5px); } }
       .dTrace { stroke-dasharray: 360 2600; animation: dRace 8.5s linear infinite; }
       .dSweep { animation: dSweep 7.2s ease-in-out infinite; }
+      @keyframes dSpike { 0%, 60%, 64%, 84%, 88%, 100% { opacity: 0; } 61% { opacity: 0.9; } 85% { opacity: 0.85; } }
+      @keyframes dKpiJit { 0%, 74%, 78%, 92%, 95%, 100% { transform: translateX(0px); } 75% { transform: translateX(-3px); } 76% { transform: translateX(3px); } 93% { transform: translateX(-4px); } }
       .dgC { animation: dGlC 4.4s steps(1) infinite; }
       .dgM { animation: dGlM 4.4s steps(1) infinite; }
+      .dSpk { animation: dSpike 3.6s steps(1) infinite; }
+      .dJit { animation: dKpiJit 4.2s steps(1) infinite; }
     </style>
   </defs>
 
@@ -64,7 +68,7 @@
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
     <!-- 4 Dynamic KPI Stat Cards -->
-    <g transform="translate(32, 70)">
+    <g transform="translate(32, 70)" class="dJit">
       <rect x="0" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.2"/>
       <rect x="0" y="0" width="244" height="3" rx="1.5" fill="#00E5FF"/>
       <text x="20" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
@@ -154,6 +158,10 @@
     <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
     <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">STREAK: 11d CUR • 11d MAX</text>
     <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
+    <!-- Telemetry ECG Spike Glitch Overlay -->
+    <path class="dSpk" d="M 32 168 L 280 168 L 292 152 L 304 184 L 316 168 L 760 168 L 774 150 L 788 186 L 802 168 L 1068 168" fill="none" stroke="#34D399" stroke-width="2" filter="url(#dGlow)"/>
+    <rect class="dSpk" x="34" y="70" width="6" height="88" fill="#00F0FF" opacity="0.5"/>
+    <rect class="dSpk" x="562" y="70" width="6" height="88" fill="#FF2AA8" opacity="0.45"/>
     <rect class="dgC" x="24" y="168" width="1052" height="2" fill="#00F0FF" fill-opacity="0.38"/>
     <rect class="dgM" x="24" y="318" width="1052" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
     <rect x="2" y="2" width="1096" height="394" fill="url(#dCrt)" opacity="0.22"/>

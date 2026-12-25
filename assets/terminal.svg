@@ -47,6 +47,13 @@
         <animate attributeName="width" values="0;0;520;520;0" keyTimes="0;0.36;0.48;0.94;1" dur="12s" begin="-1.2s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
+    <linearGradient id="vhsRoll" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#00F0FF" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#FF2AA8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FF2AA8" stop-opacity="0"/>
+    </linearGradient>
     <pattern id="tCrt" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.22"/>
     </pattern>
@@ -62,8 +69,10 @@
       .race { stroke-dasharray: 260 1560; animation: borderTrace 6s linear infinite; }
       .scan { animation: scanTerm 5.8s ease-in-out infinite; }
       .live { animation: liveBlink 2s ease-in-out infinite; }
+      @keyframes termJitter { 0%, 70%, 75%, 94%, 97%, 100% { transform: translateX(0px); } 71% { transform: translateX(-3px); } 73% { transform: translateX(3px); } 95% { transform: translateX(-4px); } }
       .tgC { animation: termGlC 4.1s steps(1) infinite; }
       .tgM { animation: termGlM 4.1s steps(1) infinite; }
+      .tJit { animation: termJitter 3.8s steps(1) infinite; }
     </style>
   </defs>
 
@@ -110,7 +119,7 @@
     <line x1="20" y1="212" x2="540" y2="212" stroke="#1E293B" stroke-width="0.6" stroke-dasharray="3 5"/>
 
     <!-- Typewriter Terminal Content -->
-    <g class="mono" font-size="13">
+    <g class="mono tJit" font-size="13">
       <g clip-path="url(#type1)">
         <text x="24" y="72" fill="#00E5FF" font-weight="700">$ whoami</text>
         <text x="24" y="93" fill="#F8FAFC" font-weight="700">PRAVIN RAJA  <tspan fill="#64748B" font-weight="400">// CSE Undergraduate</tspan></text>
@@ -147,9 +156,14 @@
       <animate attributeName="cx" values="30;530;30" dur="3.4s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Cyberpunk Glitch Flash Bars & CRT Scanlines -->
+    <!-- Cyberpunk CRT Tracking-Roll Band & Flash Bars -->
+    <rect x="2" y="42" width="556" height="32" fill="url(#vhsRoll)">
+      <animate attributeName="y" values="42;350;42" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
     <rect class="tgC" x="16" y="132" width="528" height="2" fill="#00F0FF" fill-opacity="0.5"/>
     <rect class="tgM" x="16" y="228" width="528" height="2" fill="#FF2AA8" fill-opacity="0.45"/>
+    <rect class="tgC" x="28" y="80" width="140" height="8" fill="#00F0FF" fill-opacity="0.22"/>
+    <rect class="tgM" x="340" y="246" width="180" height="7" fill="#FF2AA8" fill-opacity="0.22"/>
     <rect x="2" y="42" width="556" height="306" fill="url(#tCrt)" opacity="0.32"/>
   </g>
 

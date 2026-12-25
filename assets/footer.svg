@@ -34,8 +34,12 @@
       .wave1 { animation: scrollWave1 7s linear infinite; }
       .wave2 { animation: scrollWave2 9.5s linear infinite; }
       .led { animation: ledPulse 2.4s ease-in-out infinite; }
+      @keyframes fSkew { 0%, 62%, 67%, 88%, 92%, 100% { transform: skewX(0deg); } 63% { transform: skewX(-14deg); } 65% { transform: skewX(10deg); } 89% { transform: skewX(-10deg); } }
+      @keyframes fVhs { 0%, 54%, 59%, 80%, 84%, 100% { opacity: 0; } 55% { opacity: 0.75; } 81% { opacity: 0.85; } }
       .fgC { animation: fGlC 3.9s steps(1) infinite; }
       .fgM { animation: fGlM 3.9s steps(1) infinite; }
+      .fSk { animation: fSkew 4.2s steps(1) infinite; transform-origin: 600px 104px; }
+      .fVhsB { animation: fVhs 3.3s steps(1) infinite; }
     </style>
   </defs>
 
@@ -48,8 +52,10 @@
       <path d="M 0 60 Q 150 18 300 60 T 600 60 T 900 60 T 1200 60 T 1500 60 T 1800 60" fill="none" stroke="#A855F7" stroke-width="1.6" stroke-opacity="0.6"/>
     </g>
 
-    <!-- Seamless Continuously Flowing Wave Layer 2 -->
+    <!-- Seamless Continuously Flowing Wave Layer 2 + RGB Glitch Echo -->
     <g class="wave1">
+      <path class="fgC" d="M 0 54 Q 150 96 300 54 T 600 54 T 900 54 T 1200 54 T 1500 54 T 1800 54" fill="none" stroke="#00F0FF" stroke-width="2" transform="translate(-8 -5)"/>
+      <path class="fgM" d="M 0 54 Q 150 96 300 54 T 600 54 T 900 54 T 1200 54 T 1500 54 T 1800 54" fill="none" stroke="#FF2AA8" stroke-width="2" transform="translate(8 5)"/>
       <path d="M 0 54 Q 150 96 300 54 T 600 54 T 900 54 T 1200 54 T 1500 54 T 1800 54 L 1800 130 L 0 130 Z" fill="url(#fFill1)"/>
       <path d="M 0 54 Q 150 96 300 54 T 600 54 T 900 54 T 1200 54 T 1500 54 T 1800 54" fill="none" stroke="url(#fGrad)" stroke-width="2.8" filter="url(#fGlow)"/>
     </g>
@@ -75,11 +81,14 @@
       <animate attributeName="x" values="-120;1220" dur="5s" repeatCount="indefinite"/>
     </rect>
 
-    <!-- Glitching Tagline (NO version number) -->
-    <text x="600" y="106" text-anchor="middle" class="mono fgC" font-size="12" font-weight="700" fill="#00F0FF" letter-spacing="2.4">PRAVIN RAJA  //  SOFTWARE DEVELOPER  //  KEEP CODING. KEEP CREATING.</text>
-    <text x="600" y="106" text-anchor="middle" class="mono fgM" font-size="12" font-weight="700" fill="#FF2AA8" letter-spacing="2.4">PRAVIN RAJA  //  SOFTWARE DEVELOPER  //  KEEP CODING. KEEP CREATING.</text>
-    <text x="600" y="106" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E2E8F0" letter-spacing="2.4">PRAVIN RAJA  <tspan fill="#00E5FF">//</tspan>  SOFTWARE DEVELOPER  <tspan fill="#A855F7">//</tspan>  KEEP CODING. KEEP CREATING.</text>
+    <!-- Glitching Tagline (VHS Tracking Skew-Glitch, NO version number) -->
+    <g class="fSk">
+      <text x="600" y="106" text-anchor="middle" class="mono fgC" font-size="12" font-weight="700" fill="#00F0FF" letter-spacing="2.4">PRAVIN RAJA  //  SOFTWARE DEVELOPER  //  KEEP CODING. KEEP CREATING.</text>
+      <text x="600" y="106" text-anchor="middle" class="mono fgM" font-size="12" font-weight="700" fill="#FF2AA8" letter-spacing="2.4">PRAVIN RAJA  //  SOFTWARE DEVELOPER  //  KEEP CODING. KEEP CREATING.</text>
+      <text x="600" y="106" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#E2E8F0" letter-spacing="2.4">PRAVIN RAJA  <tspan fill="#00E5FF">//</tspan>  SOFTWARE DEVELOPER  <tspan fill="#A855F7">//</tspan>  KEEP CODING. KEEP CREATING.</text>
+    </g>
 
+    <rect class="fVhsB" x="0" y="64" width="1200" height="4" fill="#FFFFFF" fill-opacity="0.22"/>
     <rect class="fgC" x="0" y="46" width="1200" height="2" fill="#00F0FF" fill-opacity="0.45"/>
     <rect class="fgM" x="0" y="88" width="1200" height="2" fill="#FF2AA8" fill-opacity="0.45"/>
     <rect width="1200" height="130" fill="url(#fCrt)" opacity="0.25"/>

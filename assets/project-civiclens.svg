@@ -37,8 +37,12 @@
       .cTrace { stroke-dasharray: 220 1360; animation: race2 6.2s linear -3.1s infinite; }
       .cSweep { animation: sweep2 6.5s ease-in-out -3.2s infinite; }
       .arrow2 { animation: nudge2 1.8s ease-in-out -0.9s infinite; }
+      @keyframes cSkew { 0%, 62%, 67%, 86%, 90%, 100% { transform: skewX(0deg) translateX(0px); } 63% { transform: skewX(-16deg) translateX(-4px); } 65% { transform: skewX(12deg) translateX(5px); } 87% { transform: skewX(-12deg) translateX(3px); } }
+      @keyframes cNodeGl { 0%, 54%, 59%, 82%, 86%, 100% { opacity: 0; } 55% { opacity: 0.9; } 83% { opacity: 0.85; } }
       .cgC { animation: cGlC 4.2s steps(1) -1.8s infinite; }
       .cgM { animation: cGlM 4.2s steps(1) -1.8s infinite; }
+      .cSk { animation: cSkew 3.9s steps(1) infinite; transform-origin: 80px 40px; }
+      .cNg { animation: cNodeGl 3.5s steps(1) infinite; }
     </style>
   </defs>
 
@@ -79,10 +83,12 @@
       <circle cx="58" cy="56" r="3.8" fill="#00E5FF"/>
     </g>
 
-    <!-- Title & Live Badge -->
-    <text x="26" y="45" class="sans cgC" font-size="21" font-weight="800" fill="#00F0FF">CivicLens</text>
-    <text x="26" y="45" class="sans cgM" font-size="21" font-weight="800" fill="#FF2AA8">CivicLens</text>
-    <text x="26" y="45" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">CivicLens</text>
+    <!-- Title & Live Badge (Neural Desync Skew-Glitch) -->
+    <g class="cSk">
+      <text x="26" y="45" class="sans cgC" font-size="21" font-weight="800" fill="#00F0FF">CivicLens</text>
+      <text x="26" y="45" class="sans cgM" font-size="21" font-weight="800" fill="#FF2AA8">CivicLens</text>
+      <text x="26" y="45" class="sans" font-size="21" font-weight="800" fill="#F8FAFC">CivicLens</text>
+    </g>
     <rect x="406" y="24" width="130" height="25" rx="12.5" fill="#C084FC" fill-opacity="0.16" stroke="#C084FC" stroke-width="1"/>
     <circle cx="421" cy="36.5" r="3.2" fill="#EC4899" filter="url(#cGlow)">
       <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
@@ -112,6 +118,12 @@
     <text x="26" y="219" class="mono" font-size="11" fill="#94A3B8">RAGHAVENDRA-11/civiclens-gemma4</text>
     <g class="arrow2">
       <text x="530" y="219" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#C084FC">EXPLORE REPO →</text>
+    </g>
+    <g class="cNg" stroke="#FF2AA8" stroke-width="1.2">
+      <line x1="428" y1="104" x2="526" y2="104" stroke-dasharray="6 4"/>
+      <line x1="476" y1="74" x2="476" y2="134" stroke="#00F0FF" stroke-dasharray="4 4"/>
+      <rect x="434" y="80" width="12" height="5" fill="#FF2AA8" stroke="none"/>
+      <rect x="506" y="122" width="14" height="5" fill="#00F0FF" stroke="none"/>
     </g>
     <rect class="cgC" x="10" y="140" width="540" height="2" fill="#00F0FF" fill-opacity="0.45"/>
     <rect class="cgM" x="10" y="64" width="380" height="1.5" fill="#FF2AA8" fill-opacity="0.45"/>

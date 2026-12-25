@@ -496,8 +496,12 @@ def render_dashboard_svg(d):
       @keyframes dGlM {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(4px); }} 69% {{ opacity: 0.6; transform: translateX(-3px); }} 91% {{ opacity: 0.85; transform: translateX(5px); }} }}
       .dTrace {{ stroke-dasharray: 360 2600; animation: dRace 8.5s linear infinite; }}
       .dSweep {{ animation: dSweep 7.2s ease-in-out infinite; }}
+      @keyframes dSpike {{ 0%, 60%, 64%, 84%, 88%, 100% {{ opacity: 0; }} 61% {{ opacity: 0.9; }} 85% {{ opacity: 0.85; }} }}
+      @keyframes dKpiJit {{ 0%, 74%, 78%, 92%, 95%, 100% {{ transform: translateX(0px); }} 75% {{ transform: translateX(-3px); }} 76% {{ transform: translateX(3px); }} 93% {{ transform: translateX(-4px); }} }}
       .dgC {{ animation: dGlC 4.4s steps(1) infinite; }}
       .dgM {{ animation: dGlM 4.4s steps(1) infinite; }}
+      .dSpk {{ animation: dSpike 3.6s steps(1) infinite; }}
+      .dJit {{ animation: dKpiJit 4.2s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -518,7 +522,7 @@ def render_dashboard_svg(d):
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
     <!-- 4 Dynamic KPI Stat Cards -->
-    <g transform="translate(32, 70)">
+    <g transform="translate(32, 70)" class="dJit">
       <rect x="0" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.2"/>
       <rect x="0" y="0" width="244" height="3" rx="1.5" fill="#00E5FF"/>
       <text x="20" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
@@ -587,6 +591,9 @@ def render_dashboard_svg(d):
     <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
     <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">{escape(streak_text)}</text>
     <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
+    <path class="dSpk" d="M 32 168 L 280 168 L 292 152 L 304 184 L 316 168 L 760 168 L 774 150 L 788 186 L 802 168 L 1068 168" fill="none" stroke="#34D399" stroke-width="2" filter="url(#dGlow)"/>
+    <rect class="dSpk" x="34" y="70" width="6" height="88" fill="#00F0FF" opacity="0.5"/>
+    <rect class="dSpk" x="562" y="70" width="6" height="88" fill="#FF2AA8" opacity="0.45"/>
     <rect class="dgC" x="24" y="168" width="1052" height="2" fill="#00F0FF" fill-opacity="0.38"/>
     <rect class="dgM" x="24" y="318" width="1052" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
     <rect x="2" y="2" width="1096" height="394" fill="url(#dCrt)" opacity="0.22"/>
@@ -651,8 +658,12 @@ def render_activity_svg(d):
       @keyframes aGlC {{ 0%, 70%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 71% {{ opacity: 0.85; transform: translateX(-4px); }} 93% {{ opacity: 0.8; transform: translateX(4px); }} }}
       @keyframes aGlM {{ 0%, 70%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 71% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.8; transform: translateX(-4px); }} }}
       .aTrace {{ stroke-dasharray: 320 2380; animation: aRace 8s linear infinite; }}
+      @keyframes aTear {{ 0%, 58%, 63%, 84%, 88%, 100% {{ opacity: 0; transform: translateX(0px); }} 59% {{ opacity: 0.85; transform: translateX(-18px); }} 61% {{ opacity: 0.6; transform: translateX(14px); }} 85% {{ opacity: 0.8; transform: translateX(20px); }} }}
+      @keyframes aRowJit {{ 0%, 72%, 76%, 94%, 97%, 100% {{ transform: translateX(0px); }} 73% {{ transform: translateX(5px); }} 95% {{ transform: translateX(-5px); }} }}
       .agC {{ animation: aGlC 4.2s steps(1) infinite; }}
       .agM {{ animation: aGlM 4.2s steps(1) infinite; }}
+      .aTr {{ animation: aTear 3.4s steps(1) infinite; }}
+      .aRjit {{ animation: aRowJit 4.1s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -674,7 +685,9 @@ def render_activity_svg(d):
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">LIVE SYNCED VIA GITHUB ACTIONS</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
-    {rows}
+    <g class="aRjit">{rows}</g>
+    <rect class="aTr" x="40" y="96" width="1020" height="3" fill="#FFFFFF" fill-opacity="0.4"/>
+    <rect class="aTr" x="80" y="156" width="940" height="2.5" fill="#FF2AA8" fill-opacity="0.45"/>
     <rect class="agC" x="20" y="102" width="1060" height="2" fill="#00F0FF" fill-opacity="0.35"/>
     <rect class="agM" x="20" y="178" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.35"/>
     <rect x="2" y="2" width="1096" height="{height - 4}" fill="url(#aCrt)" opacity="0.22"/>
@@ -780,8 +793,13 @@ def render_achievements_svg(d):
       @keyframes acGlM {{ 0%, 68%, 74%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 69% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.85; transform: translateX(-4px); }} }}
       .acTrace {{ stroke-dasharray: 300 2300; animation: acRace 8.2s linear infinite; }}
       .acSweep {{ animation: acSweep 7.6s ease-in-out infinite; }}
+      @keyframes acPrism {{ 0%, 60%, 66%, 84%, 89%, 100% {{ opacity: 0; transform: translateX(0px); }} 61% {{ opacity: 0.85; transform: translateX(-6px); }} 63% {{ opacity: 0.7; transform: translateX(5px); }} 85% {{ opacity: 0.9; transform: translateX(-7px); }} }}
+      @keyframes acHolo {{ 0%, 70%, 73%, 88%, 91%, 100% {{ opacity: 1; }} 71% {{ opacity: 0.45; }} 89% {{ opacity: 0.6; }} }}
       .acgC {{ animation: acGlC 4.4s steps(1) infinite; }}
       .acgM {{ animation: acGlM 4.4s steps(1) infinite; }}
+      .acPr {{ animation: acPrism 3.6s steps(1) infinite; }}
+      .acFlk1 {{ animation: acHolo 3.8s steps(1) infinite; }}
+      .acFlk2 {{ animation: acHolo 4.3s steps(1) -1.4s infinite; }}
     </style>
   </defs>
 
@@ -791,10 +809,13 @@ def render_achievements_svg(d):
 
     <text x="34" y="38" class="mono acgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
     <text x="34" y="38" class="mono acgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
+    <text x="34" y="38" class="mono acPr" font-size="13" font-weight="700" fill="#FBBF24" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
     <text x="34" y="38" class="mono" font-size="13" font-weight="700" fill="#C084FC" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLICK TO VIEW GITHUB ACHIEVEMENTS →</text>
     <line x1="32" y1="52" x2="1068" y2="52" stroke="#2D1B54" stroke-width="1"/>
+    <rect x="0" y="0" width="1100" height="218" fill="none"/>
     {blocks}
+    <rect x="2" y="2" width="1096" height="214" fill="url(#acCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="214" rx="18" fill="none" stroke="#4C1D95" stroke-width="1.5"/>
@@ -899,8 +920,10 @@ def render_repos_svg(d):
       @keyframes rGlM {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(4px); }} 91% {{ opacity: 0.85; transform: translateX(-4px); }} }}
       .rTrace {{ stroke-dasharray: 340 2480; animation: repRace 8.5s linear infinite; }}
       .rSweep {{ animation: repSweep 7.4s ease-in-out infinite; }}
+      @keyframes rArc {{ 0%, 58%, 63%, 84%, 88%, 100% {{ opacity: 0; }} 59% {{ opacity: 0.95; }} 61% {{ opacity: 0.4; }} 85% {{ opacity: 0.9; }} }}
       .rgC {{ animation: rGlC 4.2s steps(1) infinite; }}
       .rgM {{ animation: rGlM 4.2s steps(1) infinite; }}
+      .rArcG {{ animation: rArc 3.3s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -917,6 +940,9 @@ def render_repos_svg(d):
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">TOP 4 RECENTLY UPDATED</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
     {cards}
+    <path class="rArcG" d="M 32 70 L 54 70 L 42 84 L 64 84 M 1068 194 L 1046 194 L 1058 208 L 1036 208 M 538 178 L 562 178 L 550 194 L 570 194" fill="none" stroke="#00F0FF" stroke-width="2" filter="url(#rGlow)"/>
+    <path class="rArcG" d="M 562 70 L 584 70 L 574 86 M 32 302 L 58 302 L 46 288" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="2" y="2" width="1096" height="320" fill="url(#rCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="320" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
@@ -1036,8 +1062,11 @@ def render_heatmap_svg(d):
       @keyframes hGlC {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(-4px); }} 91% {{ opacity: 0.85; transform: translateX(4px); }} }}
       @keyframes hGlM {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(4px); }} 91% {{ opacity: 0.85; transform: translateX(-4px); }} }}
       .hTrace {{ stroke-dasharray: 320 2420; animation: hRace 8.5s linear infinite; }}
+      @keyframes hColCorrupt {{ 0%, 56%, 62%, 82%, 87%, 100% {{ opacity: 0; }} 57% {{ opacity: 0.72; }} 59% {{ opacity: 0.3; }} 83% {{ opacity: 0.8; }} }}
       .hgC {{ animation: hGlC 4.1s steps(1) infinite; }}
       .hgM {{ animation: hGlM 4.1s steps(1) infinite; }}
+      .hCol1 {{ animation: hColCorrupt 3.3s steps(1) infinite; }}
+      .hCol2 {{ animation: hColCorrupt 3.9s steps(1) -1.7s infinite; }}
     </style>
   </defs>
 
@@ -1086,6 +1115,10 @@ def render_heatmap_svg(d):
     <rect x="-120" y="100" width="110" height="148" fill="url(#hWave)">
       <animate attributeName="x" values="-120;1120" dur="6.8s" repeatCount="indefinite"/>
     </rect>
+    <rect class="hCol1" x="174" y="102" width="16" height="140" rx="3" fill="#00F0FF" fill-opacity="0.32"/>
+    <rect class="hCol2" x="454" y="102" width="16" height="140" rx="3" fill="#FF2AA8" fill-opacity="0.3"/>
+    <rect class="hCol1" x="714" y="102" width="16" height="140" rx="3" fill="#34D399" fill-opacity="0.3"/>
+    <rect class="hCol2" x="934" y="102" width="16" height="140" rx="3" fill="#A855F7" fill-opacity="0.35"/>
 
     <!-- Bottom Legend -->
     <text x="34" y="264" class="mono" font-size="10" fill="#64748B">52 WEEKS AGO</text>
