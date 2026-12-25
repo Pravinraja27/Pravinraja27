@@ -47,16 +47,23 @@
         <animate attributeName="width" values="0;0;520;520;0" keyTimes="0;0.36;0.48;0.94;1" dur="12s" begin="-1.2s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
+    <pattern id="tCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
     <style>
       .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes borderTrace { 0% { stroke-dashoffset: 1820; } 100% { stroke-dashoffset: 0; } }
       @keyframes scanTerm { 0% { transform: translateX(-160px) skewX(-18deg); } 100% { transform: translateX(700px) skewX(-18deg); } }
       @keyframes liveBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes termGlC { 0%, 68%, 74%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 69% { opacity: 0.8; transform: translateX(-4px); } 71% { opacity: 0.6; transform: translateX(3px); } 93% { opacity: 0.85; transform: translateX(-5px); } }
+      @keyframes termGlM { 0%, 68%, 74%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 69% { opacity: 0.8; transform: translateX(4px); } 71% { opacity: 0.6; transform: translateX(-3px); } 93% { opacity: 0.85; transform: translateX(5px); } }
       .cursor { animation: blink 0.9s step-end infinite; }
       .race { stroke-dasharray: 260 1560; animation: borderTrace 6s linear infinite; }
       .scan { animation: scanTerm 5.8s ease-in-out infinite; }
       .live { animation: liveBlink 2s ease-in-out infinite; }
+      .tgC { animation: termGlC 4.1s steps(1) infinite; }
+      .tgM { animation: termGlM 4.1s steps(1) infinite; }
     </style>
   </defs>
 
@@ -69,6 +76,8 @@
     <circle cx="24" cy="22" r="5.5" fill="#FF5F56"/>
     <circle cx="42" cy="22" r="5.5" fill="#FFBD2E"/>
     <circle cx="60" cy="22" r="5.5" fill="#27C93F"/>
+    <text x="280" y="26" text-anchor="middle" class="mono tgC" font-size="11.5" font-weight="600" fill="#00F0FF">pravin@dev-console:~</text>
+    <text x="280" y="26" text-anchor="middle" class="mono tgM" font-size="11.5" font-weight="600" fill="#FF2AA8">pravin@dev-console:~</text>
     <text x="280" y="26" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8">pravin@dev-console:~</text>
 
     <!-- Live Signal Micro-Bars in Header -->
@@ -137,6 +146,11 @@
     <circle cx="30" cy="318" r="4" fill="#FFFFFF" filter="url(#tGlow)">
       <animate attributeName="cx" values="30;530;30" dur="3.4s" repeatCount="indefinite"/>
     </circle>
+
+    <!-- Cyberpunk Glitch Flash Bars & CRT Scanlines -->
+    <rect class="tgC" x="16" y="132" width="528" height="2" fill="#00F0FF" fill-opacity="0.5"/>
+    <rect class="tgM" x="16" y="228" width="528" height="2" fill="#FF2AA8" fill-opacity="0.45"/>
+    <rect x="2" y="42" width="556" height="306" fill="url(#tCrt)" opacity="0.32"/>
   </g>
 
   <!-- Subtle Base Border + Racing Neon Perimeter -->

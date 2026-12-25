@@ -21,11 +21,18 @@
     <clipPath id="hmClip">
       <rect x="2" y="2" width="1096" height="278" rx="18"/>
     </clipPath>
+    <pattern id="hCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
       @keyframes hRace { 0% { stroke-dashoffset: 2740; } 100% { stroke-dashoffset: 0; } }
+      @keyframes hGlC { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(-4px); } 91% { opacity: 0.85; transform: translateX(4px); } }
+      @keyframes hGlM { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(4px); } 91% { opacity: 0.85; transform: translateX(-4px); } }
       .hTrace { stroke-dasharray: 320 2420; animation: hRace 8.5s linear infinite; }
+      .hgC { animation: hGlC 4.1s steps(1) infinite; }
+      .hgM { animation: hGlM 4.1s steps(1) infinite; }
     </style>
   </defs>
 
@@ -38,6 +45,8 @@
       <animate attributeName="opacity" values="0.65;0;0.65" dur="2.2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="36" cy="32" r="4.2" fill="#00E5FF" filter="url(#hGlow)"/>
+    <text x="52" y="37" class="mono hgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
+    <text x="52" y="37" class="mono hgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
     <text x="52" y="37" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
     <text x="1066" y="37" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">LIVE 1-YEAR GRAPHQL CALENDAR</text>
     <line x1="32" y1="52" x2="1068" y2="52" stroke="#1E3A5F" stroke-width="1"/>
@@ -85,6 +94,9 @@
       <text x="88" y="10" class="mono" font-size="9.5" fill="#00E5FF">MORE</text>
     </g>
     <text x="1066" y="264" text-anchor="end" class="mono" font-size="10" fill="#00E5FF">TODAY</text>
+    <rect class="hgC" x="20" y="138" width="1060" height="2" fill="#00F0FF" fill-opacity="0.4"/>
+    <rect class="hgM" x="20" y="210" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
+    <rect x="2" y="2" width="1096" height="278" fill="url(#hCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="278" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>

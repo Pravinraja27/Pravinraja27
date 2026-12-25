@@ -484,13 +484,20 @@ def render_dashboard_svg(d):
     <clipPath id="dashClip">
       <rect x="2" y="2" width="1096" height="394" rx="18"/>
     </clipPath>
+    <pattern id="dCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
       @keyframes dRace {{ 0% {{ stroke-dashoffset: 2960; }} 100% {{ stroke-dashoffset: 0; }} }}
       @keyframes dSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      @keyframes dGlC {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(-4px); }} 69% {{ opacity: 0.6; transform: translateX(3px); }} 91% {{ opacity: 0.85; transform: translateX(-5px); }} }}
+      @keyframes dGlM {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(4px); }} 69% {{ opacity: 0.6; transform: translateX(-3px); }} 91% {{ opacity: 0.85; transform: translateX(5px); }} }}
       .dTrace {{ stroke-dasharray: 360 2600; animation: dRace 8.5s linear infinite; }}
       .dSweep {{ animation: dSweep 7.2s ease-in-out infinite; }}
+      .dgC {{ animation: dGlC 4.4s steps(1) infinite; }}
+      .dgM {{ animation: dGlM 4.4s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -504,6 +511,8 @@ def render_dashboard_svg(d):
       <animate attributeName="opacity" values="0.6;0;0.6" dur="2.2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="36" cy="33" r="4.2" fill="#10B981" filter="url(#dGlow)"/>
+    <text x="52" y="38" class="mono dgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @{escape(d["username"])}</text>
+    <text x="52" y="38" class="mono dgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @{escape(d["username"])}</text>
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @{escape(d["username"])}</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: {escape(d["updated_utc"])}</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
@@ -578,6 +587,9 @@ def render_dashboard_svg(d):
     <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
     <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">{escape(streak_text)}</text>
     <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
+    <rect class="dgC" x="24" y="168" width="1052" height="2" fill="#00F0FF" fill-opacity="0.38"/>
+    <rect class="dgM" x="24" y="318" width="1052" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
+    <rect x="2" y="2" width="1096" height="394" fill="url(#dCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="394" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
@@ -629,11 +641,18 @@ def render_activity_svg(d):
     <clipPath id="actClip">
       <rect x="2" y="2" width="1096" height="{height - 4}" rx="18"/>
     </clipPath>
+    <pattern id="aCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
       @keyframes aRace {{ 0% {{ stroke-dashoffset: 2700; }} 100% {{ stroke-dashoffset: 0; }} }}
+      @keyframes aGlC {{ 0%, 70%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 71% {{ opacity: 0.85; transform: translateX(-4px); }} 93% {{ opacity: 0.8; transform: translateX(4px); }} }}
+      @keyframes aGlM {{ 0%, 70%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 71% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.8; transform: translateX(-4px); }} }}
       .aTrace {{ stroke-dasharray: 320 2380; animation: aRace 8s linear infinite; }}
+      .agC {{ animation: aGlC 4.2s steps(1) infinite; }}
+      .agM {{ animation: aGlM 4.2s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -650,10 +669,15 @@ def render_activity_svg(d):
       <animate attributeName="opacity" values="0.65;0;0.65" dur="2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="36" cy="33" r="4.2" fill="#00E5FF" filter="url(#aGlow)"/>
+    <text x="52" y="38" class="mono agC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
+    <text x="52" y="38" class="mono agM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">LIVE SYNCED VIA GITHUB ACTIONS</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
     {rows}
+    <rect class="agC" x="20" y="102" width="1060" height="2" fill="#00F0FF" fill-opacity="0.35"/>
+    <rect class="agM" x="20" y="178" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.35"/>
+    <rect x="2" y="2" width="1096" height="{height - 4}" fill="url(#aCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="{height - 4}" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
@@ -752,8 +776,12 @@ def render_achievements_svg(d):
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
       @keyframes acRace {{ 0% {{ stroke-dashoffset: 2600; }} 100% {{ stroke-dashoffset: 0; }} }}
       @keyframes acSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      @keyframes acGlC {{ 0%, 68%, 74%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 69% {{ opacity: 0.85; transform: translateX(-4px); }} 93% {{ opacity: 0.85; transform: translateX(4px); }} }}
+      @keyframes acGlM {{ 0%, 68%, 74%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 69% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.85; transform: translateX(-4px); }} }}
       .acTrace {{ stroke-dasharray: 300 2300; animation: acRace 8.2s linear infinite; }}
       .acSweep {{ animation: acSweep 7.6s ease-in-out infinite; }}
+      .acgC {{ animation: acGlC 4.4s steps(1) infinite; }}
+      .acgM {{ animation: acGlM 4.4s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -761,6 +789,8 @@ def render_achievements_svg(d):
     <rect x="2" y="2" width="1096" height="214" rx="18" fill="url(#acBg)"/>
     <rect class="acSweep" x="0" y="0" width="160" height="218" fill="url(#acSheen)"/>
 
+    <text x="34" y="38" class="mono acgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
+    <text x="34" y="38" class="mono acgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
     <text x="34" y="38" class="mono" font-size="13" font-weight="700" fill="#C084FC" letter-spacing="1.5">ACHIEVEMENT SYSTEM // MILESTONES</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">CLICK TO VIEW GITHUB ACHIEVEMENTS →</text>
     <line x1="32" y1="52" x2="1068" y2="52" stroke="#2D1B54" stroke-width="1"/>
@@ -857,13 +887,20 @@ def render_repos_svg(d):
     <clipPath id="repClip">
       <rect x="2" y="2" width="1096" height="320" rx="18"/>
     </clipPath>
+    <pattern id="rCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
       @keyframes repRace {{ 0% {{ stroke-dashoffset: 2820; }} 100% {{ stroke-dashoffset: 0; }} }}
       @keyframes repSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      @keyframes rGlC {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(-4px); }} 91% {{ opacity: 0.85; transform: translateX(4px); }} }}
+      @keyframes rGlM {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(4px); }} 91% {{ opacity: 0.85; transform: translateX(-4px); }} }}
       .rTrace {{ stroke-dasharray: 340 2480; animation: repRace 8.5s linear infinite; }}
       .rSweep {{ animation: repSweep 7.4s ease-in-out infinite; }}
+      .rgC {{ animation: rGlC 4.2s steps(1) infinite; }}
+      .rgM {{ animation: rGlM 4.2s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -874,6 +911,8 @@ def render_repos_svg(d):
     <circle cx="36" cy="33" r="4.5" fill="#00E5FF" filter="url(#rGlow)">
       <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
     </circle>
+    <text x="52" y="38" class="mono rgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">ACTIVE REPOSITORIES // AUTO-SYNCED</text>
+    <text x="52" y="38" class="mono rgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">ACTIVE REPOSITORIES // AUTO-SYNCED</text>
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">ACTIVE REPOSITORIES // AUTO-SYNCED</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">TOP 4 RECENTLY UPDATED</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
@@ -987,11 +1026,18 @@ def render_heatmap_svg(d):
     <clipPath id="hmClip">
       <rect x="2" y="2" width="1096" height="278" rx="18"/>
     </clipPath>
+    <pattern id="hCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
       @keyframes hRace {{ 0% {{ stroke-dashoffset: 2740; }} 100% {{ stroke-dashoffset: 0; }} }}
+      @keyframes hGlC {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(-4px); }} 91% {{ opacity: 0.85; transform: translateX(4px); }} }}
+      @keyframes hGlM {{ 0%, 66%, 72%, 90%, 94%, 100% {{ opacity: 0; transform: translateX(0px); }} 67% {{ opacity: 0.85; transform: translateX(4px); }} 91% {{ opacity: 0.85; transform: translateX(-4px); }} }}
       .hTrace {{ stroke-dasharray: 320 2420; animation: hRace 8.5s linear infinite; }}
+      .hgC {{ animation: hGlC 4.1s steps(1) infinite; }}
+      .hgM {{ animation: hGlM 4.1s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -1004,6 +1050,8 @@ def render_heatmap_svg(d):
       <animate attributeName="opacity" values="0.65;0;0.65" dur="2.2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="36" cy="32" r="4.2" fill="#00E5FF" filter="url(#hGlow)"/>
+    <text x="52" y="37" class="mono hgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
+    <text x="52" y="37" class="mono hgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
     <text x="52" y="37" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">CONTRIBUTION HEATMAP // CYBER MATRIX</text>
     <text x="1066" y="37" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">{escape(d.get("heatmap_source", "LIVE"))}</text>
     <line x1="32" y1="52" x2="1068" y2="52" stroke="#1E3A5F" stroke-width="1"/>
@@ -1051,6 +1099,9 @@ def render_heatmap_svg(d):
       <text x="88" y="10" class="mono" font-size="9.5" fill="#00E5FF">MORE</text>
     </g>
     <text x="1066" y="264" text-anchor="end" class="mono" font-size="10" fill="#00E5FF">TODAY</text>
+    <rect class="hgC" x="20" y="138" width="1060" height="2" fill="#00F0FF" fill-opacity="0.4"/>
+    <rect class="hgM" x="20" y="210" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
+    <rect x="2" y="2" width="1096" height="278" fill="url(#hCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="278" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>

@@ -14,6 +14,9 @@
       <feGaussianBlur stdDeviation="4" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <pattern id="tlCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
@@ -21,10 +24,14 @@
       @keyframes floatCard1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
       @keyframes floatCard2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(4px); } }
       @keyframes borderRaceT { 0% { stroke-dashoffset: 2600; } 100% { stroke-dashoffset: 0; } }
+      @keyframes tlGlC { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(-4px); } 69% { opacity: 0.6; transform: translateX(3px); } 91% { opacity: 0.8; transform: translateX(-5px); } }
+      @keyframes tlGlM { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(4px); } 69% { opacity: 0.6; transform: translateX(-3px); } 91% { opacity: 0.8; transform: translateX(5px); } }
       .flowLine { stroke-dasharray: 8 8; animation: dashFlow 1.2s linear infinite; }
       .fc1 { animation: floatCard1 4.2s ease-in-out infinite; }
       .fc2 { animation: floatCard2 4.6s ease-in-out infinite; }
       .tTrace { stroke-dasharray: 320 2280; animation: borderRaceT 8.5s linear infinite; }
+      .tlgC { animation: tlGlC 4.3s steps(1) infinite; }
+      .tlgM { animation: tlGlM 4.3s steps(1) infinite; }
     </style>
   </defs>
 
@@ -32,6 +39,8 @@
   <rect class="tTrace" x="2" y="2" width="1096" height="216" rx="18" fill="none" stroke="url(#tTrack)" stroke-width="2.2" filter="url(#tGlow)"/>
 
   <!-- Header -->
+  <text x="34" y="32" class="mono tlgC" font-size="11.5" font-weight="700" fill="#00F0FF" letter-spacing="1.6">PROGRESSION ROADMAP // CONTINUOUS EVOLUTION</text>
+  <text x="34" y="32" class="mono tlgM" font-size="11.5" font-weight="700" fill="#FF2AA8" letter-spacing="1.6">PROGRESSION ROADMAP // CONTINUOUS EVOLUTION</text>
   <text x="34" y="32" class="mono" font-size="11.5" font-weight="700" fill="#00E5FF" letter-spacing="1.6">PROGRESSION ROADMAP // CONTINUOUS EVOLUTION</text>
   <text x="1066" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">LIVE TRACK</text>
 
@@ -116,4 +125,7 @@
       <text x="955" y="177" text-anchor="middle" class="sans" font-size="12" fill="#CBD5E1">Cloud &amp; Applied AI</text>
     </g>
   </g>
+  <rect class="tlgC" x="20" y="96" width="1060" height="2" fill="#00F0FF" fill-opacity="0.4"/>
+  <rect class="tlgM" x="20" y="166" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
+  <rect x="2" y="2" width="1096" height="216" rx="18" fill="url(#tlCrt)" opacity="0.22"/>
 </svg>

@@ -24,9 +24,29 @@
     <clipPath id="divClip">
       <rect x="0" y="0" width="1200" height="28"/>
     </clipPath>
+    <style>
+      @keyframes divGlitchC {
+        0%, 64%, 70%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+        65% { opacity: 0.9; transform: translateX(-18px); }
+        67% { opacity: 0.7; transform: translateX(14px); }
+        91% { opacity: 0.9; transform: translateX(22px); }
+      }
+      @keyframes divGlitchM {
+        0%, 64%, 70%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); }
+        65% { opacity: 0.9; transform: translateX(18px); }
+        67% { opacity: 0.7; transform: translateX(-14px); }
+        91% { opacity: 0.9; transform: translateX(-22px); }
+      }
+      .dgC { animation: divGlitchC 3.6s steps(1) infinite; }
+      .dgM { animation: divGlitchM 3.6s steps(1) infinite; }
+    </style>
   </defs>
   <g clip-path="url(#divClip)">
     <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divLine)" stroke-width="1.5"/>
+    <!-- Cyberpunk Glitch Split Lines -->
+    <rect class="dgC" x="140" y="7" width="320" height="2" fill="#00F0FF"/>
+    <rect class="dgM" x="740" y="19" width="320" height="2" fill="#FF2AA8"/>
+    <rect class="dgC" x="520" y="11" width="160" height="1.5" fill="#FFFFFF"/>
     <!-- Opposing Energy Beams -->
     <rect x="-140" y="12.5" width="140" height="3" rx="1.5" fill="url(#beamL)" filter="url(#dGlow)">
       <animate attributeName="x" values="-140;1220" dur="4.2s" repeatCount="indefinite"/>

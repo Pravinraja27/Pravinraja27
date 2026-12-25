@@ -30,13 +30,20 @@
     <clipPath id="dashClip">
       <rect x="2" y="2" width="1096" height="394" rx="18"/>
     </clipPath>
+    <pattern id="dCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.2"/>
+    </pattern>
     <style>
       .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
       @keyframes dRace { 0% { stroke-dashoffset: 2960; } 100% { stroke-dashoffset: 0; } }
       @keyframes dSweep { 0% { transform: translateX(-220px) skewX(-20deg); } 100% { transform: translateX(1320px) skewX(-20deg); } }
+      @keyframes dGlC { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(-4px); } 69% { opacity: 0.6; transform: translateX(3px); } 91% { opacity: 0.85; transform: translateX(-5px); } }
+      @keyframes dGlM { 0%, 66%, 72%, 90%, 94%, 100% { opacity: 0; transform: translateX(0px); } 67% { opacity: 0.85; transform: translateX(4px); } 69% { opacity: 0.6; transform: translateX(-3px); } 91% { opacity: 0.85; transform: translateX(5px); } }
       .dTrace { stroke-dasharray: 360 2600; animation: dRace 8.5s linear infinite; }
       .dSweep { animation: dSweep 7.2s ease-in-out infinite; }
+      .dgC { animation: dGlC 4.4s steps(1) infinite; }
+      .dgM { animation: dGlM 4.4s steps(1) infinite; }
     </style>
   </defs>
 
@@ -50,6 +57,8 @@
       <animate attributeName="opacity" values="0.6;0;0.6" dur="2.2s" repeatCount="indefinite"/>
     </circle>
     <circle cx="36" cy="33" r="4.2" fill="#10B981" filter="url(#dGlow)"/>
+    <text x="52" y="38" class="mono dgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
+    <text x="52" y="38" class="mono dgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: 2026-12-25 05:23 UTC</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
@@ -145,6 +154,9 @@
     <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
     <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">STREAK: 11d CUR • 11d MAX</text>
     <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
+    <rect class="dgC" x="24" y="168" width="1052" height="2" fill="#00F0FF" fill-opacity="0.38"/>
+    <rect class="dgM" x="24" y="318" width="1052" height="2" fill="#FF2AA8" fill-opacity="0.38"/>
+    <rect x="2" y="2" width="1096" height="394" fill="url(#dCrt)" opacity="0.22"/>
   </g>
 
   <rect x="2" y="2" width="1096" height="394" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
