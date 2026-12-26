@@ -8,7 +8,6 @@ self-hosted animated cyber SVGs:
   - assets/activity-panel.svg
   - assets/achievements-panel.svg
   - assets/repos-panel.svg
-  - assets/heatmap.svg
   - assets/leetcode-panel.svg
 Zero external dependencies (Python 3 standard library only).
 """
@@ -1389,9 +1388,7 @@ def main():
             f.write(render_achievements_svg(data))
         with open(os.path.join(ASSETS_DIR, "repos-panel.svg"), "w", encoding="utf-8") as f:
             f.write(render_repos_svg(data))
-        with open(os.path.join(ASSETS_DIR, "heatmap.svg"), "w", encoding="utf-8") as f:
-            f.write(render_heatmap_svg(data))
-        print(f"[OK] Generated 5 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
+        print(f"[OK] Generated 4 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
 
     try:
         lc = fetch_leetcode_data(LEETCODE_USERNAME)

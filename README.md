@@ -13,7 +13,7 @@
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `01` // ABOUT ME & DEVELOPER CONSOLE
+## ◈ IDENTITY
 
 <img align="right" width="48%" src="assets/terminal.svg" alt="Animated Developer Console">
 
@@ -33,7 +33,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `02` // TECH ARSENAL & FOCUS MATRIX
+## ◈ STACK
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=java,python,js,html,css,react,nextjs,fastapi,django,flask,mysql,postgres,mongodb,docker,git,github,vscode,eclipse&perline=9" alt="Technology and tool icons">
@@ -51,7 +51,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `03` // FEATURED PROJECTS
+## ◈ PROJECTS
 
 <p align="center">
   <a href="https://github.com/Pravinraja27/customer-intelligence-ai">
@@ -72,7 +72,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `04` // DEVELOPER JOURNEY
+## ◈ ROADMAP
 
 <p align="center">
   <img src="assets/timeline.svg" width="100%" alt="Animated Developer Journey Timeline">
@@ -82,7 +82,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `05` // LIVE ANALYTICS (GITHUB & LEETCODE)
+## ◈ TELEMETRY
 
 > Self-hosted animated telemetry automatically synced every 6 hours via GitHub Actions — zero broken external stat cards.
 
@@ -96,11 +96,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
 </p>
 
-<p align="center">
-  <img src="assets/heatmap.svg" width="100%" alt="Animated Cyber Contribution Heatmap">
-</p>
-
-## `06` // ACTIVITY FEED
+## ◈ ACTIVITY
 
 <p align="center">
   <a href="https://github.com/Pravinraja27?tab=activity">
@@ -108,7 +104,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
 </p>
 
-## `07` // ACHIEVEMENTS & MILESTONES
+## ◈ MILESTONES
 
 <p align="center">
   <a href="https://github.com/Pravinraja27?tab=achievements">
@@ -120,7 +116,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `08` // CONTRIBUTION SNAKE
+## ◈ CONTRIBUTIONS
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Pravinraja27/Pravinraja27/output/github-contribution-grid-snake-dark.svg" alt="Animated Cyber GitHub Contribution Snake">
@@ -130,7 +126,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
-## `09` // CONNECT
+## ◈ CONNECT
 
 <p align="center">
   <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/GitHub-Pravinraja27-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
