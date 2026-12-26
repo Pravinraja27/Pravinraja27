@@ -62,7 +62,7 @@
     <text x="52" y="38" class="mono dgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
     <text x="52" y="38" class="mono dgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
-    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: 2026-12-26 16:35 UTC</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: 2026-12-26 16:40 UTC</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
     <!-- 4 Dynamic KPI Stat Cards -->
@@ -91,8 +91,8 @@
 
       <rect x="792" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2"/>
       <rect x="792" y="0" width="244" height="3" rx="1.5" fill="#34D399"/>
-      <text x="812" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">RECENT COMMITS</text>
-      <text x="812" y="68" class="sans" font-size="35" font-weight="900" fill="#34D399">35</text>
+      <text x="812" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">CONTRIBUTIONS (1Y)</text>
+      <text x="812" y="68" class="sans" font-size="35" font-weight="900" fill="#34D399">98</text>
       <circle cx="1008" cy="48" r="14" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
       <path d="M 1001 52 L 1006 46 L 1010 50 L 1015 43" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
@@ -101,10 +101,10 @@
     <!-- Column 1: Language Breakdown Bars -->
     <text x="36" y="188" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">TOP LANGUAGES</text>
     <g transform="translate(36, 202)">
-      <g transform="translate(0, 0)"><circle cx="5" cy="7" r="4" fill="#00E5FF"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">Python</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#00E5FF">66.5%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="212.8" height="7" rx="3.5" fill="#00E5FF"><animate attributeName="width" values="191.5;212.8;202.2;212.8" keyTimes="0;0.35;0.7;1" dur="4.80s" repeatCount="indefinite"/></rect></g>
-<g transform="translate(0, 33)"><circle cx="5" cy="7" r="4" fill="#F59E0B"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">Java</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F59E0B">21.2%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="67.8" height="7" rx="3.5" fill="#F59E0B"><animate attributeName="width" values="61.1;67.8;64.4;67.8" keyTimes="0;0.35;0.7;1" dur="5.15s" repeatCount="indefinite"/></rect></g>
-<g transform="translate(0, 66)"><circle cx="5" cy="7" r="4" fill="#FACC15"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">JavaScript</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#FACC15">9.4%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="30.1" height="7" rx="3.5" fill="#FACC15"><animate attributeName="width" values="27.1;30.1;28.6;30.1" keyTimes="0;0.35;0.7;1" dur="5.50s" repeatCount="indefinite"/></rect></g>
-<g transform="translate(0, 99)"><circle cx="5" cy="7" r="4" fill="#F97316"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">HTML</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F97316">1.8%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="8.0" height="7" rx="3.5" fill="#F97316"><animate attributeName="width" values="7.2;8.0;7.6;8.0" keyTimes="0;0.35;0.7;1" dur="5.85s" repeatCount="indefinite"/></rect></g>
+      <g transform="translate(0, 0)"><circle cx="5" cy="7" r="4" fill="#00E5FF"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">Python</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#00E5FF">68.0%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="217.6" height="7" rx="3.5" fill="#00E5FF"><animate attributeName="width" values="195.8;217.6;206.7;217.6" keyTimes="0;0.35;0.7;1" dur="4.80s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(0, 33)"><circle cx="5" cy="7" r="4" fill="#F59E0B"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">Java</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F59E0B">20.3%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="65.0" height="7" rx="3.5" fill="#F59E0B"><animate attributeName="width" values="58.5;65.0;61.7;65.0" keyTimes="0;0.35;0.7;1" dur="5.15s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(0, 66)"><circle cx="5" cy="7" r="4" fill="#FACC15"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">JavaScript</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#FACC15">9.0%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="28.8" height="7" rx="3.5" fill="#FACC15"><animate attributeName="width" values="25.9;28.8;27.4;28.8" keyTimes="0;0.35;0.7;1" dur="5.50s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(0, 99)"><circle cx="5" cy="7" r="4" fill="#F97316"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">HTML</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F97316">1.7%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="8.0" height="7" rx="3.5" fill="#F97316"><animate attributeName="width" values="7.2;8.0;7.6;8.0" keyTimes="0;0.35;0.7;1" dur="5.85s" repeatCount="indefinite"/></rect></g>
 <g transform="translate(0, 132)"><circle cx="5" cy="7" r="4" fill="#A855F7"/><text x="16" y="11" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">CSS</text><text x="320" y="11" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#A855F7">1.1%</text><rect x="0" y="18" width="320" height="7" rx="3.5" fill="#162038"/><rect x="0" y="18" width="8.0" height="7" rx="3.5" fill="#A855F7"><animate attributeName="width" values="7.2;8.0;7.6;8.0" keyTimes="0;0.35;0.7;1" dur="6.20s" repeatCount="indefinite"/></rect></g>
 
     </g>
@@ -118,11 +118,11 @@
         <animateTransform attributeName="transform" type="rotate" from="0 532 272" to="360 532 272" dur="22s" repeatCount="indefinite"/>
       </circle>
       <circle cx="532" cy="272" r="54" fill="none" stroke="#162038" stroke-width="14"/>
-      <circle cx="532" cy="272" r="54" fill="none" stroke="#00E5FF" stroke-width="14" stroke-dasharray="223.63 339.29" stroke-dashoffset="-0.00" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.00s" repeatCount="indefinite"/></circle>
-    <circle cx="532" cy="272" r="54" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="69.93 339.29" stroke-dashoffset="-225.63" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.18s" repeatCount="indefinite"/></circle>
-    <circle cx="532" cy="272" r="54" fill="none" stroke="#FACC15" stroke-width="14" stroke-dasharray="29.89 339.29" stroke-dashoffset="-297.56" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.36s" repeatCount="indefinite"/></circle>
-    <circle cx="532" cy="272" r="54" fill="none" stroke="#F97316" stroke-width="14" stroke-dasharray="5.37 339.29" stroke-dashoffset="-329.45" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.54s" repeatCount="indefinite"/></circle>
-    <circle cx="532" cy="272" r="54" fill="none" stroke="#A855F7" stroke-width="14" stroke-dasharray="3.28 339.29" stroke-dashoffset="-335.56" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.72s" repeatCount="indefinite"/></circle>
+      <circle cx="532" cy="272" r="54" fill="none" stroke="#00E5FF" stroke-width="14" stroke-dasharray="228.72 339.29" stroke-dashoffset="-0.00" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.00s" repeatCount="indefinite"/></circle>
+    <circle cx="532" cy="272" r="54" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="66.88 339.29" stroke-dashoffset="-230.72" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.18s" repeatCount="indefinite"/></circle>
+    <circle cx="532" cy="272" r="54" fill="none" stroke="#FACC15" stroke-width="14" stroke-dasharray="28.54 339.29" stroke-dashoffset="-299.59" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.36s" repeatCount="indefinite"/></circle>
+    <circle cx="532" cy="272" r="54" fill="none" stroke="#F97316" stroke-width="14" stroke-dasharray="5.08 339.29" stroke-dashoffset="-330.13" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.54s" repeatCount="indefinite"/></circle>
+    <circle cx="532" cy="272" r="54" fill="none" stroke="#A855F7" stroke-width="14" stroke-dasharray="3.28 339.29" stroke-dashoffset="-335.90" transform="rotate(-90 532 272)"><animate attributeName="stroke-opacity" values="0.72;1;0.72" dur="3.4s" begin="0.72s" repeatCount="indefinite"/></circle>
       <text x="532" y="274" text-anchor="middle" class="sans" font-size="24" font-weight="900" fill="#F8FAFC">6</text>
       <text x="532" y="291" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#00E5FF" letter-spacing="1">LANGS</text>
     </g>
@@ -130,14 +130,14 @@
     <line x1="678" y1="184" x2="678" y2="356" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
 
     <!-- Column 3: 12-Week Velocity Sparkline -->
-    <text x="716" y="188" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">RECENT 12-WEEK ACTIVITY</text>
+    <text x="716" y="188" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">12-WEEK CONTRIBUTION PULSE</text>
     <g transform="translate(716, 206)">
       <line x1="0" y1="122" x2="338" y2="122" stroke="#1E3A5F" stroke-width="1"/>
       <line x1="0" y1="68" x2="338" y2="68" stroke="#1E293B" stroke-width="0.7" stroke-dasharray="3 5"/>
       <line x1="0" y1="14" x2="338" y2="14" stroke="#1E293B" stroke-width="0.7" stroke-dasharray="3 5"/>
-      <rect x="0" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.00s" repeatCount="indefinite"/></rect>
+      <rect x="0" y="114.0" width="21" height="8.0" rx="4" fill="url(#barMid)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.00s" repeatCount="indefinite"/></rect>
 <rect x="28" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.14s" repeatCount="indefinite"/></rect>
-<rect x="56" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.28s" repeatCount="indefinite"/></rect>
+<rect x="56" y="113.0" width="21" height="9.0" rx="4" fill="url(#barMid)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.28s" repeatCount="indefinite"/></rect>
 <rect x="84" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.42s" repeatCount="indefinite"/></rect>
 <rect x="112" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.56s" repeatCount="indefinite"/></rect>
 <rect x="140" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="0.70s" repeatCount="indefinite"/></rect>
@@ -146,7 +146,7 @@
 <rect x="224" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.12s" repeatCount="indefinite"/></rect>
 <rect x="252" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.26s" repeatCount="indefinite"/></rect>
 <rect x="280" y="14.0" width="21" height="108.0" rx="4" fill="url(#barActive)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.40s" repeatCount="indefinite"/></rect>
-<rect x="308" y="91.1" width="21" height="30.9" rx="4" fill="url(#barMid)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.54s" repeatCount="indefinite"/></rect>
+<rect x="308" y="38.0" width="21" height="84.0" rx="4" fill="url(#barActive)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.54s" repeatCount="indefinite"/></rect>
 
       <text x="0" y="140" class="mono" font-size="9.5" fill="#64748B">12W AGO</text>
       <text x="332" y="140" text-anchor="end" class="mono" font-size="9.5" fill="#00E5FF">THIS WEEK</text>
@@ -154,7 +154,7 @@
 
     <!-- Bottom Status Strip -->
     <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
-    <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">MEMBER SINCE 2024 • @Pravinraja27</text>
+    <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">STREAK: 12d CUR • 12d MAX</text>
     <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
     <path class="dSpk" d="M 32 168 L 280 168 L 292 152 L 304 184 L 316 168 L 760 168 L 774 150 L 788 186 L 802 168 L 1068 168" fill="none" stroke="#34D399" stroke-width="2" filter="url(#dGlow)"/>
     <rect class="dSpk" x="34" y="70" width="6" height="88" fill="#00F0FF" opacity="0.5"/>
