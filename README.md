@@ -136,6 +136,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/GitHub-Pravinraja27-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"></a>
   <a href="https://www.linkedin.com/in/pravinraja2705/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn profile"></a>
   <a href="https://leetcode.com/u/PRAVIN_RAJA_M/"><img src="https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode profile"></a>
+  <a href="https://drive.google.com/file/d/1N3hJ3cxdgO_wEvLi7KFruYCU_tgpBn_X/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-View-00E5FF?style=for-the-badge&logo=googledrive&logoColor=00E5FF&labelColor=0F172A" alt="View Resume"></a>
   <a href="mailto:pravinrajamoorthy@gmail.com"><img src="https://img.shields.io/badge/Email-Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Send email"></a>
   <a href="https://github.com/Pravinraja27?tab=repositories"><img src="https://img.shields.io/badge/Projects-Explore-7C3AED?style=for-the-badge&logo=rocket&logoColor=white" alt="Explore Repositories"></a>
 </p>
