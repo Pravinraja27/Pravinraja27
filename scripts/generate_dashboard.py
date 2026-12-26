@@ -9,6 +9,7 @@ self-hosted animated cyber SVGs:
   - assets/achievements-panel.svg
   - assets/repos-panel.svg
   - assets/leetcode-panel.svg
+  - assets/now-coding.svg
 Zero external dependencies (Python 3 standard library only).
 """
 
@@ -289,6 +290,35 @@ def fetch_github_data(username):
 
     created_year = user.get("created_at", "")[:4] or "2024"
 
+    # Real coding rhythm & latest push computed strictly from public event timestamps (IST +05:30)
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    latest_repo = f"{username}/{username}"
+    latest_when = "RECENT"
+    hour_counts = {"EARLY BIRD": 0, "DAY BUILDER": 0, "EVENING CODER": 0, "NIGHT OWL": 0}
+    for ev in events:
+        ts = ev.get("created_at", "")
+        if not ts:
+            continue
+        try:
+            dt_utc = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            dt_ist = dt_utc.astimezone(ist)
+        except ValueError:
+            continue
+        if latest_when == "RECENT" and ev.get("type") in ("PushEvent", "CreateEvent", "PullRequestEvent"):
+            latest_repo = ev.get("repo", {}).get("name", latest_repo)
+            latest_when = dt_ist.strftime("%Y-%m-%d %H:%M IST")
+        h = dt_ist.hour
+        if 5 <= h <= 11:
+            hour_counts["EARLY BIRD"] += 1
+        elif 12 <= h <= 16:
+            hour_counts["DAY BUILDER"] += 1
+        elif 17 <= h <= 21:
+            hour_counts["EVENING CODER"] += 1
+        else:
+            hour_counts["NIGHT OWL"] += 1
+
+    rhythm = max(hour_counts.items(), key=lambda x: x[1])[0] if any(hour_counts.values()) else "ACTIVE BUILDER"
+
     return {
         "username": username,
         "public_repos": public_repos,
@@ -309,6 +339,9 @@ def fetch_github_data(username):
         "created_year": created_year,
         "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "active_repos": active_repos,
+        "latest_repo": latest_repo,
+        "latest_when": latest_when,
+        "rhythm": rhythm,
     }
 
 
@@ -349,6 +382,9 @@ def demo_data(username):
             {"name": "seed-it-solutions", "description": "Problem solving solutions & algorithmic tracks", "language": "Java", "stars": 0, "forks": 0, "updated": "RECENT"},
             {"name": "PROJECT-SUBZERO", "description": "Active JavaScript codebase", "language": "JavaScript", "stars": 0, "forks": 0, "updated": "RECENT"},
         ],
+        "latest_repo": f"{username}/Java-Practice",
+        "latest_when": "SYNC ON ACTIONS",
+        "rhythm": "ACTIVE BUILDER",
     }
 
 
@@ -1161,6 +1197,88 @@ def render_leetcode_svg(lc):
 """
 
 
+def render_now_coding_svg(d):
+    repo = d.get("latest_repo", f"{d['username']}/{d['username']}")
+    when = d.get("latest_when", "RECENT")
+    rhythm = d.get("rhythm", "ACTIVE BUILDER")
+    short_repo = (repo[:36] + "...") if len(repo) > 39 else repo
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 66" width="1100" height="66" role="img" aria-label="Live Coding Status Pulse">
+  <defs>
+    <linearGradient id="ncBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="50%" stop-color="#0C132D"/>
+      <stop offset="100%" stop-color="#130B29"/>
+    </linearGradient>
+    <linearGradient id="ncBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="45%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <pattern id="ncCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
+    <filter id="ncGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="ncClip">
+      <rect x="2" y="2" width="1096" height="62" rx="14"/>
+    </clipPath>
+    <style>
+      .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      @keyframes ncWave {{ from {{ transform: translateX(0px); }} to {{ transform: translateX(-80px); }} }}
+      @keyframes ncGlC {{ 0%, 72%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 73% {{ opacity: 0.85; transform: translateX(-4px); }} 93% {{ opacity: 0.8; transform: translateX(4px); }} }}
+      @keyframes ncGlM {{ 0%, 72%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 73% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.8; transform: translateX(-4px); }} }}
+      .ncOsc {{ animation: ncWave 2.4s linear infinite; }}
+      .ncgC {{ animation: ncGlC 4.2s steps(1) infinite; }}
+      .ncgM {{ animation: ncGlM 4.2s steps(1) infinite; }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#ncClip)">
+    <rect x="2" y="2" width="1096" height="62" rx="14" fill="url(#ncBg)"/>
+
+    <!-- Live Pulse Beacon -->
+    <circle cx="28" cy="33" r="4.5" fill="#10B981">
+      <animate attributeName="r" values="4.5;11;4.5" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="28" cy="33" r="4.2" fill="#10B981" filter="url(#ncGlow)"/>
+
+    <!-- Status Text (100% real latest GitHub push + IST timestamp) -->
+    <text x="46" y="27" class="mono ncgC" font-size="9.5" font-weight="700" fill="#00F0FF" letter-spacing="1.4">LATEST ACTIVITY // LIVE SYNC</text>
+    <text x="46" y="27" class="mono ncgM" font-size="9.5" font-weight="700" fill="#FF2AA8" letter-spacing="1.4">LATEST ACTIVITY // LIVE SYNC</text>
+    <text x="46" y="27" class="mono" font-size="9.5" font-weight="700" fill="#34D399" letter-spacing="1.4">LATEST ACTIVITY // LIVE SYNC</text>
+    <text x="46" y="46" class="mono" font-size="13.5" font-weight="700" fill="#F8FAFC">{escape(short_repo)}  <tspan fill="#64748B" font-size="11.5" font-weight="500">• {escape(when)}</tspan></text>
+
+    <!-- Animated CRT Oscilloscope Strip -->
+    <g transform="translate(690, 12)">
+      <clipPath id="oscClip"><rect x="0" y="0" width="176" height="42"/></clipPath>
+      <rect x="0" y="0" width="176" height="42" rx="8" fill="#071024" stroke="#1E3A5F" stroke-width="1"/>
+      <line x1="0" y1="21" x2="176" y2="21" stroke="#1E3A5F" stroke-width="0.7" stroke-dasharray="3 4"/>
+      <g clip-path="url(#oscClip)">
+        <path class="ncOsc" d="M 0 21 L 12 21 L 18 9 L 25 33 L 32 14 L 38 21 L 80 21 L 92 21 L 98 9 L 105 33 L 112 14 L 118 21 L 160 21 L 172 21 L 178 9 L 185 33 L 192 14 L 198 21 L 240 21 L 252 21 L 258 9 L 265 33 L 272 14 L 278 21" fill="none" stroke="#00F0FF" stroke-width="1.8" filter="url(#ncGlow)"/>
+      </g>
+    </g>
+
+    <!-- Real Computed Coding Rhythm Pill -->
+    <rect x="888" y="16" width="186" height="34" rx="17" fill="#120E2C" stroke="#A855F7" stroke-opacity="0.58" stroke-width="1.2"/>
+    <circle cx="908" cy="33" r="3.5" fill="#EC4899" filter="url(#ncGlow)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="989" y="37" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0" letter-spacing="1.2">{escape(rhythm)}</text>
+
+    <rect class="ncgC" x="0" y="12" width="1100" height="1.5" fill="#00F0FF" fill-opacity="0.4"/>
+    <rect class="ncgM" x="0" y="54" width="1100" height="1.5" fill="#FF2AA8" fill-opacity="0.38"/>
+    <rect x="2" y="2" width="1096" height="62" fill="url(#ncCrt)" opacity="0.24"/>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="62" rx="14" fill="none" stroke="url(#ncBorder)" stroke-width="1.6"/>
+</svg>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Render offline placeholder SVGs")
@@ -1190,7 +1308,9 @@ def main():
             f.write(render_achievements_svg(data))
         with open(os.path.join(ASSETS_DIR, "repos-panel.svg"), "w", encoding="utf-8") as f:
             f.write(render_repos_svg(data))
-        print(f"[OK] Generated 4 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
+        with open(os.path.join(ASSETS_DIR, "now-coding.svg"), "w", encoding="utf-8") as f:
+            f.write(render_now_coding_svg(data))
+        print(f"[OK] Generated 5 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
 
     try:
         lc = fetch_leetcode_data(LEETCODE_USERNAME)

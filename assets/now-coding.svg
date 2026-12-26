@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 66" width="1100" height="66" role="img" aria-label="Live Coding Status Pulse">
+  <defs>
+    <linearGradient id="ncBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="50%" stop-color="#0C132D"/>
+      <stop offset="100%" stop-color="#130B29"/>
+    </linearGradient>
+    <linearGradient id="ncBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="45%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <pattern id="ncCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.22"/>
+    </pattern>
+    <filter id="ncGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="ncClip">
+      <rect x="2" y="2" width="1096" height="62" rx="14"/>
+    </clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes ncWave { from { transform: translateX(0px); } to { transform: translateX(-80px); } }
+      @keyframes ncGlC { 0%, 72%, 76%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 73% { opacity: 0.85; transform: translateX(-4px); } 93% { opacity: 0.8; transform: translateX(4px); } }
+      @keyframes ncGlM { 0%, 72%, 76%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 73% { opacity: 0.85; transform: translateX(4px); } 93% { opacity: 0.8; transform: translateX(-4px); } }
+      .ncOsc { animation: ncWave 2.4s linear infinite; }
+      .ncgC { animation: ncGlC 4.2s steps(1) infinite; }
+      .ncgM { animation: ncGlM 4.2s steps(1) infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#ncClip)">
+    <rect x="2" y="2" width="1096" height="62" rx="14" fill="url(#ncBg)"/>
+
+    <!-- Live Pulse Beacon -->
+    <circle cx="28" cy="33" r="4.5" fill="#10B981">
+      <animate attributeName="r" values="4.5;11;4.5" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="28" cy="33" r="4.2" fill="#10B981" filter="url(#ncGlow)"/>
+
+    <!-- Status Text (100% real latest GitHub push + IST timestamp) -->
+    <text x="46" y="27" class="mono ncgC" font-size="9.5" font-weight="700" fill="#00F0FF" letter-spacing="1.4">LATEST ACTIVITY // LIVE SYNC</text>
+    <text x="46" y="27" class="mono ncgM" font-size="9.5" font-weight="700" fill="#FF2AA8" letter-spacing="1.4">LATEST ACTIVITY // LIVE SYNC</text>
+    <text x="46" y="27" class="mono" font-size="9.5" font-weight="700" fill="#34D399" letter-spacing="1.4">LATEST ACTIVITY // LIVE SYNC</text>
+    <text x="46" y="46" class="mono" font-size="13.5" font-weight="700" fill="#F8FAFC">Pravinraja27/Pravinraja27  <tspan fill="#64748B" font-size="11.5" font-weight="500">• 2026-12-25 12:08 IST</tspan></text>
+
+    <!-- Animated CRT Oscilloscope Strip -->
+    <g transform="translate(690, 12)">
+      <clipPath id="oscClip"><rect x="0" y="0" width="176" height="42"/></clipPath>
+      <rect x="0" y="0" width="176" height="42" rx="8" fill="#071024" stroke="#1E3A5F" stroke-width="1"/>
+      <line x1="0" y1="21" x2="176" y2="21" stroke="#1E3A5F" stroke-width="0.7" stroke-dasharray="3 4"/>
+      <g clip-path="url(#oscClip)">
+        <path class="ncOsc" d="M 0 21 L 12 21 L 18 9 L 25 33 L 32 14 L 38 21 L 80 21 L 92 21 L 98 9 L 105 33 L 112 14 L 118 21 L 160 21 L 172 21 L 178 9 L 185 33 L 192 14 L 198 21 L 240 21 L 252 21 L 258 9 L 265 33 L 272 14 L 278 21" fill="none" stroke="#00F0FF" stroke-width="1.8" filter="url(#ncGlow)"/>
+      </g>
+    </g>
+
+    <!-- Real Computed Coding Rhythm Pill -->
+    <rect x="888" y="16" width="186" height="34" rx="17" fill="#120E2C" stroke="#A855F7" stroke-opacity="0.58" stroke-width="1.2"/>
+    <circle cx="908" cy="33" r="3.5" fill="#EC4899" filter="url(#ncGlow)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="989" y="37" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0" letter-spacing="1.2">DAY BUILDER</text>
+
+    <rect class="ncgC" x="0" y="12" width="1100" height="1.5" fill="#00F0FF" fill-opacity="0.4"/>
+    <rect class="ncgM" x="0" y="54" width="1100" height="1.5" fill="#FF2AA8" fill-opacity="0.38"/>
+    <rect x="2" y="2" width="1096" height="62" fill="url(#ncCrt)" opacity="0.24"/>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="62" rx="14" fill="none" stroke="url(#ncBorder)" stroke-width="1.6"/>
+</svg>

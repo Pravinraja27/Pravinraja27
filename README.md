@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <img src="assets/now-coding.svg" width="100%" alt="Live Coding Activity Pulse">
+</p>
+
+<p align="center">
   <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
@@ -45,6 +49,10 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
 
 <p align="center">
   <img src="assets/skills-matrix.svg" width="100%" alt="Animated Skills Focus Matrix and Neural Radar">
+</p>
+
+<p align="center">
+  <img src="assets/architecture.svg" width="100%" alt="Full-Stack and AI System Architecture Blueprint">
 </p>
 
 <p align="center">
