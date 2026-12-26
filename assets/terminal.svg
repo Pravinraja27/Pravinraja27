@@ -72,7 +72,6 @@
       @keyframes termJitter { 0%, 70%, 75%, 94%, 97%, 100% { transform: translateX(0px); } 71% { transform: translateX(-3px); } 73% { transform: translateX(3px); } 95% { transform: translateX(-4px); } }
       .tgC { animation: termGlC 4.1s steps(1) infinite; }
       .tgM { animation: termGlM 4.1s steps(1) infinite; }
-      .tJit { animation: termJitter 3.8s steps(1) infinite; }
     </style>
   </defs>
 
@@ -119,7 +118,7 @@
     <line x1="20" y1="212" x2="540" y2="212" stroke="#1E293B" stroke-width="0.6" stroke-dasharray="3 5"/>
 
     <!-- Typewriter Terminal Content -->
-    <g class="mono tJit" font-size="13">
+    <g class="mono" font-size="13">
       <g clip-path="url(#type1)">
         <text x="24" y="72" fill="#00E5FF" font-weight="700">$ whoami</text>
         <text x="24" y="93" fill="#F8FAFC" font-weight="700">PRAVIN RAJA  <tspan fill="#64748B" font-weight="400">// CSE Undergraduate</tspan></text>

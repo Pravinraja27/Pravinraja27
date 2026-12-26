@@ -30,6 +30,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: Pravinraja27
+          LEETCODE_USERNAME: PRAVIN_RAJA_M
           ASSETS_DIR: assets
         run: python3 scripts/generate_dashboard.py
 
@@ -37,7 +38,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add assets/dashboard.svg assets/activity-panel.svg assets/achievements-panel.svg assets/repos-panel.svg assets/heatmap.svg
+          git add assets/dashboard.svg assets/activity-panel.svg assets/achievements-panel.svg assets/repos-panel.svg assets/heatmap.svg assets/leetcode-panel.svg
           if ! git diff --staged --quiet; then
             git commit -m "chore(profile): auto-update live GitHub telemetry SVGs"
             git push

@@ -9,6 +9,7 @@ self-hosted animated cyber SVGs:
   - assets/achievements-panel.svg
   - assets/repos-panel.svg
   - assets/heatmap.svg
+  - assets/leetcode-panel.svg
 Zero external dependencies (Python 3 standard library only).
 """
 
@@ -22,6 +23,7 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "Pravinraja27")
+LEETCODE_USERNAME = os.environ.get("LEETCODE_USERNAME", "PRAVIN_RAJA_M")
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 ASSETS_DIR = os.environ.get("ASSETS_DIR", "assets")
 
@@ -497,11 +499,9 @@ def render_dashboard_svg(d):
       .dTrace {{ stroke-dasharray: 360 2600; animation: dRace 8.5s linear infinite; }}
       .dSweep {{ animation: dSweep 7.2s ease-in-out infinite; }}
       @keyframes dSpike {{ 0%, 60%, 64%, 84%, 88%, 100% {{ opacity: 0; }} 61% {{ opacity: 0.9; }} 85% {{ opacity: 0.85; }} }}
-      @keyframes dKpiJit {{ 0%, 74%, 78%, 92%, 95%, 100% {{ transform: translateX(0px); }} 75% {{ transform: translateX(-3px); }} 76% {{ transform: translateX(3px); }} 93% {{ transform: translateX(-4px); }} }}
       .dgC {{ animation: dGlC 4.4s steps(1) infinite; }}
       .dgM {{ animation: dGlM 4.4s steps(1) infinite; }}
       .dSpk {{ animation: dSpike 3.6s steps(1) infinite; }}
-      .dJit {{ animation: dKpiJit 4.2s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -522,7 +522,7 @@ def render_dashboard_svg(d):
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
     <!-- 4 Dynamic KPI Stat Cards -->
-    <g transform="translate(32, 70)" class="dJit">
+    <g transform="translate(32, 70)">
       <rect x="0" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.2"/>
       <rect x="0" y="0" width="244" height="3" rx="1.5" fill="#00E5FF"/>
       <text x="20" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
@@ -659,11 +659,9 @@ def render_activity_svg(d):
       @keyframes aGlM {{ 0%, 70%, 76%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 71% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.8; transform: translateX(-4px); }} }}
       .aTrace {{ stroke-dasharray: 320 2380; animation: aRace 8s linear infinite; }}
       @keyframes aTear {{ 0%, 58%, 63%, 84%, 88%, 100% {{ opacity: 0; transform: translateX(0px); }} 59% {{ opacity: 0.85; transform: translateX(-18px); }} 61% {{ opacity: 0.6; transform: translateX(14px); }} 85% {{ opacity: 0.8; transform: translateX(20px); }} }}
-      @keyframes aRowJit {{ 0%, 72%, 76%, 94%, 97%, 100% {{ transform: translateX(0px); }} 73% {{ transform: translateX(5px); }} 95% {{ transform: translateX(-5px); }} }}
       .agC {{ animation: aGlC 4.2s steps(1) infinite; }}
       .agM {{ animation: aGlM 4.2s steps(1) infinite; }}
       .aTr {{ animation: aTear 3.4s steps(1) infinite; }}
-      .aRjit {{ animation: aRowJit 4.1s steps(1) infinite; }}
     </style>
   </defs>
 
@@ -685,10 +683,10 @@ def render_activity_svg(d):
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">LIVE SYNCED VIA GITHUB ACTIONS</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
-    <g class="aRjit">{rows}</g>
-    <rect class="aTr" x="40" y="96" width="1020" height="3" fill="#FFFFFF" fill-opacity="0.4"/>
-    <rect class="aTr" x="80" y="156" width="940" height="2.5" fill="#FF2AA8" fill-opacity="0.45"/>
-    <rect class="agC" x="20" y="102" width="1060" height="2" fill="#00F0FF" fill-opacity="0.35"/>
+    {rows}
+    <rect class="aTr" x="40" y="96" width="1020" height="3" fill="#FFFFFF" fill-opacity="0.32"/>
+    <rect class="aTr" x="80" y="156" width="940" height="2.5" fill="#FF2AA8" fill-opacity="0.35"/>
+    <rect class="agC" x="20" y="102" width="1060" height="2" fill="#00F0FF" fill-opacity="0.32"/>
     <rect class="agM" x="20" y="178" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.35"/>
     <rect x="2" y="2" width="1096" height="{height - 4}" fill="url(#aCrt)" opacity="0.22"/>
   </g>
@@ -1143,6 +1141,225 @@ def render_heatmap_svg(d):
 """
 
 
+def fetch_leetcode_data(username):
+    query = """
+    query($username: String!) {
+      matchedUser(username: $username) {
+        username
+        submitStats: submitStatsGlobal {
+          acSubmissionNum { difficulty count submissions }
+        }
+        userCalendar { streak totalActiveDays }
+      }
+      allQuestionsCount { difficulty count }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"username": username}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0",
+            "Referer": f"https://leetcode.com/u/{username}/",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        raw = json.loads(resp.read().decode("utf-8"))
+    mu = raw["data"]["matchedUser"]
+    if not mu:
+        raise ValueError(f"LeetCode user '{username}' not found")
+    solved = {"All": 0, "Easy": 0, "Medium": 0, "Hard": 0}
+    subs = {"All": 0}
+    for row in mu.get("submitStats", {}).get("acSubmissionNum", []):
+        diff = row.get("difficulty")
+        if diff in solved:
+            solved[diff] = int(row.get("count", 0))
+        if diff == "All":
+            subs["All"] = int(row.get("submissions", 0))
+    totals = {"All": 1, "Easy": 1, "Medium": 1, "Hard": 1}
+    for row in raw.get("data", {}).get("allQuestionsCount", []):
+        diff = row.get("difficulty")
+        if diff in totals:
+            totals[diff] = max(1, int(row.get("count", 1)))
+    cal = mu.get("userCalendar") or {}
+    return {
+        "username": mu.get("username", username),
+        "solved": solved,
+        "totals": totals,
+        "ac_submissions": subs["All"],
+        "streak": int(cal.get("streak", 0)),
+        "active_days": int(cal.get("totalActiveDays", 0)),
+        "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    }
+
+
+def render_leetcode_svg(lc):
+    cx, cy, r = 128, 134, 52
+    circ = 2 * math.pi * r
+    total_solved = max(0, lc["solved"]["All"])
+    denom = max(1, total_solved)
+    easy = lc["solved"]["Easy"]
+    med = lc["solved"]["Medium"]
+    hard = lc["solved"]["Hard"]
+
+    # Donut ring breakdown of solved problems (emerald / amber / rose)
+    segments = [
+        (easy, "#10B981"),
+        (med, "#F59E0B"),
+        (hard, "#F43F5E"),
+    ]
+    arcs = []
+    offset = 0.0
+    for idx, (val, col) in enumerate(segments):
+        if val <= 0:
+            continue
+        seg_len = (val / denom) * circ
+        vis = max(2.0, seg_len - (2.0 if len([s for s in segments if s[0] > 0]) > 1 else 0.0))
+        arcs.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="12" '
+            f'stroke-dasharray="{vis:.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" '
+            f'transform="rotate(-90 {cx} {cy})">'
+            f'<animate attributeName="stroke-opacity" values="0.78;1;0.78" dur="3.2s" begin="{idx * 0.2:.2f}s" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+        offset += seg_len
+    arcs_svg = "\n      ".join(arcs)
+
+    # Rock-steady difficulty bars
+    bar_w_max = 408.0
+    def diff_bar(label, count, total, color, y_off, delay):
+        pct_of_solved = min(1.0, count / denom)
+        bw = max(12.0, pct_of_solved * bar_w_max) if count > 0 else 0.0
+        pct_txt = f"{(count / denom) * 100:.0f}%" if total_solved > 0 else "0%"
+        return (
+            f'<g transform="translate(238, {y_off})">'
+            f'<text x="0" y="12" class="mono" font-size="11" font-weight="700" fill="{color}" letter-spacing="1">{label}</text>'
+            f'<text x="408" y="12" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#E2E8F0">{count} <tspan fill="#64748B">/ {total}</tspan>  <tspan fill="{color}">{pct_txt}</tspan></text>'
+            f'<rect x="0" y="20" width="408" height="9" rx="4.5" fill="#162038"/>'
+            + (
+                f'<rect x="0" y="20" width="{bw:.1f}" height="9" rx="4.5" fill="{color}">'
+                f'<animate attributeName="opacity" values="0.78;1;0.78" dur="2.9s" begin="{delay:.2f}s" repeatCount="indefinite"/>'
+                f'</rect>'
+                if bw > 0 else ""
+            )
+            + f'</g>'
+        )
+
+    bars_svg = "\n    ".join([
+        diff_bar("EASY", easy, lc["totals"]["Easy"], "#10B981", 80, 0.0),
+        diff_bar("MEDIUM", med, lc["totals"]["Medium"], "#F59E0B", 122, 0.25),
+        diff_bar("HARD", hard, lc["totals"]["Hard"], "#F43F5E", 164, 0.5),
+    ])
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="1100" height="220" role="img" aria-label="Live LeetCode Telemetry">
+  <defs>
+    <linearGradient id="lcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="60%" stop-color="#111022"/>
+      <stop offset="100%" stop-color="#1B1224"/>
+    </linearGradient>
+    <linearGradient id="lcBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="lcSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="lcCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <filter id="lcGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="lcClip">
+      <rect x="2" y="2" width="1096" height="216" rx="18"/>
+    </clipPath>
+    <style>
+      .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
+      .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      @keyframes lcRace {{ 0% {{ stroke-dashoffset: 2620; }} 100% {{ stroke-dashoffset: 0; }} }}
+      @keyframes lcSweep {{ 0% {{ transform: translateX(-220px) skewX(-20deg); }} 100% {{ transform: translateX(1320px) skewX(-20deg); }} }}
+      @keyframes lcGlC {{ 0%, 68%, 74%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 69% {{ opacity: 0.8; transform: translateX(-4px); }} 93% {{ opacity: 0.8; transform: translateX(4px); }} }}
+      @keyframes lcGlA {{ 0%, 68%, 74%, 92%, 96%, 100% {{ opacity: 0; transform: translateX(0px); }} 69% {{ opacity: 0.85; transform: translateX(4px); }} 93% {{ opacity: 0.85; transform: translateX(-4px); }} }}
+      @keyframes lcTick {{ 0%, 62%, 66%, 86%, 90%, 100% {{ opacity: 0; }} 63% {{ opacity: 0.9; }} 87% {{ opacity: 0.85; }} }}
+      .lcTrace {{ stroke-dasharray: 310 2310; animation: lcRace 8s linear infinite; }}
+      .lcSweep {{ animation: lcSweep 7.6s ease-in-out infinite; }}
+      .lcgC {{ animation: lcGlC 4.5s steps(1) infinite; }}
+      .lcgA {{ animation: lcGlA 4.5s steps(1) infinite; }}
+      .lcTk {{ animation: lcTick 3.8s steps(1) infinite; }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#lcClip)">
+    <rect x="2" y="2" width="1096" height="216" rx="18" fill="url(#lcBg)"/>
+    <rect class="lcSweep" x="0" y="0" width="160" height="220" fill="url(#lcSheen)"/>
+
+    <!-- Header -->
+    <circle cx="36" cy="33" r="4.5" fill="#F59E0B">
+      <animate attributeName="r" values="4.5;10;4.5" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0;0.65" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="36" cy="33" r="4.2" fill="#F59E0B" filter="url(#lcGlow)"/>
+    <text x="52" y="38" class="mono lcgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">LEETCODE TELEMETRY // @{escape(lc["username"])}</text>
+    <text x="52" y="38" class="mono lcgA" font-size="13" font-weight="700" fill="#F59E0B" letter-spacing="1.5">LEETCODE TELEMETRY // @{escape(lc["username"])}</text>
+    <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#FBBF24" letter-spacing="1.5">LEETCODE TELEMETRY // @{escape(lc["username"])}</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">DSA &amp; PROBLEM SOLVING • SYNCED {escape(lc["updated_utc"])}</text>
+    <line x1="32" y1="54" x2="1068" y2="54" stroke="#3B2B1E" stroke-width="1"/>
+
+    <!-- Left Radial Progress Ring -->
+    <g>
+      <circle cx="{cx}" cy="{cy}" r="68" fill="none" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="5 7">
+        <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="24s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#162038" stroke-width="12"/>
+      {arcs_svg}
+      <text x="{cx}" y="{cy + 4}" text-anchor="middle" class="sans" font-size="30" font-weight="900" fill="#F8FAFC">{total_solved}</text>
+      <text x="{cx}" y="{cy + 21}" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FBBF24" letter-spacing="1">SOLVED</text>
+    </g>
+
+    <!-- Center Difficulty Bars (Calm & Crisp) -->
+    {bars_svg}
+
+    <line x1="680" y1="74" x2="680" y2="196" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Right Compact Metric Tiles -->
+    <g transform="translate(708, 78)">
+      <rect x="0" y="0" width="170" height="54" rx="11" fill="#0B132A" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.1"/>
+      <rect x="0" y="0" width="170" height="2.8" rx="1.4" fill="#10B981"/>
+      <text x="14" y="21" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.8">MAX STREAK</text>
+      <text x="14" y="44" class="sans" font-size="22" font-weight="900" fill="#34D399">{lc["streak"]}d</text>
+
+      <rect x="184" y="0" width="174" height="54" rx="11" fill="#0B132A" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1.1"/>
+      <rect x="184" y="0" width="174" height="2.8" rx="1.4" fill="#F59E0B"/>
+      <text x="198" y="21" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.8">ACTIVE DAYS</text>
+      <text x="198" y="44" class="sans" font-size="22" font-weight="900" fill="#FBBF24">{lc["active_days"]}</text>
+
+      <rect x="0" y="66" width="358" height="52" rx="11" fill="#0B132A" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.1"/>
+      <rect x="0" y="66" width="358" height="2.8" rx="1.4" fill="url(#lcBorder)"/>
+      <text x="16" y="88" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.9">ACCEPTED SUBMISSIONS</text>
+      <text x="342" y="101" text-anchor="end" class="sans" font-size="24" font-weight="900" fill="#00E5FF">{lc["ac_submissions"]}</text>
+      <text x="16" y="106" class="mono" font-size="10" fill="#94A3B8">leetcode.com/u/{escape(lc["username"])}</text>
+    </g>
+
+    <!-- Gold-Edge Subtle Glitch Accent Ticks (zero text jitter) -->
+    <rect class="lcTk" x="18" y="76" width="5" height="32" fill="#F59E0B"/>
+    <rect class="lcTk" x="1077" y="128" width="5" height="36" fill="#00F0FF"/>
+    <rect class="lcTk" x="238" y="198" width="120" height="2" fill="#F59E0B" opacity="0.65"/>
+    <rect x="2" y="2" width="1096" height="216" fill="url(#lcCrt)" opacity="0.22"/>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="216" rx="18" fill="none" stroke="#3B2B1E" stroke-width="1.5"/>
+  <rect class="lcTrace" x="2" y="2" width="1096" height="216" rx="18" fill="none" stroke="url(#lcBorder)" stroke-width="2.1" filter="url(#lcGlow)"/>
+</svg>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Render offline placeholder SVGs")
@@ -1157,23 +1374,32 @@ def main():
         except (urllib.error.URLError, Exception) as exc:
             existing = os.path.join(ASSETS_DIR, "dashboard.svg")
             if os.path.exists(existing):
-                print(f"[WARN] GitHub API fetch failed ({exc}); keeping existing live SVGs untouched.")
-                return
-            print(f"[WARN] GitHub API fetch failed ({exc}); falling back to demo data.")
-            data = demo_data(USERNAME)
+                print(f"[WARN] GitHub API fetch failed ({exc}); keeping existing live GitHub SVGs untouched.")
+                data = None
+            else:
+                print(f"[WARN] GitHub API fetch failed ({exc}); falling back to demo data.")
+                data = demo_data(USERNAME)
 
-    with open(os.path.join(ASSETS_DIR, "dashboard.svg"), "w", encoding="utf-8") as f:
-        f.write(render_dashboard_svg(data))
-    with open(os.path.join(ASSETS_DIR, "activity-panel.svg"), "w", encoding="utf-8") as f:
-        f.write(render_activity_svg(data))
-    with open(os.path.join(ASSETS_DIR, "achievements-panel.svg"), "w", encoding="utf-8") as f:
-        f.write(render_achievements_svg(data))
-    with open(os.path.join(ASSETS_DIR, "repos-panel.svg"), "w", encoding="utf-8") as f:
-        f.write(render_repos_svg(data))
-    with open(os.path.join(ASSETS_DIR, "heatmap.svg"), "w", encoding="utf-8") as f:
-        f.write(render_heatmap_svg(data))
+    if data is not None:
+        with open(os.path.join(ASSETS_DIR, "dashboard.svg"), "w", encoding="utf-8") as f:
+            f.write(render_dashboard_svg(data))
+        with open(os.path.join(ASSETS_DIR, "activity-panel.svg"), "w", encoding="utf-8") as f:
+            f.write(render_activity_svg(data))
+        with open(os.path.join(ASSETS_DIR, "achievements-panel.svg"), "w", encoding="utf-8") as f:
+            f.write(render_achievements_svg(data))
+        with open(os.path.join(ASSETS_DIR, "repos-panel.svg"), "w", encoding="utf-8") as f:
+            f.write(render_repos_svg(data))
+        with open(os.path.join(ASSETS_DIR, "heatmap.svg"), "w", encoding="utf-8") as f:
+            f.write(render_heatmap_svg(data))
+        print(f"[OK] Generated 5 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
 
-    print(f"[OK] Generated 5 animated live telemetry SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
+    try:
+        lc = fetch_leetcode_data(LEETCODE_USERNAME)
+        with open(os.path.join(ASSETS_DIR, "leetcode-panel.svg"), "w", encoding="utf-8") as f:
+            f.write(render_leetcode_svg(lc))
+        print(f"[OK] Generated animated LeetCode SVG for @{LEETCODE_USERNAME} in '{ASSETS_DIR}/'.")
+    except (urllib.error.URLError, Exception) as exc:
+        print(f"[WARN] LeetCode fetch failed ({exc}); keeping existing leetcode-panel.svg if present.")
 
 
 if __name__ == "__main__":

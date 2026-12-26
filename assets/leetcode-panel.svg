@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="1100" height="220" role="img" aria-label="Live LeetCode Telemetry">
+  <defs>
+    <linearGradient id="lcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050916"/>
+      <stop offset="60%" stop-color="#111022"/>
+      <stop offset="100%" stop-color="#1B1224"/>
+    </linearGradient>
+    <linearGradient id="lcBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="lcSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="lcCrt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" fill-opacity="0.18"/>
+    </pattern>
+    <filter id="lcGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="lcClip">
+      <rect x="2" y="2" width="1096" height="216" rx="18"/>
+    </clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes lcRace { 0% { stroke-dashoffset: 2620; } 100% { stroke-dashoffset: 0; } }
+      @keyframes lcSweep { 0% { transform: translateX(-220px) skewX(-20deg); } 100% { transform: translateX(1320px) skewX(-20deg); } }
+      @keyframes lcGlC { 0%, 68%, 74%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 69% { opacity: 0.8; transform: translateX(-4px); } 93% { opacity: 0.8; transform: translateX(4px); } }
+      @keyframes lcGlA { 0%, 68%, 74%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 69% { opacity: 0.85; transform: translateX(4px); } 93% { opacity: 0.85; transform: translateX(-4px); } }
+      @keyframes lcTick { 0%, 62%, 66%, 86%, 90%, 100% { opacity: 0; } 63% { opacity: 0.9; } 87% { opacity: 0.85; } }
+      .lcTrace { stroke-dasharray: 310 2310; animation: lcRace 8s linear infinite; }
+      .lcSweep { animation: lcSweep 7.6s ease-in-out infinite; }
+      .lcgC { animation: lcGlC 4.5s steps(1) infinite; }
+      .lcgA { animation: lcGlA 4.5s steps(1) infinite; }
+      .lcTk { animation: lcTick 3.8s steps(1) infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#lcClip)">
+    <rect x="2" y="2" width="1096" height="216" rx="18" fill="url(#lcBg)"/>
+    <rect class="lcSweep" x="0" y="0" width="160" height="220" fill="url(#lcSheen)"/>
+
+    <!-- Header -->
+    <circle cx="36" cy="33" r="4.5" fill="#F59E0B">
+      <animate attributeName="r" values="4.5;10;4.5" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0;0.65" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="36" cy="33" r="4.2" fill="#F59E0B" filter="url(#lcGlow)"/>
+    <text x="52" y="38" class="mono lcgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">LEETCODE TELEMETRY // @PRAVIN_RAJA_M</text>
+    <text x="52" y="38" class="mono lcgA" font-size="13" font-weight="700" fill="#F59E0B" letter-spacing="1.5">LEETCODE TELEMETRY // @PRAVIN_RAJA_M</text>
+    <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#FBBF24" letter-spacing="1.5">LEETCODE TELEMETRY // @PRAVIN_RAJA_M</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">DSA &amp; PROBLEM SOLVING • SYNCED 2026-12-26 15:33 UTC</text>
+    <line x1="32" y1="54" x2="1068" y2="54" stroke="#3B2B1E" stroke-width="1"/>
+
+    <!-- Left Radial Progress Ring -->
+    <g>
+      <circle cx="128" cy="134" r="68" fill="none" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="5 7">
+        <animateTransform attributeName="transform" type="rotate" from="0 128 134" to="360 128 134" dur="24s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="128" cy="134" r="52" fill="none" stroke="#162038" stroke-width="12"/>
+      <circle cx="128" cy="134" r="52" fill="none" stroke="#10B981" stroke-width="12" stroke-dasharray="255.42 326.73" stroke-dashoffset="-0.00" transform="rotate(-90 128 134)"><animate attributeName="stroke-opacity" values="0.78;1;0.78" dur="3.2s" begin="0.00s" repeatCount="indefinite"/></circle>
+      <circle cx="128" cy="134" r="52" fill="none" stroke="#F59E0B" stroke-width="12" stroke-dasharray="67.31 326.73" stroke-dashoffset="-257.42" transform="rotate(-90 128 134)"><animate attributeName="stroke-opacity" values="0.78;1;0.78" dur="3.2s" begin="0.20s" repeatCount="indefinite"/></circle>
+      <text x="128" y="138" text-anchor="middle" class="sans" font-size="30" font-weight="900" fill="#F8FAFC">33</text>
+      <text x="128" y="155" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FBBF24" letter-spacing="1">SOLVED</text>
+    </g>
+
+    <!-- Center Difficulty Bars (Calm & Crisp) -->
+    <g transform="translate(238, 80)"><text x="0" y="12" class="mono" font-size="11" font-weight="700" fill="#10B981" letter-spacing="1">EASY</text><text x="408" y="12" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#E2E8F0">26 <tspan fill="#64748B">/ 982</tspan>  <tspan fill="#10B981">79%</tspan></text><rect x="0" y="20" width="408" height="9" rx="4.5" fill="#162038"/><rect x="0" y="20" width="321.5" height="9" rx="4.5" fill="#10B981"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.9s" begin="0.00s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(238, 122)"><text x="0" y="12" class="mono" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing="1">MEDIUM</text><text x="408" y="12" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#E2E8F0">7 <tspan fill="#64748B">/ 2166</tspan>  <tspan fill="#F59E0B">21%</tspan></text><rect x="0" y="20" width="408" height="9" rx="4.5" fill="#162038"/><rect x="0" y="20" width="86.5" height="9" rx="4.5" fill="#F59E0B"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.9s" begin="0.25s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(238, 164)"><text x="0" y="12" class="mono" font-size="11" font-weight="700" fill="#F43F5E" letter-spacing="1">HARD</text><text x="408" y="12" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#E2E8F0">0 <tspan fill="#64748B">/ 1004</tspan>  <tspan fill="#F43F5E">0%</tspan></text><rect x="0" y="20" width="408" height="9" rx="4.5" fill="#162038"/></g>
+
+    <line x1="680" y1="74" x2="680" y2="196" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Right Compact Metric Tiles -->
+    <g transform="translate(708, 78)">
+      <rect x="0" y="0" width="170" height="54" rx="11" fill="#0B132A" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.1"/>
+      <rect x="0" y="0" width="170" height="2.8" rx="1.4" fill="#10B981"/>
+      <text x="14" y="21" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.8">MAX STREAK</text>
+      <text x="14" y="44" class="sans" font-size="22" font-weight="900" fill="#34D399">6d</text>
+
+      <rect x="184" y="0" width="174" height="54" rx="11" fill="#0B132A" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1.1"/>
+      <rect x="184" y="0" width="174" height="2.8" rx="1.4" fill="#F59E0B"/>
+      <text x="198" y="21" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.8">ACTIVE DAYS</text>
+      <text x="198" y="44" class="sans" font-size="22" font-weight="900" fill="#FBBF24">21</text>
+
+      <rect x="0" y="66" width="358" height="52" rx="11" fill="#0B132A" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.1"/>
+      <rect x="0" y="66" width="358" height="2.8" rx="1.4" fill="url(#lcBorder)"/>
+      <text x="16" y="88" class="mono" font-size="9.5" font-weight="700" fill="#64748B" letter-spacing="0.9">ACCEPTED SUBMISSIONS</text>
+      <text x="342" y="101" text-anchor="end" class="sans" font-size="24" font-weight="900" fill="#00E5FF">35</text>
+      <text x="16" y="106" class="mono" font-size="10" fill="#94A3B8">leetcode.com/u/PRAVIN_RAJA_M</text>
+    </g>
+
+    <!-- Gold-Edge Subtle Glitch Accent Ticks (zero text jitter) -->
+    <rect class="lcTk" x="18" y="76" width="5" height="32" fill="#F59E0B"/>
+    <rect class="lcTk" x="1077" y="128" width="5" height="36" fill="#00F0FF"/>
+    <rect class="lcTk" x="238" y="198" width="120" height="2" fill="#F59E0B" opacity="0.65"/>
+    <rect x="2" y="2" width="1096" height="216" fill="url(#lcCrt)" opacity="0.22"/>
+  </g>
+
+  <rect x="2" y="2" width="1096" height="216" rx="18" fill="none" stroke="#3B2B1E" stroke-width="1.5"/>
+  <rect class="lcTrace" x="2" y="2" width="1096" height="216" rx="18" fill="none" stroke="url(#lcBorder)" stroke-width="2.1" filter="url(#lcGlow)"/>
+</svg>

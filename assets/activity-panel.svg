@@ -32,11 +32,9 @@
       @keyframes aGlM { 0%, 70%, 76%, 92%, 96%, 100% { opacity: 0; transform: translateX(0px); } 71% { opacity: 0.85; transform: translateX(4px); } 93% { opacity: 0.8; transform: translateX(-4px); } }
       .aTrace { stroke-dasharray: 320 2380; animation: aRace 8s linear infinite; }
       @keyframes aTear { 0%, 58%, 63%, 84%, 88%, 100% { opacity: 0; transform: translateX(0px); } 59% { opacity: 0.85; transform: translateX(-18px); } 61% { opacity: 0.6; transform: translateX(14px); } 85% { opacity: 0.8; transform: translateX(20px); } }
-      @keyframes aRowJit { 0%, 72%, 76%, 94%, 97%, 100% { transform: translateX(0px); } 73% { transform: translateX(5px); } 95% { transform: translateX(-5px); } }
       .agC { animation: aGlC 4.2s steps(1) infinite; }
       .agM { animation: aGlM 4.2s steps(1) infinite; }
       .aTr { animation: aTear 3.4s steps(1) infinite; }
-      .aRjit { animation: aRowJit 4.1s steps(1) infinite; }
     </style>
   </defs>
 
@@ -58,13 +56,13 @@
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">RECENT ACTIVITY STREAM</text>
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">LIVE SYNCED VIA GITHUB ACTIONS</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
-    <g class="aRjit"><g><animate attributeName="opacity" values="0.78;1;0.78" dur="3.6s" begin="0.00s" repeatCount="indefinite"/><rect x="32" y="70" width="74" height="23" rx="6" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1"/><circle cx="44" cy="81.5" r="2.6" fill="#00E5FF"/><text x="73" y="85.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">PUSH</text><text x="122" y="86" class="sans" font-size="13.5" font-weight="500" fill="#E2E8F0">Pushed 24 commits to Pravinraja27/Pravinraja27</text><text x="1066" y="86" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">2026-12-25</text><line x1="32" y1="101" x2="1068" y2="101" stroke="#1E293B" stroke-width="0.8"/></g>
+    <g><animate attributeName="opacity" values="0.78;1;0.78" dur="3.6s" begin="0.00s" repeatCount="indefinite"/><rect x="32" y="70" width="74" height="23" rx="6" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1"/><circle cx="44" cy="81.5" r="2.6" fill="#00E5FF"/><text x="73" y="85.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">PUSH</text><text x="122" y="86" class="sans" font-size="13.5" font-weight="500" fill="#E2E8F0">Pushed 25 commits to Pravinraja27/Pravinraja27</text><text x="1066" y="86" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">2026-12-25</text><line x1="32" y1="101" x2="1068" y2="101" stroke="#1E293B" stroke-width="0.8"/></g>
 <g><animate attributeName="opacity" values="0.78;1;0.78" dur="3.6s" begin="0.25s" repeatCount="indefinite"/><rect x="32" y="110" width="74" height="23" rx="6" fill="#00E5FF" fill-opacity="0.16" stroke="#00E5FF" stroke-width="1"/><circle cx="44" cy="121.5" r="2.6" fill="#00E5FF"/><text x="73" y="125.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#00E5FF">PUSH</text><text x="122" y="126" class="sans" font-size="13.5" font-weight="500" fill="#E2E8F0">Pushed 10 commits to Pravinraja27/Java-Practice</text><text x="1066" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">2026-12-23</text><line x1="32" y1="141" x2="1068" y2="141" stroke="#1E293B" stroke-width="0.8"/></g>
 <g><animate attributeName="opacity" values="0.78;1;0.78" dur="3.6s" begin="0.50s" repeatCount="indefinite"/><rect x="32" y="150" width="74" height="23" rx="6" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-width="1"/><circle cx="44" cy="161.5" r="2.6" fill="#34D399"/><text x="73" y="165.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#34D399">CREATE</text><text x="122" y="166" class="sans" font-size="13.5" font-weight="500" fill="#E2E8F0">Created branch in Pravinraja27/Pravinraja27</text><text x="1066" y="166" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">2026-12-18</text><line x1="32" y1="181" x2="1068" y2="181" stroke="#1E293B" stroke-width="0.8"/></g>
-</g>
-    <rect class="aTr" x="40" y="96" width="1020" height="3" fill="#FFFFFF" fill-opacity="0.4"/>
-    <rect class="aTr" x="80" y="156" width="940" height="2.5" fill="#FF2AA8" fill-opacity="0.45"/>
-    <rect class="agC" x="20" y="102" width="1060" height="2" fill="#00F0FF" fill-opacity="0.35"/>
+
+    <rect class="aTr" x="40" y="96" width="1020" height="3" fill="#FFFFFF" fill-opacity="0.32"/>
+    <rect class="aTr" x="80" y="156" width="940" height="2.5" fill="#FF2AA8" fill-opacity="0.35"/>
+    <rect class="agC" x="20" y="102" width="1060" height="2" fill="#00F0FF" fill-opacity="0.32"/>
     <rect class="agM" x="20" y="178" width="1060" height="2" fill="#FF2AA8" fill-opacity="0.35"/>
     <rect x="2" y="2" width="1096" height="226" fill="url(#aCrt)" opacity="0.22"/>
   </g>
