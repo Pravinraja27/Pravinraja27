@@ -7,6 +7,7 @@
   <img src="https://komarev.com/ghpvc/?username=Pravinraja27&style=for-the-badge&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views">
   <img src="https://img.shields.io/github/followers/Pravinraja27?style=for-the-badge&color=2563EB&label=FOLLOWERS" alt="GitHub followers">
   <img src="https://img.shields.io/badge/OPEN%20TO-COLLAB-00E5FF?style=for-the-badge&labelColor=0F172A" alt="Open to collaborate">
+  <img src="assets/streak-sticker.svg" height="28" alt="Live GitHub Streak Sticker">
 </p>
 
 <p align="center">

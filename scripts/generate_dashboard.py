@@ -10,6 +10,7 @@ self-hosted animated cyber SVGs:
   - assets/repos-panel.svg
   - assets/leetcode-panel.svg
   - assets/now-coding.svg
+  - assets/streak-sticker.svg
 Zero external dependencies (Python 3 standard library only).
 """
 
@@ -1291,6 +1292,82 @@ def render_now_coding_svg(d):
 """
 
 
+def render_streak_sticker_svg(d):
+    has_streak = d.get("current_streak") is not None
+    cur = f"{d['current_streak']}d" if has_streak else str(d.get("created_year", "2024"))
+    label = "STREAK" if has_streak else "ACTIVE"
+    sub = f"MAX {d['longest_streak']}d" if d.get("longest_streak") is not None else "GITHUB"
+    aria = (
+        f"GitHub Streak: {d['current_streak']} days, Max {d['longest_streak']} days"
+        if has_streak
+        else f"GitHub Active Since {cur}"
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 38" width="216" height="38" role="img" aria-label="{escape(aria)}">
+  <defs>
+    <linearGradient id="stBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#140920"/>
+      <stop offset="55%" stop-color="#0B1126"/>
+      <stop offset="100%" stop-color="#091529"/>
+    </linearGradient>
+    <linearGradient id="stBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2AA8"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#00F0FF"/>
+    </linearGradient>
+    <linearGradient id="flameOut" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF2AA8"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <filter id="stGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .mono {{ font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }}
+      .sans {{ font-family: 'Segoe UI', Ubuntu, -apple-system, sans-serif; }}
+      @keyframes stGlC {{ 0%, 74%, 78%, 94%, 97%, 100% {{ opacity: 0; transform: translateX(0px); }} 75% {{ opacity: 0.85; transform: translateX(-2.5px); }} 95% {{ opacity: 0.8; transform: translateX(2.5px); }} }}
+      @keyframes stGlM {{ 0%, 74%, 78%, 94%, 97%, 100% {{ opacity: 0; transform: translateX(0px); }} 75% {{ opacity: 0.85; transform: translateX(2.5px); }} 95% {{ opacity: 0.8; transform: translateX(-2.5px); }} }}
+      @keyframes flameFlicker {{
+        0%, 100% {{ transform: scaleY(1) scaleX(1); }}
+        35% {{ transform: scaleY(1.09) scaleX(0.95); }}
+        65% {{ transform: scaleY(0.93) scaleX(1.05); }}
+      }}
+      @keyframes stRace {{ 0% {{ stroke-dashoffset: 480; }} 100% {{ stroke-dashoffset: 0; }} }}
+      .stgC {{ animation: stGlC 3.8s steps(1) infinite; }}
+      .stgM {{ animation: stGlM 3.8s steps(1) infinite; }}
+      .flk {{ transform-origin: 21px 28px; animation: flameFlicker 1.2s ease-in-out infinite; }}
+      .stTrace {{ stroke-dasharray: 90 390; animation: stRace 4.2s linear infinite; }}
+    </style>
+  </defs>
+
+  <polygon points="10,2 206,2 214,10 214,28 206,36 10,36 2,28 2,10" fill="url(#stBg)" stroke="#2A1B3D" stroke-width="1.2"/>
+  <polygon class="stTrace" points="10,2 206,2 214,10 214,28 206,36 10,36 2,28 2,10" fill="none" stroke="url(#stBorder)" stroke-width="1.8" filter="url(#stGlow)"/>
+
+  <g class="flk" filter="url(#stGlow)">
+    <path d="M 21 8 C 25 14 29 17 28 23.5 C 27.3 27.5 24.4 29.5 21 29.5 C 17.2 29.5 14.3 27 14.2 23 C 14.1 19 16.8 16.2 18.6 13 C 19.2 15.2 20.2 16 21 8 Z" fill="url(#flameOut)"/>
+    <path d="M 21 16 C 23 19.2 24.4 21 24 24.2 C 23.6 26.2 22.4 27.2 21 27.2 C 19.4 27.2 18.2 26 18.2 24 C 18.2 21.8 19.8 20 21 16 Z" fill="#FEF08A"/>
+  </g>
+  <circle cx="17" cy="12" r="1.3" fill="#FACC15">
+    <animate attributeName="cy" values="14;5;14" dur="1.9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="26" cy="10" r="1.1" fill="#FF2AA8">
+    <animate attributeName="cy" values="15;4;15" dur="2.3s" begin="-0.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="2.3s" begin="-0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="38" y="24" class="sans stgC" font-size="14.5" font-weight="900" fill="#00F0FF">{escape(cur)} {escape(label)}</text>
+  <text x="38" y="24" class="sans stgM" font-size="14.5" font-weight="900" fill="#FF2AA8">{escape(cur)} {escape(label)}</text>
+  <text x="38" y="24" class="sans" font-size="14.5" font-weight="900" fill="#F8FAFC">{escape(cur)} <tspan fill="#F472B6">{escape(label)}</tspan></text>
+
+  <rect x="142" y="10" width="60" height="18" rx="9" fill="#FF2AA8" fill-opacity="0.16" stroke="#FF2AA8" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="172" y="22.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#FBCFE8">{escape(sub)}</text>
+</svg>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Render offline placeholder SVGs")
@@ -1322,7 +1399,9 @@ def main():
             f.write(render_repos_svg(data))
         with open(os.path.join(ASSETS_DIR, "now-coding.svg"), "w", encoding="utf-8") as f:
             f.write(render_now_coding_svg(data))
-        print(f"[OK] Generated 5 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
+        with open(os.path.join(ASSETS_DIR, "streak-sticker.svg"), "w", encoding="utf-8") as f:
+            f.write(render_streak_sticker_svg(data))
+        print(f"[OK] Generated 6 animated live GitHub SVGs for @{USERNAME} in '{ASSETS_DIR}/'.")
 
     try:
         lc = fetch_leetcode_data(LEETCODE_USERNAME)
