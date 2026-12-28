@@ -465,10 +465,14 @@ def render_dashboard_svg(d):
     kpi2_label = "TOTAL STARS" if d["total_stars"] > 0 else "LANGUAGES"
     kpi2_value = d["total_stars"] if d["total_stars"] > 0 else d["lang_count"]
     kpi2_icon = (
-        '<polygon points="480,40 482.5,45.5 488,46 483.8,49.8 485,55.5 480,52.4 475,55.5 476.2,49.8 472,46 477.5,45.5" fill="none" stroke="#FBBF24" stroke-width="1.3"/>'
+        '<polygon points="374,40 376.5,45.5 382,46 377.8,49.8 379,55.5 374,52.4 369,55.5 370.2,49.8 366,46 371.5,45.5" fill="none" stroke="#FBBF24" stroke-width="1.3"/>'
         if d["total_stars"] > 0
-        else '<path d="M 474 44 L 470 48 L 474 52 M 486 44 L 490 48 L 486 52 M 481.5 42 L 478.5 54" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        else '<path d="M 368 44 L 364 48 L 368 52 M 380 44 L 384 48 L 380 52 M 375.5 42 L 372.5 54" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
     )
+
+    kpi5_label = "STREAK" if d["current_streak"] is not None else "SINCE"
+    kpi5_value = f"{d['current_streak']}d" if d["current_streak"] is not None else str(d["created_year"])
+    kpi5_sub = f"MAX {d['longest_streak']}d" if d["longest_streak"] is not None else "ACTIVE"
 
     streak_text = (
         f"STREAK: {d['current_streak']}d CUR • {d['longest_streak']}d MAX"
@@ -543,36 +547,44 @@ def render_dashboard_svg(d):
     <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: {escape(d["updated_utc"])}</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
-    <!-- 4 Dynamic KPI Stat Cards -->
+    <!-- 5 Dynamic KPI Stat Cards (incl. GitHub Streak column) -->
     <g transform="translate(32, 70)">
-      <rect x="0" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.2"/>
-      <rect x="0" y="0" width="244" height="3" rx="1.5" fill="#00E5FF"/>
-      <text x="20" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
-      <text x="20" y="68" class="sans" font-size="35" font-weight="900" fill="#00E5FF">{d["public_repos"]}</text>
-      <circle cx="216" cy="48" r="14" fill="#00E5FF" fill-opacity="0.12" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1"/>
-      <path d="M 210 45 L 216 41 L 222 45 L 222 52 L 216 56 L 210 52 Z" fill="none" stroke="#00E5FF" stroke-width="1.4"/>
+      <rect x="0" y="0" width="194" height="88" rx="12" fill="#0B142C" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="0" y="0" width="194" height="3" rx="1.5" fill="#00E5FF"/>
+      <text x="16" y="27" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.9">PUBLIC REPOS</text>
+      <text x="16" y="67" class="sans" font-size="33" font-weight="900" fill="#00E5FF">{d["public_repos"]}</text>
+      <circle cx="164" cy="48" r="13" fill="#00E5FF" fill-opacity="0.12" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="1"/>
+      <path d="M 158 45 L 164 41 L 170 45 L 170 52 L 164 56 L 158 52 Z" fill="none" stroke="#00E5FF" stroke-width="1.4"/>
 
-      <rect x="264" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1.2"/>
-      <rect x="264" y="0" width="244" height="3" rx="1.5" fill="#FBBF24"/>
-      <text x="284" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">{kpi2_label}</text>
-      <text x="284" y="68" class="sans" font-size="35" font-weight="900" fill="#FBBF24">{kpi2_value}</text>
-      <circle cx="480" cy="48" r="14" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-opacity="0.4" stroke-width="1"/>
+      <rect x="210" y="0" width="194" height="88" rx="12" fill="#0B142C" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="210" y="0" width="194" height="3" rx="1.5" fill="#FBBF24"/>
+      <text x="226" y="27" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.9">{kpi2_label}</text>
+      <text x="226" y="67" class="sans" font-size="33" font-weight="900" fill="#FBBF24">{kpi2_value}</text>
+      <circle cx="374" cy="48" r="13" fill="#FBBF24" fill-opacity="0.12" stroke="#FBBF24" stroke-opacity="0.4" stroke-width="1"/>
       {kpi2_icon}
 
-      <rect x="528" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#A855F7" stroke-opacity="0.38" stroke-width="1.2"/>
-      <rect x="528" y="0" width="244" height="3" rx="1.5" fill="#A855F7"/>
-      <text x="548" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">FOLLOWERS</text>
-      <text x="548" y="68" class="sans" font-size="35" font-weight="900" fill="#C084FC">{d["followers"]}</text>
-      <circle cx="744" cy="48" r="14" fill="#A855F7" fill-opacity="0.12" stroke="#A855F7" stroke-opacity="0.4" stroke-width="1"/>
-      <circle cx="744" cy="44" r="3.6" fill="none" stroke="#C084FC" stroke-width="1.4"/>
-      <path d="M 737 55 C 737 50 751 50 751 55" fill="none" stroke="#C084FC" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="420" y="0" width="194" height="88" rx="12" fill="#0B142C" stroke="#A855F7" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="420" y="0" width="194" height="3" rx="1.5" fill="#A855F7"/>
+      <text x="436" y="27" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.9">FOLLOWERS</text>
+      <text x="436" y="67" class="sans" font-size="33" font-weight="900" fill="#C084FC">{d["followers"]}</text>
+      <circle cx="584" cy="48" r="13" fill="#A855F7" fill-opacity="0.12" stroke="#A855F7" stroke-opacity="0.4" stroke-width="1"/>
+      <circle cx="584" cy="44" r="3.4" fill="none" stroke="#C084FC" stroke-width="1.4"/>
+      <path d="M 577 55 C 577 50 591 50 591 55" fill="none" stroke="#C084FC" stroke-width="1.4" stroke-linecap="round"/>
 
-      <rect x="792" y="0" width="244" height="88" rx="12" fill="#0B142C" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2"/>
-      <rect x="792" y="0" width="244" height="3" rx="1.5" fill="#34D399"/>
-      <text x="812" y="28" class="mono" font-size="10.5" font-weight="700" fill="#64748B" letter-spacing="1">{escape(d["contrib_label"])}</text>
-      <text x="812" y="68" class="sans" font-size="35" font-weight="900" fill="#34D399">{escape(d["contrib_value"])}</text>
-      <circle cx="1008" cy="48" r="14" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
-      <path d="M 1001 52 L 1006 46 L 1010 50 L 1015 43" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="630" y="0" width="194" height="88" rx="12" fill="#0B142C" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="630" y="0" width="194" height="3" rx="1.5" fill="#34D399"/>
+      <text x="646" y="27" class="mono" font-size="9.6" font-weight="700" fill="#64748B" letter-spacing="0.7">{escape(d["contrib_label"])}</text>
+      <text x="646" y="67" class="sans" font-size="33" font-weight="900" fill="#34D399">{escape(d["contrib_value"])}</text>
+      <circle cx="794" cy="48" r="13" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
+      <path d="M 787 52 L 792 46 L 796 50 L 801 43" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="840" y="0" width="196" height="88" rx="12" fill="#0B142C" stroke="#EC4899" stroke-opacity="0.42" stroke-width="1.2"/>
+      <rect x="840" y="0" width="196" height="3" rx="1.5" fill="#EC4899"/>
+      <text x="856" y="27" class="mono" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.9">{kpi5_label}</text>
+      <text x="856" y="67" class="sans" font-size="33" font-weight="900" fill="#F472B6">{escape(kpi5_value)}</text>
+      <text x="1020" y="27" text-anchor="end" class="mono" font-size="9" font-weight="700" fill="#F472B6">{escape(kpi5_sub)}</text>
+      <circle cx="1006" cy="54" r="13" fill="#EC4899" fill-opacity="0.12" stroke="#EC4899" stroke-opacity="0.42" stroke-width="1"/>
+      <path d="M 1006 44 C 1008 48 1012 50 1011 56 C 1010.2 59.5 1007.8 61 1006 61 C 1003.2 61 1001 58.6 1001 55.5 C 1001 52.5 1003.2 50.5 1004.5 48 C 1005 49.5 1005.5 50 1006 44 Z" fill="none" stroke="#F472B6" stroke-width="1.4" stroke-linejoin="round"/>
     </g>
 
     <!-- Bottom Analytics Grid -->
