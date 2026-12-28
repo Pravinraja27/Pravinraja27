@@ -62,7 +62,7 @@
     <text x="52" y="38" class="mono dgC" font-size="13" font-weight="700" fill="#00F0FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
     <text x="52" y="38" class="mono dgM" font-size="13" font-weight="700" fill="#FF2AA8" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
     <text x="52" y="38" class="mono" font-size="13" font-weight="700" fill="#00E5FF" letter-spacing="1.5">LIVE GITHUB TELEMETRY // @Pravinraja27</text>
-    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: 2026-12-28 08:22 UTC</text>
+    <text x="1066" y="38" text-anchor="end" class="mono" font-size="11" fill="#64748B">SYNCED: 2026-12-28 08:33 UTC</text>
     <line x1="32" y1="54" x2="1068" y2="54" stroke="#1E3A5F" stroke-width="1"/>
 
     <!-- 5 Dynamic KPI Stat Cards (incl. GitHub Streak column) -->
@@ -92,7 +92,7 @@
       <rect x="630" y="0" width="194" height="88" rx="12" fill="#0B142C" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2"/>
       <rect x="630" y="0" width="194" height="3" rx="1.5" fill="#34D399"/>
       <text x="646" y="27" class="mono" font-size="9.6" font-weight="700" fill="#64748B" letter-spacing="0.7">CONTRIBUTIONS (1Y)</text>
-      <text x="646" y="67" class="sans" font-size="33" font-weight="900" fill="#34D399">106</text>
+      <text x="646" y="67" class="sans" font-size="33" font-weight="900" fill="#34D399">109</text>
       <circle cx="794" cy="48" r="13" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
       <path d="M 787 52 L 792 46 L 796 50 L 801 43" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -154,7 +154,7 @@
 <rect x="224" y="116.0" width="21" height="6.0" rx="4" fill="#1E293B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.12s" repeatCount="indefinite"/></rect>
 <rect x="252" y="14.0" width="21" height="108.0" rx="4" fill="url(#barActive)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.26s" repeatCount="indefinite"/></rect>
 <rect x="280" y="35.0" width="21" height="87.0" rx="4" fill="url(#barActive)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.40s" repeatCount="indefinite"/></rect>
-<rect x="308" y="101.0" width="21" height="21.0" rx="4" fill="url(#barMid)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.54s" repeatCount="indefinite"/></rect>
+<rect x="308" y="92.0" width="21" height="30.0" rx="4" fill="url(#barMid)"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" begin="1.54s" repeatCount="indefinite"/></rect>
 
       <text x="0" y="140" class="mono" font-size="9.5" fill="#64748B">12W AGO</text>
       <text x="332" y="140" text-anchor="end" class="mono" font-size="9.5" fill="#00E5FF">THIS WEEK</text>
