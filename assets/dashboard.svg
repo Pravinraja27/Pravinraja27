@@ -162,7 +162,7 @@
 
     <!-- Bottom Status Strip -->
     <line x1="32" y1="366" x2="1068" y2="366" stroke="#1E293B" stroke-width="0.8"/>
-    <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">STREAK: 16d CUR • 16d MAX</text>
+    <text x="36" y="384" class="mono" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1">MEMBER SINCE 2024 • @Pravinraja27</text>
     <text x="1064" y="384" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#00E5FF" letter-spacing="1">AUTO-REFRESHED EVERY 6H VIA GITHUB ACTIONS</text>
     <path class="dSpk" d="M 32 168 L 280 168 L 292 152 L 304 184 L 316 168 L 760 168 L 774 150 L 788 186 L 802 168 L 1068 168" fill="none" stroke="#34D399" stroke-width="2" filter="url(#dGlow)"/>
     <rect class="dSpk" x="34" y="70" width="6" height="88" fill="#00F0FF" opacity="0.5"/>

@@ -476,9 +476,9 @@ def render_dashboard_svg(d):
     kpi5_sub = f"MAX {d['longest_streak']}d" if d["longest_streak"] is not None else "ACTIVE"
 
     streak_text = (
-        f"STREAK: {d['current_streak']}d CUR • {d['longest_streak']}d MAX"
-        if d["current_streak"] is not None
-        else (f"MEMBER SINCE {d['created_year']} • FORKS: {d['total_forks']}" if d["total_forks"] > 0 else f"MEMBER SINCE {d['created_year']} • @{d['username']}")
+        f"MEMBER SINCE {d['created_year']} • FORKS: {d['total_forks']}"
+        if d["total_forks"] > 0
+        else f"MEMBER SINCE {d['created_year']} • @{d['username']}"
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 398" width="1100" height="398" role="img" aria-label="Live GitHub Analytics Dashboard">

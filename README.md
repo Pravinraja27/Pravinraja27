@@ -3,7 +3,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Pravinraja27"><img src="https://img.shields.io/badge/SYSTEM-ONLINE-10B981?style=for-the-badge&logo=statuspage&logoColor=white" alt="System Online"></a>
   <img src="https://komarev.com/ghpvc/?username=Pravinraja27&style=for-the-badge&color=7C3AED&label=PROFILE+VIEWS" alt="Profile views">
   <img src="https://img.shields.io/github/followers/Pravinraja27?style=for-the-badge&color=2563EB&label=FOLLOWERS" alt="GitHub followers">
   <img src="https://img.shields.io/badge/OPEN%20TO-COLLAB-00E5FF?style=for-the-badge&labelColor=0F172A" alt="Open to collaborate">
@@ -34,15 +33,7 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
 
 <br clear="right"/>
 
-<p align="center">
-  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
-</p>
-
 ## ◈ STACK
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,python,js,html,css,react,nextjs,fastapi,django,flask,mysql,postgres,mongodb,docker,git,github,vscode,eclipse&perline=9" alt="Technology and tool icons">
-</p>
 
 <p align="center">
   <img src="assets/tech-marquee.svg" width="100%" alt="Animated Tech Stack Marquee">
@@ -75,10 +66,6 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <a href="https://github.com/Pravinraja27?tab=repositories">
     <img src="assets/repos-panel.svg" width="100%" alt="Auto-Synced Active GitHub Repositories">
   </a>
-</p>
-
-<p align="center">
-  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
 ## ◈ ROADMAP
@@ -121,18 +108,10 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   </a>
 </p>
 
-<p align="center">
-  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
-</p>
-
 ## ◈ CONTRIBUTIONS
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Pravinraja27/Pravinraja27/output/github-contribution-grid-snake-dark.svg" alt="Animated Cyber GitHub Contribution Snake">
-</p>
-
-<p align="center">
-  <img src="assets/divider.svg" width="100%" alt="Animated Cyber Divider">
 </p>
 
 ## ◈ CONNECT
@@ -143,7 +122,6 @@ Hello! I'm **PRAVIN RAJA**, a Computer Science and Engineering student focused o
   <a href="https://leetcode.com/u/PRAVIN_RAJA_M/"><img src="https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode profile"></a>
   <a href="https://drive.google.com/file/d/1N3hJ3cxdgO_wEvLi7KFruYCU_tgpBn_X/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-View-00E5FF?style=for-the-badge&logo=googledrive&logoColor=00E5FF&labelColor=0F172A" alt="View Resume"></a>
   <a href="mailto:pravinrajamoorthy@gmail.com"><img src="https://img.shields.io/badge/Email-Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Send email"></a>
-  <a href="https://github.com/Pravinraja27?tab=repositories"><img src="https://img.shields.io/badge/Projects-Explore-7C3AED?style=for-the-badge&logo=rocket&logoColor=white" alt="Explore Repositories"></a>
 </p>
 
 <p align="center"><i>"Great things are built one line of code at a time."</i></p>
